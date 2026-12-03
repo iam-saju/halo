@@ -23,8 +23,8 @@ from pathlib import Path
 
 from gen_programs import generate, question
 
-BASELINE = dict(n=320, min_depth=1, max_depth=16, seed=0)   # baseline_trace.py's eval set
-FEWSHOT_POOL = dict(n=48, min_depth=2, max_depth=7, seed=1)  # baseline_trace.py's few-shot examples
+BASELINE = dict(n=320, min_depth=1, max_depth=16, seed=0)   # score_trace.py's baseline set
+FEWSHOT_POOL = dict(n=48, min_depth=2, max_depth=7, seed=1)  # score_trace.py's few-shot examples
 SPLIT_SEEDS = {"train": 100, "test_in": 200, "test_heldout": 300}
 
 

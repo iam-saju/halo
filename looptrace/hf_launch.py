@@ -1,14 +1,16 @@
 """Launch a looptrace job on HuggingFace Jobs and print its id.
 
-  python looptrace/hf_launch.py trace   # idea C baseline (baseline_trace.py), Halo image, RTX PRO 6000
-  python looptrace/hf_launch.py loops   # idea A reproduction (repro_loops.py), vLLM image, H200
-  python looptrace/hf_launch.py smoke   # Halo SFT on configs/sft_smoke.yaml, adapter pushed to a private repo
+  python looptrace/hf_launch.py score [-- <score_trace.py options>]   # no-CoT tracing scores, Halo image
+  python looptrace/hf_launch.py loops   # idea A reproduction (repro_loops.py), vLLM image
+  python looptrace/hf_launch.py smoke   # Halo SFT on configs/sft_smoke.yaml, output pushed to a private repo
+  python looptrace/hf_launch.py run1    # Halo SFT on configs/sft_run1.yaml, output pushed to a private repo
+Flags before `--`: `--flavor=<gpu>` overrides the GPU, `--dry-run` prints the command and launches nothing.
 
-A script job runs a single `python -c` script, so local imports are pasted in: for `trace`, gen_programs.py goes
-above baseline_trace.py with its command-line entry point removed. An SFT job downloads Halo's public source at
+A script job runs a single `python -c` script, so local imports are pasted in: for `score`, gen_programs.py goes
+above score_trace.py with its command-line entry point removed. An SFT job downloads Halo's public source at
 HALO_COMMIT (this branch's base, which matches the image version), runs scripts/training/sft.py on the inlined
-config, and uploads the output directory to a private model repo. The job gets the local HF token as a secret,
-since the dataset and the output repo are private.
+config, and uploads the output directory to a private model repo. Halo-image jobs get the local HF token as a
+secret, since the dataset, the adapters and the output repos are private.
 """
 
 from __future__ import annotations
@@ -60,29 +62,38 @@ echo "pushed to https://huggingface.co/{repo}"
 
 
 JOBS = {
-    "trace": dict(image=HALO_IMAGE, flavor="rtx-pro-6000", timeout="1h", source=("gen_programs.py", "baseline_trace.py")),
+    "score": dict(image=HALO_IMAGE, flavor="rtx-pro-6000", timeout="1h", source=("gen_programs.py", "score_trace.py")),
     "loops": dict(image="vllm/vllm-openai:inkling-2-mini", flavor="rtx-pro-6000", timeout="100m",
                   source=("repro_loops.py",)),
     "smoke": dict(image=HALO_IMAGE, flavor="rtx-pro-6000", timeout="90m", config="configs/sft_smoke.yaml",
                   repo="sajuofficial/looptrace-sft-smoke"),
+    "run1": dict(image=HALO_IMAGE, flavor="rtx-pro-6000", timeout="2h", config="configs/sft_run1.yaml",
+                 repo="sajuofficial/looptrace-sft-run1"),
 }
 
 if __name__ == "__main__":
-    dry_run = "--dry-run" in sys.argv  # print the command, launch nothing
-    which, *flavor = [a for a in sys.argv[1:] if a != "--dry-run"]
+    ours, passed = sys.argv[1:], []
+    if "--" in ours:
+        ours, passed = ours[: ours.index("--")], ours[ours.index("--") + 1 :]
+    which, *flags = ours
     spec = dict(JOBS[which])
-    if flavor:  # optional GPU override, e.g. `loops rtx-pro-6000`
-        spec["flavor"] = flavor[0]
-    secrets = None
+    dry_run = "--dry-run" in flags
+    for f in flags:
+        if f.startswith("--flavor="):
+            spec["flavor"] = f.split("=", 1)[1]
+        elif f != "--dry-run":
+            raise SystemExit(f"unknown flag {f}; script options go after `--`")
     if "config" in spec:
+        if passed:
+            raise SystemExit(f"{which} takes no script options")
         command = sft_command(HERE / spec["config"], spec["repo"])
-        secrets = {"HF_TOKEN": get_token()}
     else:
         code = script(*spec["source"])
         compile(code, f"<{which}>", "exec")  # fail here, not on a paid GPU
-        command = ["python3", "-c", code]
+        command = ["python3", "-c", code, *passed]
+    secrets = {"HF_TOKEN": get_token()} if spec["image"] == HALO_IMAGE else None
     if dry_run:
-        print(command[-1])
+        print(command[2] if command[0] == "python3" else command[-1], *passed)
         raise SystemExit
     job = run_job(image=spec["image"], command=command, flavor=spec["flavor"], timeout=spec["timeout"],
                   secrets=secrets, name=f"looptrace-{which}")
