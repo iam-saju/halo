@@ -53,20 +53,30 @@ def rand_expr(rng: random.Random, live: list[str]) -> tuple[str, list[str]]:
     return f"({a} + {b} + {c}) % {MOD}", [a, b]
 
 
-def build_program(rng: random.Random, n_vars: int, n_stmts: int, loop_prob: float) -> list:
+def rand_stmt(rng: random.Random, names: list[str], copy_only: bool) -> Stmt:
+    """One assignment: a random expression, or with `copy_only` a copy from a different variable (`b = a`; a
+    self-copy would add depth without adding work)."""
+    if copy_only:
+        target = rng.choice(names)
+        source = rng.choice([n for n in names if n != target])
+        return Stmt(target, source, [source])
+    expr, reads = rand_expr(rng, names)
+    return Stmt(rng.choice(names), expr, reads)
+
+
+def build_program(rng: random.Random, n_vars: int, n_stmts: int, loop_prob: float, copy_only: bool = False) -> list:
     """Returns a list of items: Stmt or ("for", repeats, [Stmt, ...])."""
     names = rng.sample(VAR_NAMES, n_vars)
-    items: list = [Stmt(v, str(rng.randint(0, 20)), []) for v in names]  # initialisers
+    # copies never change a value, so copy-only programs start from the full range 0-99 to keep answers spread
+    items: list = [Stmt(v, str(rng.randint(0, MOD - 1 if copy_only else 20)), []) for v in names]  # initialisers
     for _ in range(n_stmts):
         if rng.random() < loop_prob:
             body = []
             for _ in range(rng.randint(1, 2)):
-                expr, reads = rand_expr(rng, names)
-                body.append(Stmt(rng.choice(names), expr, reads))
+                body.append(rand_stmt(rng, names, copy_only))
             items.append(("for", rng.randint(2, 4), body))
         else:
-            expr, reads = rand_expr(rng, names)
-            items.append(Stmt(rng.choice(names), expr, reads))
+            items.append(rand_stmt(rng, names, copy_only))
     return items
 
 
@@ -108,10 +118,10 @@ def trace(items: list) -> tuple[dict, dict, int, int]:
     return env, depth, steps, overwrites
 
 
-def make_row(rng: random.Random, idx: int) -> dict:
+def make_row(rng: random.Random, idx: int, copy_only: bool = False) -> dict:
     n_vars = rng.randint(2, 5)
     n_stmts = rng.randint(1, 12)
-    items = build_program(rng, n_vars, n_stmts, loop_prob=rng.choice([0.0, 0.2, 0.4]))
+    items = build_program(rng, n_vars, n_stmts, loop_prob=rng.choice([0.0, 0.2, 0.4]), copy_only=copy_only)
     env, depth, steps, overwrites = trace(items)
     target = rng.choice(sorted(env))
     code = render(items)
@@ -139,13 +149,14 @@ def question(row: dict) -> str:
 
 
 def generate(n: int, min_depth: int, max_depth: int, seed: int, *, exclude: frozenset[str] = frozenset(),
-             balance_answers: bool = False) -> tuple[list[dict], int]:
+             balance_answers: bool = False, copy_only: bool = False) -> tuple[list[dict], int]:
     """Rejection-sample `n` unique programs, the same number at every depth (a balanced difficulty curve).
 
     `exclude` holds program texts that must not appear (other splits). `balance_answers` caps each answer at twice
     its even share per depth (2 * ceil(per_depth / 100)): the raw generator favours small values, and shallow
     programs cannot reach large ones at all, so an exact even split is infeasible. Both default off, which
-    reproduces the original sample for a given seed.
+    reproduces the original sample for a given seed. `copy_only` makes every assignment a bare copy (`b = a`), the
+    same structure and distractors with no arithmetic, to tell the cost of a lookup from the cost of a step's math.
     """
     rng = random.Random(seed)
     depths = list(range(min_depth, max_depth + 1))
@@ -159,7 +170,7 @@ def generate(n: int, min_depth: int, max_depth: int, seed: int, *, exclude: froz
         tries += 1
         if tries > 5_000_000:
             raise SystemExit(f"could not fill bins: { {d: len(v) for d, v in bins.items()} }")
-        row = make_row(rng, tries)
+        row = make_row(rng, tries, copy_only)
         d = row["depth"]
         if (d in bins and len(bins[d]) < per_bin and row["code"] not in seen_code
                 and per_answer[d, row["answer"]] < cap):

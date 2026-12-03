@@ -6,7 +6,8 @@ as 100-way-correct when the true answer is the top-ranked of the 100 answer toke
 
 Sets:     baseline (the 320 programs of gen_programs.generate(320, 1, 16, 0)), in_dist and heldout (the `eval`
           config of the private dataset build_sft_data.py wrote), and train (20 programs per depth drawn from the
-          training split itself, to tell underfitting from failing to generalise).
+          training split itself, to tell underfitting from failing to generalise), and copy (240 programs at
+          depths 1-12 whose every assignment is a bare copy `b = a`: lookups with no arithmetic).
 Variants: empty_think   prefill `<|message_model|><|content_thinking|><|end_message|><|message_model|><|content_text|>`
           fewshot_empty_think   the same after three solved examples as earlier turns
           natural       prefill `<|message_model|>` only; the reply `<|content_text|>N<|end_message|>` is what
@@ -75,6 +76,8 @@ def load_sets(names: list[str]) -> dict[str, list[dict]]:
             sets[name] = generate(320, 1, 16, 0)[0]
         elif name == "train":
             sets[name] = train_sample()
+        elif name == "copy":
+            sets[name] = generate(240, 1, 12, 500, copy_only=True)[0]
         else:
             sets[name] = list(load_dataset(EVAL_DATASET, "eval", split=name))
     return sets

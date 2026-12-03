@@ -5,6 +5,7 @@
   python looptrace/hf_launch.py smoke   # Halo SFT on configs/sft_smoke.yaml, output pushed to a private repo
   python looptrace/hf_launch.py run1    # Halo SFT on configs/sft_run1.yaml, output pushed to a private repo
   python looptrace/hf_launch.py run2    # run1 with a random pass count per forward (sft_random_passes.py)
+  python looptrace/hf_launch.py gates   # run2 plus full training of the message gates between passes
 Flags before `--`: `--flavor=<gpu>` overrides the GPU, `--dry-run` prints the command and launches nothing.
 
 A script job runs a single `python -c` script, so local imports are pasted in: for `score`, gen_programs.py goes
@@ -78,6 +79,8 @@ JOBS = {
                  repo="sajuofficial/looptrace-sft-run1"),
     "run2": dict(image=HALO_IMAGE, flavor="rtx-pro-6000", timeout="2h", config="configs/sft_run2.yaml",
                  repo="sajuofficial/looptrace-sft-run2", wrapper="sft_random_passes.py"),
+    "gates": dict(image=HALO_IMAGE, flavor="rtx-pro-6000", timeout="2h", config="configs/sft_gates.yaml",
+                  repo="sajuofficial/looptrace-sft-gates", wrapper="sft_random_passes.py"),
 }
 
 if __name__ == "__main__":

@@ -1,0 +1,52 @@
+# SFT "gates": run 2 (random 1-5 passes per training forward) plus full training of the channel between passes,
+# the 48 message gates (q/k/v/mlp_message_gate of the 12 looped layers) and the message queries (message_input).
+# Run 2 left them frozen and its accuracy did not rise past 3 passes; this tests whether that channel is the limit.
+# Expected trainable parameters: 7,716,864 LoRA + 48 x 589,824 gate + 110,592 query = 36,139,008.
+# Launch: python looptrace/hf_launch.py gates
+
+# --- Model ---
+model_name_or_path: thinkingmachines/TML-d24-varloop-research
+pad_token: "<|endoftext|>"
+moe_balancing: none
+
+# --- LoRA (Halo defaults r=16, alpha 32, text-tower attention, experts frozen) ---
+use_peft: true
+lora_dropout: 0.0
+lora_target_modules: '.*language_model\.layers\.\d+\.self_attn\.(q_proj|k_proj|v_proj|relative_position_bias|o_proj)\.linear'
+lora_modules_to_save:  # full-trained copies of the inter-pass channel
+- q_message_gate
+- k_message_gate
+- v_message_gate
+- mlp_message_gate
+- message_input
+
+# --- Dataset ---
+dataset:
+- sajuofficial/looptrace-nocot-trace@train
+conversation_field: messages
+assistant_message_template: "<|message_model|>"
+test_size: 0.01
+dataset_num_proc: 8
+
+# --- Sequence ---
+packing: true
+max_length: 2048
+per_device_train_batch_size: 1
+per_device_eval_batch_size: 1
+gradient_accumulation_steps: 4
+gradient_checkpointing_kwargs:
+  use_reentrant: true
+
+# --- Optimizer & LR ---
+learning_rate: 1.0e-04
+lr_scheduler_type: cosine
+warmup_steps: 10
+num_train_epochs: 1.0
+
+# --- Checkpointing & logging ---
+output_dir: /tmp/out/sft-gates
+save_strategy: epoch
+eval_strategy: steps
+eval_steps: 50
+logging_steps: 1
+report_to: none
