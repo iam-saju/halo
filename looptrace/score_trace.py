@@ -5,7 +5,8 @@ token matches at every reply position up to the closing `<|end_message|>` (what 
 as 100-way-correct when the true answer is the top-ranked of the 100 answer tokens 0-99.
 
 Sets:     baseline (the 320 programs of gen_programs.generate(320, 1, 16, 0)), in_dist and heldout (the `eval`
-          config of the private dataset build_sft_data.py wrote).
+          config of the private dataset build_sft_data.py wrote), and train (20 programs per depth drawn from the
+          training split itself, to tell underfitting from failing to generalise).
 Variants: empty_think   prefill `<|message_model|><|content_thinking|><|end_message|><|message_model|><|content_text|>`
           fewshot_empty_think   the same after three solved examples as earlier turns
           natural       prefill `<|message_model|>` only; the reply `<|content_text|>N<|end_message|>` is what
@@ -21,6 +22,8 @@ from __future__ import annotations
 
 import argparse
 import json
+import random
+import re
 import time
 
 import torch
@@ -47,11 +50,31 @@ VARIANTS = {  # name: (prefill after the prompt, reply text before the number)
 }
 
 
+def train_sample(per_depth: int = 20, seed: int = 0) -> list[dict]:
+    """Training rows, `per_depth` per depth, rebuilt from their chat text into the generator's row fields."""
+    by_depth: dict[int, list[dict]] = {}
+    for r in load_dataset(EVAL_DATASET, split="train"):
+        by_depth.setdefault(r["depth"], []).append(r)
+    rng, rows = random.Random(seed), []
+    for depth in sorted(by_depth):
+        for r in rng.sample(by_depth[depth], per_depth):
+            user, reply = r["messages"][0]["content"], r["messages"][1]["content"]
+            m = re.fullmatch(r"What is the final value of `(\w+)` after this Python code runs\?\n\n```python\n(.*)\n```"
+                             r"\n\nReply with the number only\.", user, re.S)
+            row = {"id": r["id"], "query": m.group(1), "code": m.group(2), "answer": reply, "depth": depth,
+                   "steps": None, "overwrites": None, "has_loop": "for _ in range" in m.group(2)}
+            assert question(row) == user, r["id"]
+            rows.append(row)
+    return rows
+
+
 def load_sets(names: list[str]) -> dict[str, list[dict]]:
     sets = {}
     for name in names:
         if name == "baseline":
             sets[name] = generate(320, 1, 16, 0)[0]
+        elif name == "train":
+            sets[name] = train_sample()
         else:
             sets[name] = list(load_dataset(EVAL_DATASET, "eval", split=name))
     return sets
