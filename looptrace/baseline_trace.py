@@ -19,7 +19,7 @@ import torch
 from transformers import AutoModelForImageTextToText, AutoProcessor
 
 try:
-    from gen_programs import generate
+    from gen_programs import generate, question
 except ImportError:  # on HF Jobs the launcher pastes gen_programs.py above this file
     pass
 
@@ -32,11 +32,6 @@ BATCH = 8  # few-shot prompts are ~4x longer
 # three solved examples (answered with the number only) as earlier chat turns.
 PREFILL = "<|message_model|><|content_thinking|><|end_message|><|message_model|><|content_text|>"
 VARIANTS = ("empty_think", "fewshot_empty_think")
-
-
-def question(row: dict) -> str:
-    return (f"What is the final value of `{row['query']}` after this Python code runs?\n\n"
-            f"```python\n{row['code']}\n```\n\nReply with the number only.")
 
 
 def main():

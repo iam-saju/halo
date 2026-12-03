@@ -132,22 +132,40 @@ def make_row(rng: random.Random, idx: int) -> dict:
     }
 
 
-def generate(n: int, min_depth: int, max_depth: int, seed: int) -> tuple[list[dict], int]:
-    """Rejection-sample `n` unique programs, the same number at every depth (a balanced difficulty curve)."""
+def question(row: dict) -> str:
+    """The user turn for one program: the same wording for training, scoring and every baseline."""
+    return (f"What is the final value of `{row['query']}` after this Python code runs?\n\n"
+            f"```python\n{row['code']}\n```\n\nReply with the number only.")
+
+
+def generate(n: int, min_depth: int, max_depth: int, seed: int, *, exclude: frozenset[str] = frozenset(),
+             balance_answers: bool = False) -> tuple[list[dict], int]:
+    """Rejection-sample `n` unique programs, the same number at every depth (a balanced difficulty curve).
+
+    `exclude` holds program texts that must not appear (other splits). `balance_answers` caps each answer at twice
+    its even share per depth (2 * ceil(per_depth / 100)): the raw generator favours small values, and shallow
+    programs cannot reach large ones at all, so an exact even split is infeasible. Both default off, which
+    reproduces the original sample for a given seed.
+    """
     rng = random.Random(seed)
     depths = list(range(min_depth, max_depth + 1))
     per_bin = n // len(depths)
+    cap = 2 * -(-per_bin // MOD) if balance_answers else per_bin
     bins: dict[int, list] = {d: [] for d in depths}
-    seen_code: set[str] = set()
+    per_answer: Counter = Counter()
+    seen_code: set[str] = set(exclude)
     tries = 0
     while any(len(v) < per_bin for v in bins.values()):
         tries += 1
         if tries > 5_000_000:
             raise SystemExit(f"could not fill bins: { {d: len(v) for d, v in bins.items()} }")
         row = make_row(rng, tries)
-        if row["depth"] in bins and len(bins[row["depth"]]) < per_bin and row["code"] not in seen_code:
+        d = row["depth"]
+        if (d in bins and len(bins[d]) < per_bin and row["code"] not in seen_code
+                and per_answer[d, row["answer"]] < cap):
             seen_code.add(row["code"])
-            bins[row["depth"]].append(row)
+            per_answer[d, row["answer"]] += 1
+            bins[d].append(row)
     rows = [r for d in depths for r in bins[d]]
     rng.shuffle(rows)
     return rows, tries
