@@ -132,6 +132,27 @@ def make_row(rng: random.Random, idx: int) -> dict:
     }
 
 
+def generate(n: int, min_depth: int, max_depth: int, seed: int) -> tuple[list[dict], int]:
+    """Rejection-sample `n` unique programs, the same number at every depth (a balanced difficulty curve)."""
+    rng = random.Random(seed)
+    depths = list(range(min_depth, max_depth + 1))
+    per_bin = n // len(depths)
+    bins: dict[int, list] = {d: [] for d in depths}
+    seen_code: set[str] = set()
+    tries = 0
+    while any(len(v) < per_bin for v in bins.values()):
+        tries += 1
+        if tries > 5_000_000:
+            raise SystemExit(f"could not fill bins: { {d: len(v) for d, v in bins.items()} }")
+        row = make_row(rng, tries)
+        if row["depth"] in bins and len(bins[row["depth"]]) < per_bin and row["code"] not in seen_code:
+            seen_code.add(row["code"])
+            bins[row["depth"]].append(row)
+    rows = [r for d in depths for r in bins[d]]
+    rng.shuffle(rows)
+    return rows, tries
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--n", type=int, default=1000, help="rows to write")
@@ -141,24 +162,7 @@ def main():
     ap.add_argument("--out", required=True)
     args = ap.parse_args()
 
-    rng = random.Random(args.seed)
-    depths = list(range(args.min_depth, args.max_depth + 1))
-    per_bin = args.n // len(depths)
-    bins: dict[int, list] = {d: [] for d in depths}
-    seen_code: set[str] = set()
-    tries = 0
-    # rejection-sample so every depth gets the same number of rows (a balanced difficulty curve)
-    while any(len(v) < per_bin for v in bins.values()):
-        tries += 1
-        if tries > 5_000_000:
-            raise SystemExit(f"could not fill bins: { {d: len(v) for d, v in bins.items()} }")
-        row = make_row(rng, tries)
-        if row["depth"] in bins and len(bins[row["depth"]]) < per_bin and row["code"] not in seen_code:
-            seen_code.add(row["code"])
-            bins[row["depth"]].append(row)
-
-    rows = [r for d in depths for r in bins[d]]
-    rng.shuffle(rows)
+    rows, tries = generate(args.n, args.min_depth, args.max_depth, args.seed)
     with open(args.out, "w") as f:
         for r in rows:
             f.write(json.dumps(r) + "\n")
