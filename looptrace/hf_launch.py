@@ -4,6 +4,7 @@
   python looptrace/hf_launch.py loops   # idea A reproduction (repro_loops.py), vLLM image
   python looptrace/hf_launch.py smoke   # Halo SFT on configs/sft_smoke.yaml, output pushed to a private repo
   python looptrace/hf_launch.py run1    # Halo SFT on configs/sft_run1.yaml, output pushed to a private repo
+  python looptrace/hf_launch.py run2    # run1 with a random pass count per forward (sft_random_passes.py)
 Flags before `--`: `--flavor=<gpu>` overrides the GPU, `--dry-run` prints the command and launches nothing.
 
 A script job runs a single `python -c` script, so local imports are pasted in: for `score`, gen_programs.py goes
@@ -34,11 +35,17 @@ def script(*names: str) -> str:
     return FUTURE + "\n\n".join(parts)
 
 
-def sft_command(config: Path, repo: str) -> list[str]:
+def sft_command(config: Path, repo: str, wrapper: str | None = None) -> list[str]:
     text = config.read_text()
+    wrapped = (HERE / wrapper).read_text() if wrapper else None
     out = re.search(r"^output_dir:\s*(\S+)", text, re.M)
-    if not out or "HALO_EOF" in text:
-        raise SystemExit(f"{config}: needs an output_dir line and must not contain the heredoc marker")
+    if not out or "HALO_EOF" in text or (wrapped and "HALO_EOF" in wrapped):
+        raise SystemExit(f"{config}: needs an output_dir line, and no inlined file may contain the heredoc marker")
+    launch = "scripts/training/sft.py /tmp/run.yaml"
+    wrapper_file = ""
+    if wrapped:
+        wrapper_file = f"cat > /tmp/wrapper.py <<'HALO_EOF'\n{wrapped}HALO_EOF\n"
+        launch = f"/tmp/wrapper.py {launch}"
     fetch = ("import io, tarfile, urllib.request; "
              f"data = urllib.request.urlopen('https://codeload.github.com/whitecircle/halo/tar.gz/{HALO_COMMIT}').read(); "
              "tarfile.open(fileobj=io.BytesIO(data)).extractall('/tmp/src')")
@@ -51,9 +58,9 @@ python3 -c "{fetch}"
 cd /tmp/src/halo-{HALO_COMMIT}
 cat > /tmp/run.yaml <<'HALO_EOF'
 {text}HALO_EOF
-nvidia-smi --query-gpu=name,memory.total --format=csv
+{wrapper_file}nvidia-smi --query-gpu=name,memory.total --format=csv
 CUDA_VISIBLE_DEVICES=0 PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True PYTHONPATH=$PWD \\
-    python scripts/training/sft.py /tmp/run.yaml
+    python {launch}
 find {out.group(1)} -maxdepth 2 -type f -printf '%s %p\\n'
 python3 -c "{push}" {out.group(1)} {repo}
 echo "pushed to https://huggingface.co/{repo}"
@@ -69,6 +76,8 @@ JOBS = {
                   repo="sajuofficial/looptrace-sft-smoke"),
     "run1": dict(image=HALO_IMAGE, flavor="rtx-pro-6000", timeout="2h", config="configs/sft_run1.yaml",
                  repo="sajuofficial/looptrace-sft-run1"),
+    "run2": dict(image=HALO_IMAGE, flavor="rtx-pro-6000", timeout="2h", config="configs/sft_run2.yaml",
+                 repo="sajuofficial/looptrace-sft-run2", wrapper="sft_random_passes.py"),
 }
 
 if __name__ == "__main__":
@@ -86,7 +95,7 @@ if __name__ == "__main__":
     if "config" in spec:
         if passed:
             raise SystemExit(f"{which} takes no script options")
-        command = sft_command(HERE / spec["config"], spec["repo"])
+        command = sft_command(HERE / spec["config"], spec["repo"], spec.get("wrapper"))
     else:
         code = script(*spec["source"])
         compile(code, f"<{which}>", "exec")  # fail here, not on a paid GPU
