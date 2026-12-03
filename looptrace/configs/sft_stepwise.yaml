@@ -1,0 +1,45 @@
+# Idea C, stepwise internalisation (Deng et al. 2024, arXiv 2405.14838): one epoch per stage of
+# sajuofficial/looptrace-stepwise (s0 writes the whole dependency slice, s3 the answer only), each stage after s0
+# starting from the previous stage's adapter with a fresh optimizer. Run 1's settings otherwise (3 passes).
+# `STAGE` is replaced per stage by the launcher. Launch: python looptrace/hf_launch.py stepwise
+
+# --- Model ---
+model_name_or_path: thinkingmachines/TML-d24-varloop-research
+pad_token: "<|endoftext|>"
+moe_balancing: none
+
+# --- LoRA (Halo defaults r=16, alpha 32, text-tower attention, experts frozen) ---
+use_peft: true
+lora_dropout: 0.0
+lora_target_modules: '.*language_model\.layers\.\d+\.self_attn\.(q_proj|k_proj|v_proj|relative_position_bias|o_proj)\.linear'
+
+# --- Dataset ---
+dataset:
+- sajuofficial/looptrace-stepwise:STAGE@train
+conversation_field: messages
+assistant_message_template: "<|message_model|>"
+test_size: 0.01
+dataset_num_proc: 8
+
+# --- Sequence ---
+packing: true
+max_length: 2048
+per_device_train_batch_size: 1
+per_device_eval_batch_size: 1
+gradient_accumulation_steps: 4
+gradient_checkpointing_kwargs:
+  use_reentrant: true
+
+# --- Optimizer & LR ---
+learning_rate: 1.0e-04
+lr_scheduler_type: cosine
+warmup_steps: 10
+num_train_epochs: 1.0
+
+# --- Checkpointing & logging ---
+output_dir: /tmp/out/stepwise/STAGE
+save_strategy: epoch
+eval_strategy: steps
+eval_steps: 50
+logging_steps: 1
+report_to: none

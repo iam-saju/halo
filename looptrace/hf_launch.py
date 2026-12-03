@@ -6,6 +6,7 @@
   python looptrace/hf_launch.py run1    # Halo SFT on configs/sft_run1.yaml, output pushed to a private repo
   python looptrace/hf_launch.py run2    # run1 with a random pass count per forward (sft_random_passes.py)
   python looptrace/hf_launch.py gates   # run2 plus full training of the message gates between passes
+  python looptrace/hf_launch.py stepwise   # idea C: 4-stage stepwise internalisation, each stage warm-started
 Flags before `--`: `--flavor=<gpu>` overrides the GPU, `--dry-run` prints the command and launches nothing.
 
 A script job runs a single `python -c` script, so local imports are pasted in: for `score`, gen_programs.py goes
@@ -36,35 +37,73 @@ def script(*names: str) -> str:
     return FUTURE + "\n\n".join(parts)
 
 
+FETCH_HALO = ("import io, tarfile, urllib.request; "
+              f"data = urllib.request.urlopen('https://codeload.github.com/whitecircle/halo/tar.gz/{HALO_COMMIT}').read(); "
+              "tarfile.open(fileobj=io.BytesIO(data)).extractall('/tmp/src')")
+PUSH = ("import sys; from huggingface_hub import HfApi; a = HfApi(); "
+        "a.create_repo(sys.argv[2], private=True, exist_ok=True); "
+        "assert a.repo_info(sys.argv[2]).private, 'output repo is public'; "
+        "a.upload_folder(folder_path=sys.argv[1], repo_id=sys.argv[2], path_in_repo=sys.argv[3] or None, "
+        "commit_message='looptrace sft output')")
+RUN_SFT = "CUDA_VISIBLE_DEVICES=0 PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True PYTHONPATH=$PWD python"
+
+
+def heredoc(path: str, text: str) -> str:
+    if "HALO_EOF" in text:
+        raise SystemExit(f"{path}: an inlined file may not contain the heredoc marker")
+    return f"cat > {path} <<'HALO_EOF'\n{text}HALO_EOF\n"
+
+
+def output_dir(text: str, config: Path) -> str:
+    out = re.search(r"^output_dir:\s*(\S+)", text, re.M)
+    if not out:
+        raise SystemExit(f"{config}: needs an output_dir line")
+    return out.group(1)
+
+
 def sft_command(config: Path, repo: str, wrapper: str | None = None) -> list[str]:
     text = config.read_text()
-    wrapped = (HERE / wrapper).read_text() if wrapper else None
-    out = re.search(r"^output_dir:\s*(\S+)", text, re.M)
-    if not out or "HALO_EOF" in text or (wrapped and "HALO_EOF" in wrapped):
-        raise SystemExit(f"{config}: needs an output_dir line, and no inlined file may contain the heredoc marker")
+    out = output_dir(text, config)
     launch = "scripts/training/sft.py /tmp/run.yaml"
     wrapper_file = ""
-    if wrapped:
-        wrapper_file = f"cat > /tmp/wrapper.py <<'HALO_EOF'\n{wrapped}HALO_EOF\n"
+    if wrapper:
+        wrapper_file = heredoc("/tmp/wrapper.py", (HERE / wrapper).read_text())
         launch = f"/tmp/wrapper.py {launch}"
-    fetch = ("import io, tarfile, urllib.request; "
-             f"data = urllib.request.urlopen('https://codeload.github.com/whitecircle/halo/tar.gz/{HALO_COMMIT}').read(); "
-             "tarfile.open(fileobj=io.BytesIO(data)).extractall('/tmp/src')")
-    push = ("import sys; from huggingface_hub import HfApi; a = HfApi(); "
-            "a.create_repo(sys.argv[2], private=True, exist_ok=True); "
-            "assert a.repo_info(sys.argv[2]).private, 'output repo is public'; "
-            "a.upload_folder(folder_path=sys.argv[1], repo_id=sys.argv[2], commit_message='looptrace sft output')")
     bash = f"""set -euo pipefail
-python3 -c "{fetch}"
+python3 -c "{FETCH_HALO}"
 cd /tmp/src/halo-{HALO_COMMIT}
-cat > /tmp/run.yaml <<'HALO_EOF'
-{text}HALO_EOF
-{wrapper_file}nvidia-smi --query-gpu=name,memory.total --format=csv
-CUDA_VISIBLE_DEVICES=0 PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True PYTHONPATH=$PWD \\
-    python {launch}
-find {out.group(1)} -maxdepth 2 -type f -printf '%s %p\\n'
-python3 -c "{push}" {out.group(1)} {repo}
+{heredoc("/tmp/run.yaml", text)}{wrapper_file}nvidia-smi --query-gpu=name,memory.total --format=csv
+{RUN_SFT} {launch}
+find {out} -maxdepth 2 -type f -printf '%s %p\\n'
+python3 -c "{PUSH}" {out} {repo} ""
 echo "pushed to https://huggingface.co/{repo}"
+"""
+    return ["bash", "-c", bash]
+
+
+def stepwise_command(config: Path, repo: str, stages: int) -> list[str]:
+    """Stages s0..s{stages-1} of the stepwise curriculum in one job: `STAGE` in the config names the stage, every
+    stage after s0 starts from the previous stage's adapter (sft_warm_start.py), and each pushes to repo/<stage>."""
+    text = config.read_text()
+    out = output_dir(text, config)
+    if "STAGE" not in out:
+        raise SystemExit(f"{config}: output_dir must contain STAGE")
+    bash = f"""set -euo pipefail
+python3 -c "{FETCH_HALO}"
+cd /tmp/src/halo-{HALO_COMMIT}
+{heredoc("/tmp/template.yaml", text)}{heredoc("/tmp/warm_start.py", (HERE / "sft_warm_start.py").read_text())}nvidia-smi --query-gpu=name,memory.total --format=csv
+for s in $(seq 0 {stages - 1}); do
+  sed "s/STAGE/s$s/g" /tmp/template.yaml > /tmp/run.yaml
+  echo "=== stage s$s ==="
+  if [ "$s" = 0 ]; then
+    {RUN_SFT} scripts/training/sft.py /tmp/run.yaml
+  else
+    WARM_START_ADAPTER={out.replace("STAGE", "s$((s - 1))")} {RUN_SFT} /tmp/warm_start.py scripts/training/sft.py /tmp/run.yaml
+  fi
+  find {out.replace("STAGE", "s$s")} -maxdepth 2 -type f -printf '%s %p\\n'
+  python3 -c "{PUSH}" {out.replace("STAGE", "s$s")} {repo} s$s
+  echo "pushed stage s$s to https://huggingface.co/{repo}"
+done
 """
     return ["bash", "-c", bash]
 
@@ -81,6 +120,8 @@ JOBS = {
                  repo="sajuofficial/looptrace-sft-run2", wrapper="sft_random_passes.py"),
     "gates": dict(image=HALO_IMAGE, flavor="rtx-pro-6000", timeout="2h", config="configs/sft_gates.yaml",
                   repo="sajuofficial/looptrace-sft-gates", wrapper="sft_random_passes.py"),
+    "stepwise": dict(image=HALO_IMAGE, flavor="rtx-pro-6000", timeout="5h", config="configs/sft_stepwise.yaml",
+                     repo="sajuofficial/looptrace-sft-stepwise", stages=4),
 }
 
 if __name__ == "__main__":
@@ -98,7 +139,10 @@ if __name__ == "__main__":
     if "config" in spec:
         if passed:
             raise SystemExit(f"{which} takes no script options")
-        command = sft_command(HERE / spec["config"], spec["repo"], spec.get("wrapper"))
+        if "stages" in spec:
+            command = stepwise_command(HERE / spec["config"], spec["repo"], spec["stages"])
+        else:
+            command = sft_command(HERE / spec["config"], spec["repo"], spec.get("wrapper"))
     else:
         code = script(*spec["source"])
         compile(code, f"<{which}>", "exec")  # fail here, not on a paid GPU
