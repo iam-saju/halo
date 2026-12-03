@@ -28,13 +28,15 @@ def script(*names: str) -> str:
 JOBS = {
     "trace": dict(image="public.ecr.aws/whitecircle/halo:blackwell-1.3.0", flavor="rtx-pro-6000", timeout="1h",
                   source=("gen_programs.py", "baseline_trace.py")),
-    "loops": dict(image="vllm/vllm-openai:inkling-2-mini", flavor="h200", timeout="100m",
+    "loops": dict(image="vllm/vllm-openai:inkling-2-mini", flavor="rtx-pro-6000", timeout="100m",
                   source=("repro_loops.py",)),
 }
 
 if __name__ == "__main__":
     which = sys.argv[1]
-    spec = JOBS[which]
+    spec = dict(JOBS[which])
+    if len(sys.argv) > 2:  # optional GPU override, e.g. `loops rtx-pro-6000`
+        spec["flavor"] = sys.argv[2]
     code = script(*spec["source"])
     compile(code, f"<{which}>", "exec")  # fail here, not on a paid GPU
     job = run_job(image=spec["image"], command=["python3", "-c", code], flavor=spec["flavor"],

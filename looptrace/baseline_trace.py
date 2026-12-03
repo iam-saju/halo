@@ -26,7 +26,12 @@ except ImportError:  # on HF Jobs the launcher pastes gen_programs.py above this
 MODEL_ID = "thinkingmachines/TML-d24-varloop-research"
 PASS_COUNTS = (1, 2, 3, 4, 5)
 N_PROGRAMS, MIN_DEPTH, MAX_DEPTH, SEED = 320, 1, 16, 0
-BATCH = 16
+BATCH = 8  # few-shot prompts are ~4x longer
+# Measured 2026-12-03: pre-filling only `<|message_model|><|content_text|>` fails, the model opens with "We" (reasoning)
+# on 100% of items, at effort 0.9 and 0.0. So the thinking block is pre-filled closed, and one variant adds
+# three solved examples (answered with the number only) as earlier chat turns.
+PREFILL = "<|message_model|><|content_thinking|><|end_message|><|message_model|><|content_text|>"
+VARIANTS = ("empty_think", "fewshot_empty_think")
 
 
 def question(row: dict) -> str:
@@ -49,19 +54,34 @@ def main():
                 loop["num_passes"] = count
 
     # Build (prefix ids, answer ids) once; the prefix ends with special tokens, so splitting there is safe.
-    items = []
-    for r in rows:
-        prompt = tok.apply_chat_template([{"role": "user", "content": question(r)}],
-                                         add_generation_prompt=True, tokenize=False)
-        prefill = "<|content_text|>" if prompt.endswith("<|message_model|>") else "<|message_model|><|content_text|>"
-        prefix = tok(prompt + prefill, add_special_tokens=False)["input_ids"]
-        answer = tok(r["answer"] + "<|end_message|>", add_special_tokens=False)["input_ids"]
-        items.append((r, prefix, answer))
-    print("example prompt + prefill:\n" + tok.decode(items[0][1]) + "\nanswer tokens:",
-          [tok.decode([t]) for t in items[0][2]], flush=True)
+    shots_pool, _ = generate(48, 2, 7, SEED + 1)  # different seed, so no overlap with the eval programs
+    shots = [next(r for r in shots_pool if r["depth"] == d) for d in (2, 4, 6)]
+    history = [m for r in shots for m in ({"role": "user", "content": question(r)},
+                                          {"role": "assistant", "content": r["answer"]})]
+    items = {v: [] for v in VARIANTS}
+    for v in VARIANTS:
+        for r in rows:
+            msgs = (history if v.startswith("fewshot") else []) + [{"role": "user", "content": question(r)}]
+            prompt = tok.apply_chat_template(msgs, add_generation_prompt=True, tokenize=False)
+            prefix = tok(prompt + PREFILL, add_special_tokens=False)["input_ids"]
+            answer = tok(r["answer"] + "<|end_message|>", add_special_tokens=False)["input_ids"]
+            items[v].append((r, prefix, answer))
+        print(f"=== {v}: example prompt + prefill ===\n" + tok.decode(items[v][0][1]) + "\nanswer tokens:",
+              [tok.decode([t]) for t in items[v][0][2]], flush=True)
 
+    # Every answer 0-99 must be one token, so one forward gives a 100-way choice at the first answer position.
+    cand = [tok(str(v), add_special_tokens=False)["input_ids"] for v in range(100)]
+    assert all(len(c) == 1 for c in cand), [str(v) for v, c in enumerate(cand) if len(c) != 1]
+    cand_ids = torch.tensor([c[0] for c in cand], device="cuda")
     pad = tok.pad_token_id if tok.pad_token_id is not None else 0
+    for variant in VARIANTS:
+        score(model, tok, set_passes, cand_ids, pad, variant, items[variant])
+
+
+def score(model, tok, set_passes, cand_ids, pad, variant: str, items: list) -> None:
+    """Score every item at every pass count; print ROW lines and a depth x passes table."""
     results: dict[tuple[int, int], list[bool]] = {}
+    greedy: dict[int, list[bool]] = {}
     for count in PASS_COUNTS:
         set_passes(count)
         started = time.time()
@@ -81,17 +101,25 @@ def main():
                 pos = torch.arange(len(p) - 1, len(p) - 1 + len(a), device=logp.device)
                 target = torch.tensor(a, device=logp.device)
                 top = logp[i, pos].argmax(-1)
-                correct = bool((top == target).all())
-                row = {"id": r["id"], "passes": count, "depth": r["depth"], "steps": r["steps"],
+                correct = bool((top == target).all())  # what greedy decoding would print
+                scores = logp[i, pos[0], cand_ids]  # 100-way choice among the possible answers
+                choice = int(scores.argmax())
+                rank = int((scores > scores[int(r["answer"])]).sum())
+                row = {"variant": variant, "id": r["id"], "passes": count, "depth": r["depth"], "steps": r["steps"],
                        "overwrites": r["overwrites"], "has_loop": r["has_loop"], "answer": r["answer"],
-                       "pred_first": tok.decode([int(top[0])]), "correct": correct,
+                       "pred_first": tok.decode([int(top[0])]), "greedy_correct": correct,
+                       "choice": choice, "correct": choice == int(r["answer"]), "rank": rank,
+                       "p_numbers": round(float(scores.exp().sum()), 4),
                        "logp": round(float(logp[i, pos, target].sum()), 4)}
                 print("ROW " + json.dumps(row), flush=True)
-                results.setdefault((count, r["depth"]), []).append(correct)
-        print(f"passes={count} done in {time.time() - started:.0f} s", flush=True)
+                results.setdefault((count, r["depth"]), []).append(row["correct"])
+                greedy.setdefault(count, []).append(correct)
+        print(f"{variant} passes={count} done in {time.time() - started:.0f} s", flush=True)
 
     depths = sorted({d for _, d in results})
-    print("\naccuracy (%), no written reasoning; rows = depth, columns = passes")
+    print(f"\n=== {variant} ===")
+    print("greedy exact-match (%) by passes:", {c: round(100 * sum(v) / len(v), 1) for c, v in greedy.items()})
+    print("\n100-way choice accuracy (%), no written reasoning, chance = 1; rows = depth, columns = passes")
     print("depth " + " ".join(f"{c:>5}" for c in PASS_COUNTS))
     for d in depths:
         print(f"{d:>5} " + " ".join(f"{100 * sum(results[c, d]) / len(results[c, d]):5.0f}" for c in PASS_COUNTS))
