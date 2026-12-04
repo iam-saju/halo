@@ -1,6 +1,7 @@
 """Launch a looptrace job on HuggingFace Jobs and print its id.
 
   python looptrace/hf_launch.py score [-- <score_trace.py options>]   # no-CoT tracing scores, Halo image
+  python looptrace/hf_launch.py sample -- --adapter R --push D   # RL groups sampled from an adapter
   python looptrace/hf_launch.py loops   # idea A reproduction (repro_loops.py), vLLM image
   python looptrace/hf_launch.py smoke   # Halo SFT on configs/sft_smoke.yaml, output pushed to a private repo
   python looptrace/hf_launch.py run1    # Halo SFT on configs/sft_run1.yaml, output pushed to a private repo
@@ -8,6 +9,7 @@
   python looptrace/hf_launch.py gates   # run2 plus full training of the message gates between passes
   python looptrace/hf_launch.py stepwise   # idea C: 4-stage stepwise internalisation, each stage warm-started
   python looptrace/hf_launch.py control4 | stepwise8 | stepwise_p5   # step 1: control, 8 stages, 5 passes
+  python looptrace/hf_launch.py frontier | grpo   # step 2 big SFT run, step 3 offline GRPO
   python looptrace/hf_launch.py grpo_smoke   # 6 offline-GRPO steps on synthetic groups, warm-started
 Flags before `--`: `--flavor=<gpu>` overrides the GPU, `--dry-run` prints the command and launches nothing.
 
@@ -63,15 +65,15 @@ def output_dir(text: str, config: Path) -> str:
     return out.group(1)
 
 
-def sft_command(config: Path, repo: str, wrapper: str | None = None,
+def sft_command(config: Path, repo: str, wrapper: str | tuple[str, ...] | None = None,
                 script: str = "scripts/training/sft.py") -> list[str]:
     text = config.read_text()
     out = output_dir(text, config)
     launch = f"{script} /tmp/run.yaml"
     wrapper_file = ""
-    if wrapper:
-        wrapper_file = heredoc("/tmp/wrapper.py", (HERE / wrapper).read_text())
-        launch = f"/tmp/wrapper.py {launch}"
+    for i, name in enumerate([wrapper] if isinstance(wrapper, str) else list(wrapper or ())):
+        wrapper_file += heredoc(f"/tmp/wrapper{i}.py", (HERE / name).read_text())
+    launch = " ".join(f"/tmp/wrapper{i}.py" for i in range(wrapper_file.count("<<'HALO_EOF'"))) + f" {launch}"
     bash = f"""set -euo pipefail
 python3 -c "{FETCH_HALO}"
 cd /tmp/src/halo-{HALO_COMMIT}
@@ -116,6 +118,7 @@ done
 
 JOBS = {
     "score": dict(image=HALO_IMAGE, flavor="rtx-pro-6000", timeout="1h", source=("gen_programs.py", "score_trace.py")),
+    "sample": dict(image=HALO_IMAGE, flavor="rtx-pro-6000", timeout="1h", source=("gen_programs.py", "sample_grpo.py")),
     "loops": dict(image="vllm/vllm-openai:inkling-2-mini", flavor="rtx-pro-6000", timeout="100m",
                   source=("repro_loops.py",)),
     "smoke": dict(image=HALO_IMAGE, flavor="rtx-pro-6000", timeout="90m", config="configs/sft_smoke.yaml",
@@ -139,6 +142,15 @@ JOBS = {
                        repo="sajuofficial/looptrace-grpo-smoke-out", wrapper="sft_warm_start.py",
                        script="scripts/training/grpo/offline.py",
                        env={"WARM_START_ADAPTER": "sajuofficial/looptrace-sft-stepwise:s3/checkpoint-229"}),
+    # step 2: set PASS_CHOICES to "5" (and --flavor) after E3 if training at 5 passes wins
+    "frontier": dict(image=HALO_IMAGE, flavor="rtx-pro-6000", timeout="8h", config="configs/sft_frontier.yaml",
+                     repo="sajuofficial/looptrace-sft-frontier", wrapper=("sft_warm_start.py", "sft_random_passes.py"),
+                     env={"WARM_START_ADAPTER": "sajuofficial/looptrace-sft-control4:checkpoint-916",
+                          "PASS_CHOICES": "3"}),
+    "grpo": dict(image=HALO_IMAGE, flavor="rtx-pro-6000", timeout="4h", config="configs/grpo_run1.yaml",
+                 repo="sajuofficial/looptrace-grpo-run1", wrapper="sft_warm_start.py",
+                 script="scripts/training/grpo/offline.py",
+                 env={"WARM_START_ADAPTER": "sajuofficial/looptrace-sft-control4:checkpoint-916"}),
 }
 
 if __name__ == "__main__":

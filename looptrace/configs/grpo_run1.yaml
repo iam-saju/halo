@@ -1,0 +1,46 @@
+# Step 3, offline GRPO: groups of 8 answers sampled from the control adapter at depths 2-6 (sample_grpo.py; only
+# groups with both right and wrong answers), LoRA warm-started from the same adapter, 1 epoch.
+# Launch: python looptrace/hf_launch.py grpo
+
+# --- Model ---
+model_name_or_path: thinkingmachines/TML-d24-varloop-research
+pad_token: "<|endoftext|>"
+moe_balancing: none
+
+# --- LoRA (the SFT runs' adapter shape, so the warm start fits) ---
+use_peft: true
+lora_dropout: 0.0
+lora_target_modules: '.*language_model\.layers\.\d+\.self_attn\.(q_proj|k_proj|v_proj|relative_position_bias|o_proj)\.linear'
+
+# --- Dataset ---
+dataset:
+- sajuofficial/looptrace-grpo-control4@train
+test_size: 0.02
+
+# --- Offline GRPO ---
+loss_type: dapo
+advantage_method: quantile_norm
+kl_beta: 0.0
+initial_min_log_prob: -0.5
+max_prompt_length: 512
+max_completion_length: 16
+
+# --- Training ---
+per_device_train_batch_size: 8
+per_device_eval_batch_size: 8
+gradient_accumulation_steps: 4
+gradient_checkpointing: true
+gradient_checkpointing_kwargs:
+  use_reentrant: true
+learning_rate: 2.0e-05
+lr_scheduler_type: cosine
+warmup_steps: 5
+num_train_epochs: 1.0
+
+# --- Output ---
+output_dir: /tmp/out/grpo-run1
+save_strategy: epoch
+eval_strategy: "no"
+logging_steps: 1
+report_to: none
+remove_unused_columns: false
