@@ -1,4 +1,4 @@
-"""Run Halo's SFT script with a random loop pass count (1-5) for every training forward of Inkling-2-Mini.
+"""Run Halo's SFT script with a random loop pass count ($PASS_CHOICES, default 1-5; `5` alone fixes it) for every training forward of Inkling-2-Mini.
 
 Inkling2LoopTextModel.forward reads `config.loop_num_passes` once, when it sets up the loop; nothing else in a
 training forward reads it, and checkpointed layers recompute from saved inputs, so a backward always matches its
@@ -13,6 +13,7 @@ Usage (inside the Halo image, from the Halo source root):
 from __future__ import annotations
 
 import functools
+import os
 import random
 import runpy
 import sys
@@ -20,7 +21,7 @@ from collections import Counter
 
 from transformers.models.inkling2_loop.modeling_inkling2_loop import Inkling2LoopTextModel
 
-PASS_CHOICES = (1, 2, 3, 4, 5)
+PASS_CHOICES = tuple(int(c) for c in os.environ.get("PASS_CHOICES", "1,2,3,4,5").split(","))
 SEED = 0
 
 rng = random.Random(SEED)

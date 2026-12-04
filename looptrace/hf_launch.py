@@ -7,6 +7,8 @@
   python looptrace/hf_launch.py run2    # run1 with a random pass count per forward (sft_random_passes.py)
   python looptrace/hf_launch.py gates   # run2 plus full training of the message gates between passes
   python looptrace/hf_launch.py stepwise   # idea C: 4-stage stepwise internalisation, each stage warm-started
+  python looptrace/hf_launch.py control4 | stepwise8 | stepwise_p5   # step 1: control, 8 stages, 5 passes
+  python looptrace/hf_launch.py grpo_smoke   # 6 offline-GRPO steps on synthetic groups, warm-started
 Flags before `--`: `--flavor=<gpu>` overrides the GPU, `--dry-run` prints the command and launches nothing.
 
 A script job runs a single `python -c` script, so local imports are pasted in: for `score`, gen_programs.py goes
@@ -61,10 +63,11 @@ def output_dir(text: str, config: Path) -> str:
     return out.group(1)
 
 
-def sft_command(config: Path, repo: str, wrapper: str | None = None) -> list[str]:
+def sft_command(config: Path, repo: str, wrapper: str | None = None,
+                script: str = "scripts/training/sft.py") -> list[str]:
     text = config.read_text()
     out = output_dir(text, config)
-    launch = "scripts/training/sft.py /tmp/run.yaml"
+    launch = f"{script} /tmp/run.yaml"
     wrapper_file = ""
     if wrapper:
         wrapper_file = heredoc("/tmp/wrapper.py", (HERE / wrapper).read_text())
@@ -81,24 +84,27 @@ echo "pushed to https://huggingface.co/{repo}"
     return ["bash", "-c", bash]
 
 
-def stepwise_command(config: Path, repo: str, stages: int) -> list[str]:
+def stepwise_command(config: Path, repo: str, stages: int, wrapper: str | None = None) -> list[str]:
     """Stages s0..s{stages-1} of the stepwise curriculum in one job: `STAGE` in the config names the stage, every
-    stage after s0 starts from the previous stage's adapter (sft_warm_start.py), and each pushes to repo/<stage>."""
+    stage after s0 starts from the previous stage's adapter (sft_warm_start.py), and each pushes to repo/<stage>.
+    A `wrapper` runs inside the warm start, around Halo's SFT script."""
     text = config.read_text()
     out = output_dir(text, config)
     if "STAGE" not in out:
         raise SystemExit(f"{config}: output_dir must contain STAGE")
+    wrapper_file = heredoc("/tmp/wrapper.py", (HERE / wrapper).read_text()) if wrapper else ""
+    sft = f"{'/tmp/wrapper.py ' if wrapper else ''}scripts/training/sft.py /tmp/run.yaml"
     bash = f"""set -euo pipefail
 python3 -c "{FETCH_HALO}"
 cd /tmp/src/halo-{HALO_COMMIT}
-{heredoc("/tmp/template.yaml", text)}{heredoc("/tmp/warm_start.py", (HERE / "sft_warm_start.py").read_text())}nvidia-smi --query-gpu=name,memory.total --format=csv
+{heredoc("/tmp/template.yaml", text)}{heredoc("/tmp/warm_start.py", (HERE / "sft_warm_start.py").read_text())}{wrapper_file}nvidia-smi --query-gpu=name,memory.total --format=csv
 for s in $(seq 0 {stages - 1}); do
   sed "s/STAGE/s$s/g" /tmp/template.yaml > /tmp/run.yaml
   echo "=== stage s$s ==="
   if [ "$s" = 0 ]; then
-    {RUN_SFT} scripts/training/sft.py /tmp/run.yaml
+    {RUN_SFT} {sft}
   else
-    WARM_START_ADAPTER={out.replace("STAGE", "s$((s - 1))")} {RUN_SFT} /tmp/warm_start.py scripts/training/sft.py /tmp/run.yaml
+    WARM_START_ADAPTER={out.replace("STAGE", "s$((s - 1))")} {RUN_SFT} /tmp/warm_start.py {sft}
   fi
   find {out.replace("STAGE", "s$s")} -maxdepth 2 -type f -printf '%s %p\\n'
   python3 -c "{PUSH}" {out.replace("STAGE", "s$s")} {repo} s$s
@@ -122,6 +128,17 @@ JOBS = {
                   repo="sajuofficial/looptrace-sft-gates", wrapper="sft_random_passes.py"),
     "stepwise": dict(image=HALO_IMAGE, flavor="rtx-pro-6000", timeout="5h", config="configs/sft_stepwise.yaml",
                      repo="sajuofficial/looptrace-sft-stepwise", stages=4),
+    "control4": dict(image=HALO_IMAGE, flavor="rtx-pro-6000", timeout="3h", config="configs/sft_control4.yaml",
+                     repo="sajuofficial/looptrace-sft-control4"),
+    "stepwise8": dict(image=HALO_IMAGE, flavor="rtx-pro-6000", timeout="5h", config="configs/sft_stepwise8.yaml",
+                      repo="sajuofficial/looptrace-sft-stepwise8", stages=8),
+    "stepwise_p5": dict(image=HALO_IMAGE, flavor="rtx-pro-6000", timeout="6h", config="configs/sft_stepwise_p5.yaml",
+                        repo="sajuofficial/looptrace-sft-stepwise-p5", stages=4, wrapper="sft_random_passes.py",
+                        env={"PASS_CHOICES": "5"}),
+    "grpo_smoke": dict(image=HALO_IMAGE, flavor="rtx-pro-6000", timeout="1h", config="configs/grpo_smoke.yaml",
+                       repo="sajuofficial/looptrace-grpo-smoke-out", wrapper="sft_warm_start.py",
+                       script="scripts/training/grpo/offline.py",
+                       env={"WARM_START_ADAPTER": "sajuofficial/looptrace-sft-stepwise:s3/checkpoint-229"}),
 }
 
 if __name__ == "__main__":
@@ -140,9 +157,10 @@ if __name__ == "__main__":
         if passed:
             raise SystemExit(f"{which} takes no script options")
         if "stages" in spec:
-            command = stepwise_command(HERE / spec["config"], spec["repo"], spec["stages"])
+            command = stepwise_command(HERE / spec["config"], spec["repo"], spec["stages"], spec.get("wrapper"))
         else:
-            command = sft_command(HERE / spec["config"], spec["repo"], spec.get("wrapper"))
+            command = sft_command(HERE / spec["config"], spec["repo"], spec.get("wrapper"),
+                                  spec.get("script", "scripts/training/sft.py"))
     else:
         code = script(*spec["source"])
         compile(code, f"<{which}>", "exec")  # fail here, not on a paid GPU
@@ -152,5 +170,5 @@ if __name__ == "__main__":
         print(command[2] if command[0] == "python3" else command[-1], *passed)
         raise SystemExit
     job = run_job(image=spec["image"], command=command, flavor=spec["flavor"], timeout=spec["timeout"],
-                  secrets=secrets, name=f"looptrace-{which}")
+                  secrets=secrets, env=spec.get("env"), name=f"looptrace-{which}")
     print(job.id, job.url)

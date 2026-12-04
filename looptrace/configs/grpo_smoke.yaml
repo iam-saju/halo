@@ -1,0 +1,47 @@
+# Offline GRPO smoke test on Inkling (step 3 of the plan): 6 steps on 64 synthetic groups (true answer reward 1,
+# 7 wrong answers reward 0), LoRA warm-started from stepwise stage 3 via sft_warm_start.py. Checks that Halo's
+# offline GRPO path loads this model, renders the completions and steps; not a training run.
+# Launch: python looptrace/hf_launch.py grpo_smoke
+
+# --- Model ---
+model_name_or_path: thinkingmachines/TML-d24-varloop-research
+pad_token: "<|endoftext|>"
+moe_balancing: none
+
+# --- LoRA (the SFT runs' adapter shape, so the warm start fits) ---
+use_peft: true
+lora_dropout: 0.0
+lora_target_modules: '.*language_model\.layers\.\d+\.self_attn\.(q_proj|k_proj|v_proj|relative_position_bias|o_proj)\.linear'
+
+# --- Dataset ---
+dataset:
+- sajuofficial/looptrace-grpo-smoke@train
+test_size: 0.1
+
+# --- Offline GRPO ---
+loss_type: dapo
+advantage_method: quantile_norm
+kl_beta: 0.0
+initial_min_log_prob: -0.5
+max_prompt_length: 512
+max_completion_length: 16
+
+# --- Training ---
+per_device_train_batch_size: 8
+per_device_eval_batch_size: 8
+gradient_accumulation_steps: 1
+gradient_checkpointing: true
+gradient_checkpointing_kwargs:
+  use_reentrant: true
+learning_rate: 1.0e-05
+lr_scheduler_type: constant
+max_steps: 6
+
+# --- Output ---
+output_dir: /tmp/out/grpo-smoke
+save_strategy: steps
+save_steps: 6
+eval_strategy: "no"
+logging_steps: 1
+report_to: none
+remove_unused_columns: false
