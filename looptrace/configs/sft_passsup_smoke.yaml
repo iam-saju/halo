@@ -1,0 +1,43 @@
+# Smoke test of sft_pass_supervision.py: 4 optimizer steps, equivalence check on the first forward.
+# Launch: python looptrace/hf_launch.py passsup_smoke
+
+# --- Model ---
+model_name_or_path: thinkingmachines/TML-d24-varloop-research
+pad_token: "<|endoftext|>"
+moe_balancing: none
+
+# --- LoRA (Halo defaults r=16, alpha 32, text-tower attention, experts frozen) ---
+use_peft: true
+lora_dropout: 0.0
+lora_target_modules: '.*language_model\.layers\.\d+\.self_attn\.(q_proj|k_proj|v_proj|relative_position_bias|o_proj)\.linear'
+
+# --- Dataset ---
+dataset:
+- sajuofficial/looptrace-nocot-trace@train
+conversation_field: messages
+assistant_message_template: "<|message_model|>"
+test_size: 0.01
+dataset_num_proc: 8
+
+# --- Sequence ---
+packing: false
+max_length: 2048
+per_device_train_batch_size: 1
+per_device_eval_batch_size: 1
+gradient_accumulation_steps: 8
+gradient_checkpointing_kwargs:
+  use_reentrant: true
+
+# --- Optimizer & LR ---
+learning_rate: 1.0e-04
+lr_scheduler_type: cosine
+warmup_steps: 10
+max_steps: 4
+
+# --- Checkpointing & logging ---
+output_dir: /tmp/out/sft-passsup-smoke
+save_strategy: "no"
+eval_strategy: "no"
+eval_steps: 300
+logging_steps: 1
+report_to: none
