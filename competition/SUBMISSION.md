@@ -51,7 +51,7 @@ https://arxiv.org/abs/2405.14838. The base model is thinkingmachines/TML-d24-var
 
 Depths 7 and up stay near chance, and held-out depths 13-20 stay at chance. Accuracy peaks at the pass count the
 model was trained at (3); extra passes do not add depth. Training programs are synthetic; exact match on CRUXEval
-also requires stopping right after the value. Scoring is a teacher-forced 100-way choice, deterministic, so one scoring run per model.
+also requires stopping right after the value. Scoring is a teacher-forced 100-way choice and deterministic: three runs per side gave identical results (logs in looptrace/results/).
 
 ## Acknowledgment
 
