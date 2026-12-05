@@ -7,6 +7,18 @@ value after step k of the asked variable's dependency chain. The loop then has t
 which is what extra passes would need to buy extra depth. The per-pass terms are averaged and added to the SFT loss
 with weight STEP_LOSS_WEIGHT, scaled like the SFT loss. Eval forwards run upstream code at the configured count.
 
+v2 switches (all off by default, which reproduces v1):
+  OVER_PASSES=n       run 0..n extra passes past depth + 1 (drawn per program); each pass after the last chain step
+                      but before the final one is read out too, with the final answer as target (a hold loss).
+  MESSAGE_NOISE=s     add Gaussian noise of std s to the inter-pass messages in training (they are averages of
+                      RMS-normalised states, so s is relative to a unit scale).
+  CHANNEL_LR_SCALE=f  give trainable parameters whose name holds "message" (the message gates and message_input,
+                      trained as full copies via lora_modules_to_save) f times the learning rate of the LoRA weights.
+  GROUP_CLIP=a,b      clip the LoRA gradients to norm a and the channel gradients to norm b, separately, so a channel
+                      spike cannot shrink the LoRA step (set max_grad_norm: 0 to turn the global clip off).
+  DETACH_EVERY=n      cut the gradient through the inter-pass message before every n-th pass (truncated
+                      backpropagation through the passes); each pass still gets its own step loss.
+
 The text model's forward is replaced by a copy of transformers 5.24's Inkling2LoopTextModel.forward with the
 per-pass readout added; outside training it calls the upstream forward unchanged.
 
@@ -18,9 +30,11 @@ from __future__ import annotations
 
 import functools
 import os
+import random
 import re
 import runpy
 import sys
+import types
 from collections import Counter
 
 import torch
@@ -40,6 +54,11 @@ MODEL_ID = "thinkingmachines/TML-d24-varloop-research"
 PASS_OFFSET = int(os.environ.get("PASS_OFFSET", "1"))
 PASS_CAP = int(os.environ.get("PASS_CAP", "8"))
 STEP_LOSS_WEIGHT = float(os.environ.get("STEP_LOSS_WEIGHT", "1.0"))
+OVER_PASSES = int(os.environ.get("OVER_PASSES", "0"))
+MESSAGE_NOISE = float(os.environ.get("MESSAGE_NOISE", "0"))
+CHANNEL_LR_SCALE = float(os.environ.get("CHANNEL_LR_SCALE", "1"))
+GROUP_CLIP = tuple(float(v) for v in os.environ["GROUP_CLIP"].split(",")) if os.environ.get("GROUP_CLIP") else None
+DETACH_EVERY = int(os.environ.get("DETACH_EVERY", "0"))
 QUESTION = re.compile(r"final value of `(\w+)` after this Python code runs\?\n\n```python\n(.*?)\n```", re.S)
 
 tokenizer = AutoTokenizer.from_pretrained(MODEL_ID)
@@ -51,6 +70,7 @@ stats: Counter = Counter()
 window: Counter = Counter()  # step-loss tally since the last progress line
 upstream_text_forward = inkling.Inkling2LoopTextModel.forward
 upstream_compute_loss = DistributedSFTTrainer.compute_loss
+upstream_create_optimizer = DistributedSFTTrainer.create_optimizer
 
 
 def dependency_chain(code: str, query: str) -> list[int]:
@@ -114,9 +134,11 @@ def supervised_forward(self, input_ids=None, attention_mask=None, position_ids=N
     ids = state["ids"]
     query, code = QUESTION.findall(tokenizer.decode(ids[0]))[0]
     chain = dependency_chain(code, query)
-    passes = min(len(chain) + PASS_OFFSET, PASS_CAP)
+    extra = random.randint(0, OVER_PASSES) if OVER_PASSES else 0
+    passes = min(len(chain) + PASS_OFFSET + extra, PASS_CAP)
     state["passes"] = passes
     stats[f"passes={passes}"] += 1
+    stats[f"extra={min(extra, max(passes - len(chain) - PASS_OFFSET, 0))}"] += 1
     answer_pos = int((ids[0] == TEXT_ID).nonzero()[-1])  # the assistant turn's <|content_text|> predicts the number
     supervise = len(chain) < passes  # every chain step has a pass of its own before the last
 
@@ -144,9 +166,13 @@ def supervised_forward(self, input_ids=None, attention_mask=None, position_ids=N
     for loop_idx in range(1, passes):
         previous_blocks = block_states[..., num_pre_blocks + 1 :, :]
         previous_hidden = hidden_states
+        if DETACH_EVERY and loop_idx % DETACH_EVERY == 0:
+            previous_blocks, previous_hidden = previous_blocks.detach(), previous_hidden.detach()
         hidden_states, block_states = pre_hidden, pre_blocks
         for loop_layer_idx, layer in enumerate(loop_layers):
             messages = self.message_input(previous_blocks, previous_hidden, loop_layer_idx)
+            if MESSAGE_NOISE:
+                messages = messages + MESSAGE_NOISE * torch.randn_like(messages)
             new = layer(hidden_states, block_states, messages, attention_mask=masks[layer.attention_type],
                         relative_distance=distances[layer.attention_type], conv_mask=masks["linear_attention"],
                         **common)
@@ -154,8 +180,8 @@ def supervised_forward(self, input_ids=None, attention_mask=None, position_ids=N
                 block_states = torch.cat([block_states.to(hidden_states.device), hidden_states.unsqueeze(-2)],
                                          dim=-2)
             hidden_states = new
-        if supervise and loop_idx < len(chain):
-            read_out(loop_idx, hidden_states, block_states)
+        if supervise and loop_idx < passes - 1:  # v1: loop_idx < len(chain) == passes - 1 when no extra passes
+            read_out(min(loop_idx, len(chain) - 1), hidden_states, block_states)
 
     hidden_states, block_states = run_layers(post_layers, hidden_states, block_states, masks, distances, **common)
     hidden_states = self.final_input(block_states, hidden_states)[0]
@@ -223,11 +249,77 @@ def compute_loss(self, model, inputs, return_outputs=False, num_items_in_batch=N
     return result + STEP_LOSS_WEIGHT * scale * step_loss
 
 
+def report_gradient(name: str, grad: torch.Tensor) -> None:
+    """Print the first gradient a channel parameter receives, to show the full copies train."""
+    if not stats[f"grad_seen:{name}"]:
+        stats[f"grad_seen:{name}"] = 1
+        print(f"pass supervision: gradient on {name}, norm {grad.float().norm().item():.3e}", flush=True)
+
+
+def install_group_clip(optimizer) -> None:
+    """Clip LoRA and channel gradients to their own norms (GROUP_CLIP) right before every optimizer step."""
+    lora_max, channel_max = GROUP_CLIP
+    upstream_step = optimizer.step
+
+    def step(opt, *args, **kwargs):
+        norms = {}
+        for kind, limit in (("lora", lora_max), ("channel", channel_max)):
+            grads = [p for g in optimizer.param_groups if bool(g.get("channel")) == (kind == "channel")
+                     for p in g["params"] if p.grad is not None]
+            if grads:
+                norms[kind] = float(torch.nn.utils.clip_grad_norm_(grads, limit))
+        stats["optimizer_steps"] += 1
+        if stats["optimizer_steps"] <= 8 or stats["optimizer_steps"] % 25 == 0:
+            print(f"pass supervision: optimizer step {stats['optimizer_steps']}, gradient norms before clipping "
+                  + ", ".join(f"{k} {v:.3g}" for k, v in norms.items()), flush=True)
+        return upstream_step(*args, **kwargs)
+
+    optimizer.step = types.MethodType(step, optimizer)  # a bound method, as the LR scheduler's step hook needs
+
+
+@functools.wraps(upstream_create_optimizer)
+def create_optimizer(self, model=None):
+    fresh = self.optimizer is None
+    optimizer = upstream_create_optimizer(self, model)
+    if not fresh or CHANNEL_LR_SCALE == 1:
+        return optimizer
+    names = {id(p): n for n, p in self.model.named_parameters()}
+    moved = 0
+    for group in list(optimizer.param_groups):
+        is_channel = ["message" in names.get(id(p), "") for p in group["params"]]
+        if not any(is_channel):
+            continue
+        listed = [k for k in ("params", "param_names") if k in group]  # AdamWBF16 keeps names beside the params
+        split = {k: ([v for v, c in zip(group[k], is_channel, strict=True) if c],
+                     [v for v, c in zip(group[k], is_channel, strict=True) if not c]) for k in listed}
+        for k in listed:
+            group[k] = split[k][1]
+        optimizer.add_param_group({**{k: v for k, v in group.items() if k not in listed},
+                                   **{k: split[k][0] for k in listed}, "lr": group["lr"] * CHANNEL_LR_SCALE,
+                                   "channel": True})
+        moved += sum(p.numel() for p in split["params"][0])
+    optimizer.param_groups[:] = [g for g in optimizer.param_groups if g["params"]]
+    if not moved:
+        raise SystemExit("CHANNEL_LR_SCALE is set but no trainable parameter name holds 'message'")
+    channel_group = optimizer.param_groups[-1]["params"]
+    for p in {id(q): q for q in (channel_group[0], channel_group[-1])}.values():
+        p.register_hook(functools.partial(report_gradient, names[id(p)]))
+    if GROUP_CLIP:
+        install_group_clip(optimizer)
+    trainable = sum(p.numel() for p in self.model.parameters() if p.requires_grad)
+    print(f"pass supervision: {moved:,} channel parameters at {CHANNEL_LR_SCALE} x the learning rate; "
+          f"{trainable:,} trainable in all; groups {[len(g['params']) for g in optimizer.param_groups]}", flush=True)
+    return optimizer
+
+
 def main():
     if len(sys.argv) < 2:
         raise SystemExit(__doc__)
     inkling.Inkling2LoopTextModel.forward = text_forward
     DistributedSFTTrainer.compute_loss = compute_loss
+    DistributedSFTTrainer.create_optimizer = create_optimizer
+    print(f"pass supervision: PASS_OFFSET={PASS_OFFSET} PASS_CAP={PASS_CAP} STEP_LOSS_WEIGHT={STEP_LOSS_WEIGHT} "
+          f"OVER_PASSES={OVER_PASSES} MESSAGE_NOISE={MESSAGE_NOISE} CHANNEL_LR_SCALE={CHANNEL_LR_SCALE}", flush=True)
     script, sys.argv = sys.argv[1], sys.argv[1:]
     runpy.run_path(script, run_name="__main__")
     if not stats["forwards"]:

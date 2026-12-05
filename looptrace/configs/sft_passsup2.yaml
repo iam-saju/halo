@@ -1,0 +1,54 @@
+# Pass supervision v2 (sft_pass_supervision.py with its v2 switches, set in hf_launch.py): the v1 step loss, plus
+# 0-3 extra passes per program read out against the final answer (hold loss), noise on the inter-pass messages, and
+# the inter-pass channel trained as full copies (the 48 message gates, each with its down_proj, and message_input)
+# at a tenth of the LoRA learning rate. Depths 1-12 (6,000 programs, 4,000 at depths 9-12); depths 13-20 unseen.
+# One program per forward, one epoch, warm-started from the v1 adapter.
+# Launch: python looptrace/hf_launch.py passsup2   (passsup2_smoke: 16 steps)
+
+# --- Model ---
+model_name_or_path: thinkingmachines/TML-d24-varloop-research
+pad_token: "<|endoftext|>"
+moe_balancing: none
+
+# --- LoRA (Halo defaults r=16, alpha 32, text-tower attention, experts frozen) ---
+use_peft: true
+lora_dropout: 0.0
+lora_target_modules: '.*language_model\.layers\.\d+\.self_attn\.(q_proj|k_proj|v_proj|relative_position_bias|o_proj)\.linear'
+lora_modules_to_save:  # full-trained copies of the inter-pass channel, as in sft_gates.yaml
+- q_message_gate
+- k_message_gate
+- v_message_gate
+- mlp_message_gate
+- message_input
+
+# --- Dataset ---
+dataset:
+- sajuofficial/looptrace-depth1to12@train
+conversation_field: messages
+assistant_message_template: "<|message_model|>"
+test_size: 0.01
+dataset_num_proc: 8
+
+# --- Sequence ---
+packing: false
+max_length: 2048
+per_device_train_batch_size: 1
+per_device_eval_batch_size: 1
+gradient_accumulation_steps: 8
+gradient_checkpointing_kwargs:
+  use_reentrant: true
+
+# --- Optimizer & LR ---
+learning_rate: 1.0e-04
+max_grad_norm: 0  # off: GROUP_CLIP clips LoRA and channel gradients separately (hf_launch.py)
+lr_scheduler_type: cosine
+warmup_steps: 10
+num_train_epochs: 1.0
+
+# --- Checkpointing & logging ---
+output_dir: /tmp/out/sft-passsup2
+save_strategy: epoch
+eval_strategy: steps
+eval_steps: 300
+logging_steps: 1
+report_to: none

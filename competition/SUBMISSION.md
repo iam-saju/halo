@@ -23,7 +23,8 @@ length of the longest chain of updates behind the asked variable. Controls showe
 curriculum, random pass counts, training the inter-pass gates, offline GRPO, training at 5 passes, and training at depth-matched pass counts.
 Supervising each loop pass with the value after the next step of the chain (`sft_pass_supervision.py`) made
 each pass carry one step: a depth-d program stays near chance until it gets d passes. It did not raise accuracy,
-and depths past the trained range stayed at chance.
+and depths past the trained range stayed at chance. Also training the inter-pass channel (message gates and
+message queries) with the step loss left per-step accuracy where it was.
 
 ## Result
 
