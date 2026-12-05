@@ -1,6 +1,7 @@
 """Run Halo's SFT script with each training forward's loop pass count set by its program's depth.
 
-Every training forward must hold one program (packing off, batch size 1). The wrapper decodes the prompt, parses the
+Every training forward must hold one program (packing off, batch size 1). The outer model's forward keeps the token
+ids, since the text model receives only embeddings; the wrapper decodes them, parses the
 program and the asked variable, computes the depth (the longest chain of updates behind the variable, as
 gen_programs.py defines it) and runs the forward at min(depth + PASS_OFFSET, PASS_CAP) passes, so a deep program can
 only be answered by using more passes. Eval forwards keep the configured count. It raises on a forward it cannot parse.
@@ -19,7 +20,7 @@ import sys
 from collections import Counter
 
 from transformers import AutoTokenizer
-from transformers.models.inkling2_loop.modeling_inkling2_loop import Inkling2LoopTextModel
+from transformers.models.inkling2_loop.modeling_inkling2_loop import Inkling2LoopModel, Inkling2LoopTextModel
 
 MODEL_ID = "thinkingmachines/TML-d24-varloop-research"
 PASS_OFFSET = int(os.environ.get("PASS_OFFSET", "1"))
@@ -29,6 +30,8 @@ QUESTION = re.compile(r"final value of `(\w+)` after this Python code runs\?\n\n
 tokenizer = AutoTokenizer.from_pretrained(MODEL_ID)
 draws: Counter = Counter()
 upstream_forward = Inkling2LoopTextModel.forward
+upstream_outer_forward = Inkling2LoopModel.forward
+current_ids: list = [None]  # token ids of the forward in flight: the text model only receives embeddings
 
 
 def program_depth(code: str, query: str) -> int:
@@ -56,13 +59,23 @@ def program_depth(code: str, query: str) -> int:
     return depth[query]
 
 
+@functools.wraps(upstream_outer_forward)
+def outer_forward_keeping_ids(self, *args, **kwargs):
+    current_ids[0] = kwargs.get("input_ids", args[0] if args else None)
+    try:
+        return upstream_outer_forward(self, *args, **kwargs)
+    finally:
+        current_ids[0] = None
+
+
 @functools.wraps(upstream_forward)
 def forward_with_depth_passes(self, *args, **kwargs):
     if not self.training:
         return upstream_forward(self, *args, **kwargs)
-    ids = kwargs.get("input_ids", args[0] if args else None)
+    ids = current_ids[0]
     if ids is None or ids.shape[0] != 1:
-        raise SystemExit("depth-matched passes need one program per forward: set packing false and batch size 1")
+        raise SystemExit(f"depth-matched passes need one program per forward (packing false, batch size 1); the "
+                         f"forward held input_ids of shape {None if ids is None else tuple(ids.shape)}")
     found = QUESTION.findall(tokenizer.decode(ids[0]))
     if len(found) != 1:
         raise SystemExit(f"expected one program per forward, found {len(found)}")
@@ -83,6 +96,7 @@ def forward_with_depth_passes(self, *args, **kwargs):
 def main():
     if len(sys.argv) < 2:
         raise SystemExit(__doc__)
+    Inkling2LoopModel.forward = outer_forward_keeping_ids
     Inkling2LoopTextModel.forward = forward_with_depth_passes
     script, sys.argv = sys.argv[1], sys.argv[1:]
     runpy.run_path(script, run_name="__main__")

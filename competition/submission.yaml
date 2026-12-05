@@ -34,7 +34,7 @@ partner_tracks: []
 title: "No-CoT code tracing for Inkling's looped model: what extra passes buy"
 
 # What you changed, where, and why it is better. Anyone can read it once you push this file to your public fork.
-description: "LoRA SFT with Halo teaches TML-d24-varloop-research to give the final value of a variable in short generated Python programs with no written reasoning: 100-way accuracy at 3 loop passes rises from 1.33% to 27.58% over depths 1-12. Controls show the limit is per-step arithmetic, and that a stepwise curriculum, random pass counts, inter-pass gate training, offline GRPO and training at 5 passes do not lift it."
+description: "LoRA SFT with Halo teaches TML-d24-varloop-research to give the final value of a variable in short generated Python programs with no written reasoning: 100-way accuracy at 3 loop passes rises from 1.33% to 27.58% over depths 1-12. Controls show the limit is per-step arithmetic, and that a stepwise curriculum, random pass counts, inter-pass gate training, offline GRPO and training at 5 passes do not lift it. It transfers to real code: CRUXEval output prediction with no written reasoning rises from 13.5% to 36.9% exact match at 3 passes."
 
 # The commit of whitecircle/halo's competition branch that your work starts from: 40 lowercase hex
 # characters. It has to be a Halo commit, not one of your own. setup.sh fills it in. Everything between it
@@ -79,7 +79,7 @@ result:
   # leaves one out isn't judged. For SFT step time the required points are sequence lengths 1k, 2k, 4k, 8k,
   # 16k and 32k, each at batch size 1 and at the largest batch that fits. Long-context work also needs 64k
   # and 128k.
-  points: [{label: "depth 1", baseline: 3, value: 100}, {label: "depth 2", baseline: 2, value: 93}, {label: "depth 3", baseline: 0, value: 49}, {label: "depth 4", baseline: 3, value: 32}, {label: "depth 5", baseline: 1, value: 15}, {label: "depth 6", baseline: 1, value: 15}, {label: "depth 7", baseline: 4, value: 6}, {label: "depth 8", baseline: 0, value: 6}, {label: "depth 9", baseline: 0, value: 4}, {label: "depth 10", baseline: 0, value: 8}, {label: "depth 11", baseline: 2, value: 1}, {label: "depth 12", baseline: 0, value: 2}]        # - {label: "seq 4k, batch 1", baseline: 41200, value: 48900}
+  points: [{label: "depth 1", baseline: 3, value: 100}, {label: "depth 2", baseline: 2, value: 93}, {label: "depth 3", baseline: 0, value: 49}, {label: "depth 4", baseline: 3, value: 32}, {label: "depth 5", baseline: 1, value: 15}, {label: "depth 6", baseline: 1, value: 15}, {label: "depth 7", baseline: 4, value: 6}, {label: "depth 8", baseline: 0, value: 6}, {label: "depth 9", baseline: 0, value: 4}, {label: "depth 10", baseline: 0, value: 8}, {label: "depth 11", baseline: 2, value: 1}, {label: "depth 12", baseline: 0, value: 2}, {label: "CRUXEval output prediction, exact match, 800 items, 3 passes", baseline: 13.5, value: 36.9}, {label: "CRUXEval output prediction, exact match, 800 items, 5 passes", baseline: 19.8, value: 38.2}]        # - {label: "seq 4k, batch 1", baseline: 41200, value: 48900}
 
 # ------------------------------------------------------------------------------------------------------------
 # 4. Optimization tracks                                                                         (opt-* only)
@@ -158,7 +158,7 @@ writeup: ""         # address of your writeup on your HuggingFace Space or on Lo
 artifacts: []       # paths with logs, traces or profiles
 agents: [{name: "Claude Code", model: "claude-opus-5-5"}, {name: "Claude Code", model: "claude-fable-5-2"}]          # coding agents used: - {name: "Claude Code", model: "..."}
 notes: ""           # free form: anything else the judges should know
-limitations: "Depths 7-12 stay near chance and held-out depths 13-20 at chance. Accuracy peaks at the training pass count (3); more passes add no depth. Synthetic programs only; CRUXEval transfer not measured. Deterministic scoring, one run per model."     # free form: where it does not help, what it costs, what you did not test
+limitations: "Depths 7-12 stay near chance and held-out depths 13-20 at chance. Accuracy peaks at the training pass count (3); more passes add no depth. Trained on synthetic programs only; on CRUXEval the base model is scored after an empty thinking block (it scores 0% in the trained reply format), and exact match also requires stopping after the value. Deterministic scoring, one run per model."     # free form: where it does not help, what it costs, what you did not test
 # Name the exact model you worked on as `model` under `extra`, by its Hub ID: submissions are compared on the same
 # model and GPU type. If you measured with a reference row, also name it as `reference_row`.
 # Every value under `extra` is a quoted string.

@@ -29,10 +29,15 @@ greedy single forward pass, no sampling: base model 1.33%, trained adapter 27.58
 1: 3 and 100, 2: 2 and 93, 3: 0 and 49, 4: 3 and 32, 5: 1 and 15, 6: 1 and 15, 7: 4 and 6, 8: 0 and 6,
 9: 0 and 4, 10: 0 and 8, 11: 2 and 1, 12: 0 and 2. Chance is 1%.
 
+Transfer to real code, CRUXEval output prediction (800 items), greedy exact match with no written reasoning:
+base 13.5% and trained 36.9% at 3 passes, 19.8% and 38.2% at 5 passes. The base model is scored after an empty
+thinking block, since in the trained reply format it opens a thinking block and scores 0%.
+
 ## How to reproduce
 
 ```bash
 python looptrace/score_trace.py --adapter sajuofficial/looptrace-sft-frontier:checkpoint-1562 --sets big --variants natural --passes 3
+# CRUXEval: --sets cruxeval --variants natural,empty_think --passes 3,5
 ```
 
 One GPU, measured on an RTX 6000 PRO, about 5 minutes after the model download. Without `--adapter` it scores the base model.
@@ -45,8 +50,8 @@ https://arxiv.org/abs/2405.14838. The base model is thinkingmachines/TML-d24-var
 ## Limits
 
 Depths 7 and up stay near chance, and held-out depths 13-20 stay at chance. Accuracy peaks at the pass count the
-model was trained at (3); extra passes do not add depth. Programs are synthetic; transfer to real code
-(CRUXEval) is not measured. Scoring is a teacher-forced 100-way choice, deterministic, so one scoring run per model.
+model was trained at (3); extra passes do not add depth. Training programs are synthetic; exact match on CRUXEval
+also requires stopping right after the value. Scoring is a teacher-forced 100-way choice, deterministic, so one scoring run per model.
 
 ## Acknowledgment
 
