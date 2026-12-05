@@ -49,7 +49,9 @@ One GPU, measured on an RTX 6000 PRO, about 5 minutes after the model download. 
 ## What it builds on
 
 The stepwise-internalisation curriculum we tested (and found no gain from) follows Deng et al. 2024,
-https://arxiv.org/abs/2405.14838. The base model is thinkingmachines/TML-d24-varloop-research.
+https://arxiv.org/abs/2405.14838. The base model is thinkingmachines/TML-d24-varloop-research. The
+real-code check uses CRUXEval (Gu et al. 2024, cruxeval-org/cruxeval). The step-level reward idea in our next steps
+comes from SemiAnalysis, "RL Environments and RL for Science".
 
 ## Limits
 
