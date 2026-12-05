@@ -27,6 +27,9 @@ Supervising each loop pass with the value after the next step of the chain (`sft
 each pass carry one step: a depth-d program stays near chance until it gets d passes. It did not raise accuracy,
 and depths past the trained range stayed at chance. Also training the inter-pass channel (message gates and
 message queries) or the MoE routers with the step loss left per-step accuracy where it was.
+The pass-supervised adapter (sajuofficial/looptrace-sft-passsup) still transfers to real code: CRUXEval
+30.8% at 3 passes against the base model's 13.5%, below the headline adapter's 36.9%, so readable passes cost
+about 6 points there.
 
 ## Result
 
@@ -44,6 +47,7 @@ thinking block, since in the trained reply format it opens a thinking block and 
 ```bash
 python looptrace/score_trace.py --adapter sajuofficial/looptrace-sft-frontier:checkpoint-1562 --sets big --variants natural --passes 3
 # CRUXEval: --sets cruxeval --variants natural,empty_think --passes 3,5
+# Pass-supervised adapter on CRUXEval: --adapter sajuofficial/looptrace-sft-passsup:checkpoint-825 --sets cruxeval --variants natural --passes 1,2,3,4,5
 ```
 
 One GPU, measured on an RTX 6000 PRO, about 5 minutes after the model download. Without `--adapter` it scores the base model.
@@ -58,7 +62,7 @@ comes from SemiAnalysis, "RL Environments and RL for Science".
 ## Limits
 
 Classifying wrong per-pass answers shows the limit is advancing and keeping track of state (stalls, and values from the
-wrong variable or iteration), not near-miss arithmetic. Depths 7 and up stay near chance, and held-out depths 13-20 stay at chance. Accuracy peaks at the pass count the
+wrong variable or iteration), not near-miss arithmetic. Programs with a `for` loop stall earlier than straight-line ones. Depths 7 and up stay near chance, and held-out depths 13-20 stay at chance. Accuracy peaks at the pass count the
 model was trained at (3); extra passes do not add depth. Training programs are synthetic; exact match on CRUXEval
 also requires stopping right after the value. Scoring is a teacher-forced 100-way choice and deterministic: three runs per side gave identical results (logs in looptrace/results/).
 
