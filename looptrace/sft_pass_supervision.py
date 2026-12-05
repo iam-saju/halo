@@ -39,6 +39,7 @@ from collections import Counter
 
 import torch
 import torch.nn.functional as F
+from chains import dependency_chain
 from transformers import AutoTokenizer
 from transformers.masking_utils import (
     create_causal_mask,
@@ -71,35 +72,6 @@ window: Counter = Counter()  # step-loss tally since the last progress line
 upstream_text_forward = inkling.Inkling2LoopTextModel.forward
 upstream_compute_loss = DistributedSFTTrainer.compute_loss
 upstream_create_optimizer = DistributedSFTTrainer.create_optimizer
-
-
-def dependency_chain(code: str, query: str) -> list[int]:
-    """Values along the longest chain of updates behind `query`'s final value, first step first (len == depth)."""
-    items: list = []
-    for line in code.split("\n"):
-        if m := re.fullmatch(r"for _ in range\((\d+)\):", line):
-            items.append((int(m.group(1)), []))
-        elif m := re.fullmatch(r"( {4})?(\w) = (.+)", line):
-            (items[-1][1] if m.group(1) else items).append((m.group(2), m.group(3)))
-        else:
-            raise ValueError(f"unparsed line {line!r}")
-    env: dict[str, int] = {}
-    chain: dict[str, list[int]] = {}
-
-    def run(target: str, expr: str) -> None:
-        reads = [v for v in re.findall(r"\b[a-z]\b", expr) if v in env]
-        env[target] = eval(expr, {}, dict(env))  # expressions come from gen_programs, never user input
-        longest = max((chain[r] for r in reads), key=len, default=None) if reads else None
-        chain[target] = [] if longest is None else [*longest, env[target]]
-
-    for it in items:
-        if isinstance(it[0], int):
-            for _ in range(it[0]):
-                for s in it[1]:
-                    run(*s)
-        else:
-            run(*it)
-    return chain[query]
 
 
 def run_layers(layers, hidden_states, block_states, masks, distances, **layer_kwargs):

@@ -73,9 +73,12 @@ def sft_command(config: Path, repo: str, wrapper: str | tuple[str, ...] | None =
     out = output_dir(text, config)
     launch = f"{script} /tmp/run.yaml"
     wrapper_file = ""
-    for i, name in enumerate([wrapper] if isinstance(wrapper, str) else list(wrapper or ())):
+    names = [wrapper] if isinstance(wrapper, str) else list(wrapper or ())
+    for i, name in enumerate(names):
         wrapper_file += heredoc(f"/tmp/wrapper{i}.py", (HERE / name).read_text())
-    launch = " ".join(f"/tmp/wrapper{i}.py" for i in range(wrapper_file.count("<<'HALO_EOF'"))) + f" {launch}"
+    launch = " ".join(f"/tmp/wrapper{i}.py" for i in range(len(names))) + f" {launch}"
+    if names:  # wrappers import chains.py from their own folder
+        wrapper_file += heredoc("/tmp/chains.py", (HERE / "chains.py").read_text())
     bash = f"""set -euo pipefail
 python3 -c "{FETCH_HALO}"
 cd /tmp/src/halo-{HALO_COMMIT}

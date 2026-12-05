@@ -52,6 +52,16 @@ python looptrace/score_trace.py --adapter sajuofficial/looptrace-sft-frontier:ch
 
 One GPU, measured on an RTX 6000 PRO, about 5 minutes after the model download. Without `--adapter` it scores the base model.
 
+As a benchmark for any looped model, `looptrace/cli.py` wraps three steps: `generate` writes fresh programs with a known
+dependency depth, `score` runs the scorer above, and `xray` sorts each pass's answer into failure kinds. The pass-supervision
+x-ray in the writeup reproduces on CPU from the committed logs:
+
+```bash
+python looptrace/cli.py xray --programs test_big.jsonl --log looptrace/results/passsup_passes1-5.log --tag big/ --by structure
+```
+
+`test_big.jsonl` is in the public dataset sajuofficial/looptrace-nocot-trace.
+
 ## What it builds on
 
 The stepwise-internalisation curriculum we tested (and found no gain from) follows Deng et al. 2024,
