@@ -11,7 +11,9 @@ update this file in the same commit as the manifest, and state no number here th
 - Reference row (optimization tracks): <!-- the row ID, the same value as extra.reference_row in submission.yaml -->
 - Best-use tracks: none
 - Team lead: @iam-saju
-- Branch of the public fork that holds the final code: work (to be pushed)
+- Branch of the public fork that holds the final code: `work` in https://github.com/iam-saju/halo
+- Writeup: https://huggingface.co/spaces/sajuofficial/looptrace-writeup
+
 
 ## What changed and why
 

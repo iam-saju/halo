@@ -150,13 +150,13 @@ final_review: false
 #      for example trajectories.tar.gz.
 trajectories: []
 builds_on: ["Deng et al. 2024, From Explicit CoT to Implicit CoT (stepwise internalisation), https://arxiv.org/abs/2405.14838", "thinkingmachines/TML-d24-varloop-research (base model), https://huggingface.co/thinkingmachines/TML-d24-varloop-research", "CRUXEval (Gu et al. 2024), https://huggingface.co/datasets/cruxeval-org/cruxeval", "SemiAnalysis, RL Environments and RL for Science, https://newsletter.semianalysis.com/p/rl-environments-and-rl-for-science"]       # anyone else's published work you reused. You only get credit for what you add on top.
-writeup: ""         # address of your writeup on your HuggingFace Space or on Lovable, open to anyone
+writeup: "https://huggingface.co/spaces/sajuofficial/looptrace-writeup"         # address of your writeup on your HuggingFace Space or on Lovable, open to anyone
                     # without signing in. Required with final_review: true. Keep it online until results
                     # are out. Cover: what you did and why, method, results, how to
                     # reproduce, third-party materials, your team lead (Team lead: @your-github-handle), and
                     # a "Platforms used" section.
 artifacts: ["looptrace/results"]       # paths with logs, traces or profiles
-agents: [{name: "Claude Code", model: "claude-opus-5-5"}, {name: "Claude Code", model: "claude-fable-5-2"}]          # coding agents used: - {name: "Claude Code", model: "..."}
+agents: [{name: "Claude Code", model: "claude-opus-5-5"}, {name: "Claude Code", model: "claude-fable-5-2"}, {name: "Gemini", model: "gemini (version not recorded)"}]          # coding agents used: - {name: "Claude Code", model: "..."}
 notes: ""           # free form: anything else the judges should know
 limitations: "Depths 7-12 stay near chance and held-out depths 13-20 at chance. Accuracy peaks at the training pass count (3); more passes add no depth. Trained on synthetic programs only; on CRUXEval the base model is scored after an empty thinking block (it scores 0% in the trained reply format), and exact match also requires stopping after the value. Deterministic scoring."     # free form: where it does not help, what it costs, what you did not test
 # Name the exact model you worked on as `model` under `extra`, by its Hub ID: submissions are compared on the same
