@@ -88,7 +88,10 @@ def main():
     ap.add_argument("--adapter", help="HF repo holding a Halo LoRA save, optionally repo:subfolder")
     ap.add_argument("--sets", default="baseline")
     ap.add_argument("--variants", default="empty_think,fewshot_empty_think")
+    ap.add_argument("--passes", default="1,2,3,4,5", help="loop pass counts to score")
     args = ap.parse_args()
+    global PASS_COUNTS
+    PASS_COUNTS = tuple(int(c) for c in args.passes.split(","))
     variants = args.variants.split(",")
     unknown = set(variants) - set(VARIANTS)
     if unknown:

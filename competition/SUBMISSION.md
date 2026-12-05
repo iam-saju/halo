@@ -6,37 +6,47 @@ update this file in the same commit as the manifest, and state no number here th
 ## Track
 
 - Track: ft-inkling
-- Model: thinkingmachines/Inkling-2-Mini
+- Model: thinkingmachines/TML-d24-varloop-research
 - Category (optimization tracks): <!-- data-processing | tokenization | sft-step-time | async-rl | weight-sync | other -->
 - Reference row (optimization tracks): <!-- the row ID, the same value as extra.reference_row in submission.yaml -->
-- Best-use tracks: <!-- modal, baseten, nebius, openrouter, firecrawl, lovable, white-circle, or none -->
+- Best-use tracks: none
 - Team lead: @iam-saju
-- Branch of the public fork that holds the final code: <!-- for example work -->
+- Branch of the public fork that holds the final code: work (to be pushed)
 
 ## What changed and why
 
-<!-- Three to six sentences: what you changed, where in Halo, and why it is better. -->
+Inkling's looped research model can run its layers several times per token. We post-trained it with Halo to
+answer code-tracing questions (the final value of a variable in a short generated Python program, arithmetic mod 100)
+with the number alone, no written reasoning. The training is LoRA SFT on answer-only replies: 4 epochs on 9,996
+programs at depths 1-12, then 2 epochs on those plus 25,004 programs at depths 2-8 (`looptrace/`). Depth is the
+length of the longest chain of updates behind the asked variable. Controls showed what does not help: a stepwise
+curriculum, random pass counts, training the inter-pass gates, offline GRPO, and training at 5 passes.
 
 ## Result
 
-<!-- The headline number without and with your change, the unit, and the conditions that fix it: GPU type and
-count, model, sequence length, batch size, seed, repeats. Then one line per measured point, slowdowns included. -->
+100-way answer accuracy at 3 loop passes on 1,200 fresh programs (100 per depth, depths 1-12), one RTX 6000 PRO,
+greedy single forward pass, no sampling: base model 1.33%, trained adapter 27.58%. Per depth, base and trained:
+1: 3 and 100, 2: 2 and 93, 3: 0 and 49, 4: 3 and 32, 5: 1 and 15, 6: 1 and 15, 7: 4 and 6, 8: 0 and 6,
+9: 0 and 4, 10: 0 and 8, 11: 2 and 1, 12: 0 and 2. Chance is 1%.
 
 ## How to reproduce
 
 ```bash
-# the one command from run.command in submission.yaml
+python looptrace/score_trace.py --adapter sajuofficial/looptrace-sft-frontier:checkpoint-1562 --sets big --variants natural --passes 3
 ```
 
-<!-- GPUs it needs, the GPU type you measured on, and how many minutes it takes. -->
+One GPU, measured on an RTX 6000 PRO, about 5 minutes after the model download. Without `--adapter` it scores the base model.
 
 ## What it builds on
 
-<!-- Anyone else's published work you reused, with links, or "nothing". The same entries as builds_on. -->
+The stepwise-internalisation curriculum we tested (and found no gain from) follows Deng et al. 2024,
+https://arxiv.org/abs/2405.14838. The base model is thinkingmachines/TML-d24-varloop-research.
 
 ## Limits
 
-<!-- Where it does not help, what it costs, what you did not test. -->
+Depths 7 and up stay near chance, and held-out depths 13-20 stay at chance. Accuracy peaks at the pass count the
+model was trained at (3); extra passes do not add depth. Programs are synthetic; transfer to real code
+(CRUXEval) is not measured. Scoring is a teacher-forced 100-way choice, deterministic, so one scoring run per model.
 
 ## Acknowledgment
 
