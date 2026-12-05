@@ -7,7 +7,10 @@ as 100-way-correct when the true answer is the top-ranked of the 100 answer toke
 Sets:     baseline (the 320 programs of gen_programs.generate(320, 1, 16, 0)), in_dist and heldout (the `eval`
           config of the private dataset build_sft_data.py wrote), and train (20 programs per depth drawn from the
           training split itself, to tell underfitting from failing to generalise), and copy (240 programs at
-          depths 1-12 whose every assignment is a bare copy `b = a`: lookups with no arithmetic).
+          depths 1-12 whose every assignment is a bare copy `b = a`: lookups with no arithmetic), and cruxeval
+          (the 800 output-prediction items of cruxeval-org/cruxeval, real Python functions: greedy exact match on
+          the whole output; its table's row 1 is the 86 items whose output is an integer 0-99, also scored as a
+          100-way choice, row 0 the rest).
 Variants: empty_think   prefill `<|message_model|><|content_thinking|><|end_message|><|message_model|><|content_text|>`
           fewshot_empty_think   the same after three solved examples as earlier turns
           natural       prefill `<|message_model|>` only; the reply `<|content_text|>N<|end_message|>` is what
@@ -39,6 +42,7 @@ except ImportError:  # on HF Jobs the launcher pastes gen_programs.py above this
 
 MODEL_ID = "thinkingmachines/TML-d24-varloop-research"
 EVAL_DATASET = "sajuofficial/looptrace-nocot-trace"
+CRUXEVAL = "cruxeval-org/cruxeval"
 PASS_COUNTS = (1, 2, 3, 4, 5)
 BATCH = 8  # few-shot prompts are ~4x longer
 # Measured 2026-12-03: pre-filling only `<|message_model|><|content_text|>` fails on the base model, which opens with
@@ -69,6 +73,11 @@ def train_sample(per_depth: int = 20, seed: int = 0) -> list[dict]:
     return rows
 
 
+def is_number(answer: str) -> bool:
+    """True for an answer that is one of the 100 one-token answers 0-99."""
+    return answer.isdigit() and int(answer) < 100 and str(int(answer)) == answer
+
+
 def load_sets(names: list[str]) -> dict[str, list[dict]]:
     sets = {}
     for name in names:
@@ -76,6 +85,12 @@ def load_sets(names: list[str]) -> dict[str, list[dict]]:
             sets[name] = generate(320, 1, 16, 0)[0]
         elif name == "train":
             sets[name] = train_sample()
+        elif name == "cruxeval":
+            sets[name] = [{"id": r["id"], "answer": r["output"], "depth": int(is_number(r["output"])), "steps": None,
+                           "overwrites": None, "has_loop": None,
+                           "prompt": (f"What does `f({r['input']})` return?\n\n```python\n{r['code']}\n```\n\n"
+                                      "Reply with the returned value only, as a Python literal.")}
+                          for r in load_dataset(CRUXEVAL, split="test")]
         elif name == "copy":
             sets[name] = generate(240, 1, 12, 500, copy_only=True)[0]
         else:
@@ -132,7 +147,7 @@ def main():
             prefill, lead = VARIANTS[v]
             items = []
             for r in rows:
-                msgs = (history if v.startswith("fewshot") else []) + [{"role": "user", "content": question(r)}]
+                msgs = (history if v.startswith("fewshot") else []) + [{"role": "user", "content": r.get("prompt") or question(r)}]
                 prompt = tok.apply_chat_template(msgs, tokenize=False)
                 prefix = tok(prompt + prefill, add_special_tokens=False)["input_ids"]
                 reply = tok(lead + r["answer"] + "<|end_message|>", add_special_tokens=False)["input_ids"]
@@ -168,12 +183,13 @@ def score(model, tok, set_passes, cand_ids, text_id, pad, tag: str, items: list,
                 top = logp[i, pos].argmax(-1)
                 correct = bool((top == target).all())  # what greedy decoding would print
                 scores = logp[i, pos[offset], cand_ids]  # 100-way choice among the possible answers
+                numeric = is_number(r["answer"])
                 choice = int(scores.argmax())
-                rank = int((scores > scores[int(r["answer"])]).sum())
+                rank = int((scores > scores[int(r["answer"])]).sum()) if numeric else None
                 row = {"tag": tag, "id": r["id"], "passes": count, "depth": r["depth"], "steps": r["steps"],
                        "overwrites": r["overwrites"], "has_loop": r["has_loop"], "answer": r["answer"],
                        "pred_first": tok.decode([int(top[0])]), "greedy_correct": correct,
-                       "choice": choice, "correct": choice == int(r["answer"]), "rank": rank,
+                       "choice": choice, "correct": choice == int(r["answer"]) if numeric else correct, "rank": rank,
                        "p_numbers": round(float(scores.exp().sum()), 4),
                        "p_text": round(float(logp[i, pos[0], text_id].exp()), 4),
                        "logp": round(float(logp[i, pos, target].sum()), 4)}

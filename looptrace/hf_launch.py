@@ -9,6 +9,7 @@
   python looptrace/hf_launch.py gates   # run2 plus full training of the message gates between passes
   python looptrace/hf_launch.py stepwise   # idea C: 4-stage stepwise internalisation, each stage warm-started
   python looptrace/hf_launch.py control4 | stepwise8 | stepwise_p5   # step 1: control, 8 stages, 5 passes
+  python looptrace/hf_launch.py depth   # depth-matched passes: depth + 1 passes per program
   python looptrace/hf_launch.py frontier | grpo   # step 2 big SFT run, step 3 offline GRPO
   python looptrace/hf_launch.py grpo_smoke   # 6 offline-GRPO steps on synthetic groups, warm-started
 Flags before `--`: `--flavor=<gpu>` overrides the GPU, `--dry-run` prints the command and launches nothing.
@@ -147,6 +148,9 @@ JOBS = {
                      repo="sajuofficial/looptrace-sft-frontier", wrapper=("sft_warm_start.py", "sft_random_passes.py"),
                      env={"WARM_START_ADAPTER": "sajuofficial/looptrace-sft-control4:checkpoint-916",
                           "PASS_CHOICES": "3"}),
+    "depth": dict(image=HALO_IMAGE, flavor="rtx-pro-6000", timeout="8h", config="configs/sft_depth.yaml",
+                  repo="sajuofficial/looptrace-sft-depth", wrapper=("sft_warm_start.py", "sft_depth_passes.py"),
+                  env={"WARM_START_ADAPTER": "sajuofficial/looptrace-sft-frontier:checkpoint-1562"}),
     "grpo": dict(image=HALO_IMAGE, flavor="rtx-pro-6000", timeout="4h", config="configs/grpo_run1.yaml",
                  repo="sajuofficial/looptrace-grpo-run1", wrapper="sft_warm_start.py",
                  script="scripts/training/grpo/offline.py",
