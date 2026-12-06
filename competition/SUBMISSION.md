@@ -30,6 +30,9 @@ message queries) or the MoE routers with the step loss left per-step accuracy wh
 The pass-supervised adapter (sajuofficial/looptrace-sft-passsup) still transfers to real code: CRUXEval
 30.8% at 3 passes against the base model's 13.5%, below the headline adapter's 36.9%, so readable passes cost
 about 6 points there.
+A causal test says the readable steps are not a scratchpad: swapping the state carried out of a pass from one program
+into another (`patch_passes.py`) rarely moves the answer to the value that state implies, for either adapter. Later passes
+mostly rebuild the trace from the program.
 
 ## Result
 
@@ -52,15 +55,8 @@ python looptrace/score_trace.py --adapter sajuofficial/looptrace-sft-frontier:ch
 
 One GPU, measured on an RTX 6000 PRO, about 5 minutes after the model download. Without `--adapter` it scores the base model.
 
-As a benchmark for any looped model, `looptrace/cli.py` wraps three steps: `generate` writes fresh programs with a known
-dependency depth, `score` runs the scorer above, and `xray` sorts each pass's answer into failure kinds. The pass-supervision
-x-ray in the writeup reproduces on CPU from the committed logs:
-
-```bash
-python looptrace/cli.py xray --programs test_big.jsonl --log looptrace/results/passsup_passes1-5.log --tag big/ --by structure
-```
-
-`test_big.jsonl` is in the public dataset sajuofficial/looptrace-nocot-trace.
+`looptrace/cli.py` (`generate`, `score`, `xray`) runs the benchmark on any looped model; `xray` reproduces the failure
+analysis on CPU from the committed logs.
 
 ## What it builds on
 
