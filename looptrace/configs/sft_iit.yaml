@@ -1,0 +1,46 @@
+# Gated IIT check: pass supervision v1 continued from its adapter, plus the interchange intervention term of
+# sft_iit.py on half the forwards. Same data and settings as sft_passsup_control, 100 steps, saved every 50.
+# Launch: python looptrace/hf_launch.py iit
+
+# --- Model ---
+model_name_or_path: thinkingmachines/TML-d24-varloop-research
+pad_token: "<|endoftext|>"
+moe_balancing: none
+
+# --- LoRA (Halo defaults r=16, alpha 32, text-tower attention, experts frozen) ---
+use_peft: true
+lora_dropout: 0.0
+lora_target_modules: '.*language_model\.layers\.\d+\.self_attn\.(q_proj|k_proj|v_proj|relative_position_bias|o_proj)\.linear'
+
+# --- Dataset ---
+dataset:
+- sajuofficial/looptrace-depth1to8@train
+conversation_field: messages
+assistant_message_template: "<|message_model|>"
+test_size: 0.01
+dataset_num_proc: 8
+
+# --- Sequence ---
+packing: false
+max_length: 2048
+per_device_train_batch_size: 1
+per_device_eval_batch_size: 1
+gradient_accumulation_steps: 8
+gradient_checkpointing_kwargs:
+  use_reentrant: true
+
+# --- Optimizer & LR ---
+learning_rate: 1.0e-04
+lr_scheduler_type: cosine
+warmup_steps: 10
+num_train_epochs: 1.0
+max_steps: 100
+
+# --- Checkpointing & logging ---
+output_dir: /tmp/out/sft-iit
+save_strategy: steps
+save_steps: 50
+eval_strategy: "no"
+eval_steps: 300
+logging_steps: 1
+report_to: none

@@ -13,6 +13,7 @@
   python looptrace/hf_launch.py passsup_smoke | passsup   # pass-aligned step supervision
   python looptrace/hf_launch.py depth   # depth-matched passes: depth + 1 passes per program
   python looptrace/hf_launch.py frontier | grpo   # step 2 big SFT run, step 3 offline GRPO
+  python looptrace/hf_launch.py iit   # pass supervision plus interchange intervention training (sft_iit.py)
   python looptrace/hf_launch.py grpo_smoke   # 6 offline-GRPO steps on synthetic groups, warm-started
 Flags before `--`: `--flavor=<gpu>` overrides the GPU, `--dry-run` prints the command and launches nothing.
 
@@ -78,8 +79,9 @@ def sft_command(config: Path, repo: str, wrapper: str | tuple[str, ...] | None =
     for i, name in enumerate(names):
         wrapper_file += heredoc(f"/tmp/wrapper{i}.py", (HERE / name).read_text())
     launch = " ".join(f"/tmp/wrapper{i}.py" for i in range(len(names))) + f" {launch}"
-    if names:  # wrappers import chains.py from their own folder
-        wrapper_file += heredoc("/tmp/chains.py", (HERE / "chains.py").read_text())
+    if names:  # wrappers import these from their own folder
+        for dep in ("chains.py", "gen_programs.py", "patch_passes.py"):
+            wrapper_file += heredoc(f"/tmp/{dep}", (HERE / dep).read_text())
     bash = f"""set -euo pipefail
 python3 -c "{FETCH_HALO}"
 cd /tmp/src/halo-{HALO_COMMIT}
@@ -198,6 +200,11 @@ JOBS = {
                             config="configs/sft_passsup_control.yaml", repo="sajuofficial/looptrace-sft-passsup-control",
                             wrapper=("sft_warm_start.py", "sft_pass_supervision.py"),
                             env={"WARM_START_ADAPTER": "sajuofficial/looptrace-sft-passsup:checkpoint-825", "PASS_CAP": "9"}),
+    "iit": dict(image=HALO_IMAGE, flavor="rtx-pro-6000", timeout="2h", config="configs/sft_iit.yaml",
+                repo="sajuofficial/looptrace-sft-iit",
+                wrapper=("sft_warm_start.py", "sft_pass_supervision.py", "sft_iit.py"),
+                env={"WARM_START_ADAPTER": "sajuofficial/looptrace-sft-passsup:checkpoint-825", "PASS_CAP": "9",
+                     "IIT_PROB": "0.5", "IIT_MAX_DEPTH": "3"}),
     "grpo": dict(image=HALO_IMAGE, flavor="rtx-pro-6000", timeout="4h", config="configs/grpo_run1.yaml",
                  repo="sajuofficial/looptrace-grpo-run1", wrapper="sft_warm_start.py",
                  script="scripts/training/grpo/offline.py",
