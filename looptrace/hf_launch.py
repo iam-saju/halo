@@ -1,6 +1,7 @@
 """Launch a looptrace job on HuggingFace Jobs and print its id.
 
   python looptrace/hf_launch.py score [-- <score_trace.py options>]   # no-CoT tracing scores, Halo image
+  python looptrace/hf_launch.py patch -- --adapter R   # causal swap of the state between loop passes
   python looptrace/hf_launch.py sample -- --adapter R --push D   # RL groups sampled from an adapter
   python looptrace/hf_launch.py loops   # idea A reproduction (repro_loops.py), vLLM image
   python looptrace/hf_launch.py smoke   # Halo SFT on configs/sft_smoke.yaml, output pushed to a private repo
@@ -123,6 +124,7 @@ done
 
 JOBS = {
     "score": dict(image=HALO_IMAGE, flavor="rtx-pro-6000", timeout="1h", source=("gen_programs.py", "score_trace.py")),
+    "patch": dict(image=HALO_IMAGE, flavor="rtx-pro-6000", timeout="1h", source=("gen_programs.py", "patch_passes.py")),
     "sample": dict(image=HALO_IMAGE, flavor="rtx-pro-6000", timeout="1h", source=("gen_programs.py", "sample_grpo.py")),
     "loops": dict(image="vllm/vllm-openai:inkling-2-mini", flavor="rtx-pro-6000", timeout="100m",
                   source=("repro_loops.py",)),
