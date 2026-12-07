@@ -215,7 +215,7 @@ JOBS = {
                   repo="sajuofficial/looptrace-sft-carry",
                   wrapper=("sft_warm_start.py", "sft_pass_supervision.py", "sft_iit.py"),
                   env={"WARM_START_ADAPTER": "sajuofficial/looptrace-sft-passsup:checkpoint-825",
-                       "WARM_START_NEW_MODULES_TO_SAVE": "1", "PASS_CAP": "9", "CARRY_GATE": "1",
+                       "WARM_START_NEW_MODULES_TO_SAVE": "1", "PASS_CAP": "9", "CARRY_GATE": "1", "HALO_ALLOW_MISSING_CHECKPOINT_KEYS": "1",
                        "CHANNEL_LR_SCALE": "100", "DETACH_EVERY": "3", "IIT_PROB": "1.0", "IIT_MAX_DEPTH": "3"}),
     "grpo": dict(image=HALO_IMAGE, flavor="rtx-pro-6000", timeout="4h", config="configs/grpo_run1.yaml",
                  repo="sajuofficial/looptrace-grpo-run1", wrapper="sft_warm_start.py",
