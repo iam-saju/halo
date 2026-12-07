@@ -41,9 +41,56 @@ SPANS = ("all", "answer", "code")
 KINDS = ("hybrid", "B answer", "A answer", "A step k", "B step k", "other")
 
 
-def make_pair(rng: random.Random, depth: int) -> tuple[str, str, str, list[int], list[int], list[int]]:
+def make_loop_pair(rng: random.Random, depth: int) -> tuple[str, str, str, list[int], list[int], list[int]]:
+    """`x` updated by one constant inside `for _ in range(depth)`; A and B differ in start and constant."""
+    names = rng.sample(VAR_NAMES, 2)
+    q, v = names
+    noise, v0 = rng.randint(1, 9), rng.randint(0, 20)
+    a_start, b_start = rng.sample(range(0, 21), 2)
+    a_c = rng.randint(1, 9)
+    b_c = rng.choice([c for c in range(1, 10) if c != a_c])
+
+    def program(start: int, c: int) -> str:
+        return (f"{q} = {start}\n{v} = {v0}\nfor _ in range({depth}):\n    {q} = ({q} + {c}) % {MOD}\n"
+                f"{v} = ({v} + {noise}) % {MOD}")
+
+    chain = lambda start, c: [(start + c * (i + 1)) % MOD for i in range(depth)]  # noqa: E731
+    return program(a_start, a_c), program(b_start, b_c), q, chain(a_start, a_c), chain(b_start, b_c), [b_c] * depth
+
+
+def make_branch_pair(rng: random.Random, depth: int) -> tuple[str, str, str, list[int], list[int], list[int]]:
+    """Each of the `depth` steps is an if/else on a distractor; the branch taken is shared by A and B, the constants
+    in both arms differ."""
+    q, v = rng.sample(VAR_NAMES, 2)
+    v0 = rng.randint(0, 20)
+    tests = [rng.randint(0, 20) for _ in range(depth)]
+    taken = [v0 > t for t in tests]
+    a_start, b_start = rng.sample(range(0, 21), 2)
+    a_arms = [(rng.randint(1, 9), rng.randint(1, 9)) for _ in range(depth)]
+    b_arms = [tuple(rng.choice([c for c in range(1, 10) if c != a]) for a in arms) for arms in a_arms]
+
+    def program(start: int, arms: list[tuple[int, int]]) -> str:
+        lines = [f"{q} = {start}", f"{v} = {v0}"]
+        for t, (c1, c2) in zip(tests, arms):
+            lines += [f"if {v} > {t}:", f"    {q} = ({q} + {c1}) % {MOD}", "else:", f"    {q} = ({q} + {c2}) % {MOD}"]
+        return "\n".join(lines)
+
+    def consts(arms):
+        return [c1 if tk else c2 for tk, (c1, c2) in zip(taken, arms)]
+
+    chain = lambda start, cs: [(start + sum(cs[: i + 1])) % MOD for i in range(len(cs))]  # noqa: E731
+    a_c, b_c = consts(a_arms), consts(b_arms)
+    return program(a_start, a_arms), program(b_start, b_arms), q, chain(a_start, a_c), chain(b_start, b_c), b_c
+
+
+def make_pair(rng: random.Random, depth: int, structure: str = "chain") -> tuple[str, str, str, list[int], list[int],
+                                                                                 list[int]]:
     """Two programs of one structure. Returns their code, the query and, per pair, A's and B's chain values and
     B's constants (so the hybrid can be computed for any swap point)."""
+    if structure == "loop":
+        return make_loop_pair(rng, depth)
+    if structure == "branch":
+        return make_branch_pair(rng, depth)
     names = rng.sample(VAR_NAMES, 3)
     q, others = names[0], names[1:]
     layout = ["init"] * 3 + ["step"] * depth + ["noise"] * rng.randint(1, 2)
@@ -82,6 +129,8 @@ def main():
     ap.add_argument("--pairs", type=int, default=300, help="pairs per depth")
     ap.add_argument("--depths", default="2,3")
     ap.add_argument("--seed", type=int, default=901)
+    ap.add_argument("--structure", default="chain", choices=("chain", "loop", "branch"),
+                    help="pair programs: straight-line chain, one for loop, or an if/else per step")
     ap.add_argument("--carry", action="store_true", help="the adapter trains carry.py's gate (CARRY_GATE=1)")
     args = ap.parse_args()
 
@@ -171,7 +220,7 @@ def main():
         made = tries = 0
         while made < args.pairs:
             tries += 1
-            a_code, b_code, q, a_ch, b_ch, b_c = make_pair(rng, depth)
+            a_code, b_code, q, a_ch, b_ch, b_c = make_pair(rng, depth, args.structure)
             ida, idb = encode(a_code, q), encode(b_code, q)
             if ida.shape != idb.shape:
                 continue
@@ -198,7 +247,7 @@ def main():
                     tallies.setdefault((span, k), Counter())[labels.get(got, "other")] += 1
                     print("ROW " + json.dumps({"depth": depth, "k": k, "span": span, "got": got,
                                                "hybrid": hybrid(a_ch, b_c, k), "a": a_ch, "b": b_ch}), flush=True)
-        print(f"\n=== depth {depth}: {made} pairs ({tries} drawn), {depth} passes, swap as pass k + 1 starts ===")
+        print(f"\n=== {args.structure} depth {depth}: {made} pairs ({tries} drawn), {depth} passes, swap as pass k + 1 starts ===")
         n = tallies[("none", 0)]
         print(f"no swap: B's own answer {n[True]}/{sum(n.values())}")
         for (span, k), c in sorted(tallies.items()):
