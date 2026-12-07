@@ -23,6 +23,7 @@ import runpy
 import sys
 from collections import Counter
 
+import carry
 import torch
 import torch.nn.functional as F
 from gen_programs import MOD, question
@@ -114,7 +115,7 @@ def loop_run(text, ids, passes, *, record_at=None, inject=None, read_from=None, 
             carried = (h, b[..., n_pre + 1 :, :])
             if inject is not None and inject[0] == p - 1:
                 carried = inject[1]
-            h, b = run(loop, pre_h, pre_b, carried)
+            h, b = run(loop, carry.start(text, pre_h, carried[0]), pre_b, carried)
         if record_at == p:
             return h, b[..., n_pre + 1 :, :]
         if read_from is not None and p >= read_from:

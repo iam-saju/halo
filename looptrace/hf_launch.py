@@ -14,6 +14,7 @@
   python looptrace/hf_launch.py depth   # depth-matched passes: depth + 1 passes per program
   python looptrace/hf_launch.py frontier | grpo   # step 2 big SFT run, step 3 offline GRPO
   python looptrace/hf_launch.py iit   # pass supervision plus interchange intervention training (sft_iit.py)
+  python looptrace/hf_launch.py iit2 | carry   # IIT on every forward; plus carry.py's gate
   python looptrace/hf_launch.py grpo_smoke   # 6 offline-GRPO steps on synthetic groups, warm-started
 Flags before `--`: `--flavor=<gpu>` overrides the GPU, `--dry-run` prints the command and launches nothing.
 
@@ -80,7 +81,7 @@ def sft_command(config: Path, repo: str, wrapper: str | tuple[str, ...] | None =
         wrapper_file += heredoc(f"/tmp/wrapper{i}.py", (HERE / name).read_text())
     launch = " ".join(f"/tmp/wrapper{i}.py" for i in range(len(names))) + f" {launch}"
     if names:  # wrappers import these from their own folder
-        for dep in ("chains.py", "gen_programs.py", "patch_passes.py"):
+        for dep in ("chains.py", "gen_programs.py", "patch_passes.py", "carry.py"):
             wrapper_file += heredoc(f"/tmp/{dep}", (HERE / dep).read_text())
     bash = f"""set -euo pipefail
 python3 -c "{FETCH_HALO}"
@@ -126,7 +127,7 @@ done
 
 JOBS = {
     "score": dict(image=HALO_IMAGE, flavor="rtx-pro-6000", timeout="1h", source=("gen_programs.py", "score_trace.py")),
-    "patch": dict(image=HALO_IMAGE, flavor="rtx-pro-6000", timeout="1h", source=("gen_programs.py", "patch_passes.py")),
+    "patch": dict(image=HALO_IMAGE, flavor="rtx-pro-6000", timeout="1h", source=("gen_programs.py", "carry.py", "patch_passes.py")),
     "sample": dict(image=HALO_IMAGE, flavor="rtx-pro-6000", timeout="1h", source=("gen_programs.py", "sample_grpo.py")),
     "loops": dict(image="vllm/vllm-openai:inkling-2-mini", flavor="rtx-pro-6000", timeout="100m",
                   source=("repro_loops.py",)),
@@ -205,6 +206,17 @@ JOBS = {
                 wrapper=("sft_warm_start.py", "sft_pass_supervision.py", "sft_iit.py"),
                 env={"WARM_START_ADAPTER": "sajuofficial/looptrace-sft-passsup:checkpoint-825", "PASS_CAP": "9",
                      "IIT_PROB": "0.5", "IIT_MAX_DEPTH": "3"}),
+    "iit2": dict(image=HALO_IMAGE, flavor="rtx-pro-6000", timeout="4h", config="configs/sft_iit2.yaml",
+                 repo="sajuofficial/looptrace-sft-iit2",
+                 wrapper=("sft_warm_start.py", "sft_pass_supervision.py", "sft_iit.py"),
+                 env={"WARM_START_ADAPTER": "sajuofficial/looptrace-sft-passsup:checkpoint-825", "PASS_CAP": "9",
+                      "IIT_PROB": "1.0", "IIT_MAX_DEPTH": "3"}),
+    "carry": dict(image=HALO_IMAGE, flavor="rtx-pro-6000", timeout="4h", config="configs/sft_carry.yaml",
+                  repo="sajuofficial/looptrace-sft-carry",
+                  wrapper=("sft_warm_start.py", "sft_pass_supervision.py", "sft_iit.py"),
+                  env={"WARM_START_ADAPTER": "sajuofficial/looptrace-sft-passsup:checkpoint-825",
+                       "WARM_START_NEW_MODULES_TO_SAVE": "1", "PASS_CAP": "9", "CARRY_GATE": "1",
+                       "CHANNEL_LR_SCALE": "100", "DETACH_EVERY": "3", "IIT_PROB": "1.0", "IIT_MAX_DEPTH": "3"}),
     "grpo": dict(image=HALO_IMAGE, flavor="rtx-pro-6000", timeout="4h", config="configs/grpo_run1.yaml",
                  repo="sajuofficial/looptrace-grpo-run1", wrapper="sft_warm_start.py",
                  script="scripts/training/grpo/offline.py",

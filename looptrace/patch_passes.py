@@ -17,6 +17,7 @@ from __future__ import annotations
 import argparse
 import json
 import random
+import sys
 from collections import Counter
 
 import torch
@@ -30,9 +31,10 @@ from transformers.masking_utils import (
 from transformers.models.inkling2_loop import modeling_inkling2_loop as inkling
 
 try:
+    import carry
     from gen_programs import MOD, VAR_NAMES, question
-except ImportError:  # on HF Jobs the launcher pastes gen_programs.py above this file
-    pass
+except ImportError:  # on HF Jobs the launcher pastes gen_programs.py and carry.py above this file
+    carry = sys.modules[__name__]
 
 MODEL_ID = "thinkingmachines/TML-d24-varloop-research"
 SPANS = ("all", "answer", "code")
@@ -80,8 +82,11 @@ def main():
     ap.add_argument("--pairs", type=int, default=300, help="pairs per depth")
     ap.add_argument("--depths", default="2,3")
     ap.add_argument("--seed", type=int, default=901)
+    ap.add_argument("--carry", action="store_true", help="the adapter trains carry.py's gate (CARRY_GATE=1)")
     args = ap.parse_args()
 
+    if args.carry:
+        carry.install()
     tok = AutoProcessor.from_pretrained(MODEL_ID).tokenizer
     model = AutoModelForImageTextToText.from_pretrained(MODEL_ID, dtype=torch.bfloat16, device_map="cuda")
     repo, _, sub = args.adapter.partition(":")
@@ -108,7 +113,8 @@ def main():
         return h, blocks
 
     @torch.no_grad()
-    def loop_forward(ids: torch.Tensor, passes: int, record: dict | None = None, inject: tuple | None = None):
+    def loop_forward(ids: torch.Tensor, passes: int, record: dict | None = None, inject: tuple | None = None,
+                     use_carry: bool = True):
         """Answer scores over 0-99 after `passes` passes. `record` gets the carried state after each pass;
         `inject` = (k, (hidden, blocks), positions) swaps it in as pass k + 1 starts."""
         emb = text.embed_tokens(ids)
@@ -131,7 +137,8 @@ def main():
             if inject is not None and inject[0] == k:
                 src, where = inject[1], inject[2]
                 carried = tuple(torch.where(where.view(1, -1, *[1] * (c.dim() - 2)), s, c) for c, s in zip(carried, src, strict=True))
-            h, b = run_layers(loop, pre_h, pre_b, masks, dist, common, messages_from=(carried[1], carried[0]))
+            h0 = carry.start(text, pre_h, carried[0]) if use_carry else pre_h
+            h, b = run_layers(loop, h0, pre_b, masks, dist, common, messages_from=(carried[1], carried[0]))
         h, b = run_layers(text.layers[end:], h, b, masks, dist, common)
         h = text.norm(text.final_input(b, h)[0]).to(emb.dtype)
         return head.logit_softcap(head.lm_head(h[:, -1])).float()[0, cand]
@@ -149,9 +156,11 @@ def main():
                 c.loop_num_passes = passes
         with torch.no_grad():
             ref = model(input_ids=ids).logits.float()[0, -1, cand]
-        ours = loop_forward(ids, passes)
+        ours = loop_forward(ids, passes, use_carry=False)  # upstream has no gate
         worst = max(worst, (ref.log_softmax(-1) - ours.log_softmax(-1)).abs().max().item())
         agree += int(ref.argmax() == ours.argmax())
+    if args.carry:
+        print(f"carry gate |g| mean/max {carry.stats(text)}", flush=True)
     print(f"CHECK loop re-implementation vs model forward: argmax agrees {agree}/12, max |dlogp| {worst:.3e}",
           flush=True)
     if agree < 12:

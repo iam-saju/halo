@@ -12,12 +12,15 @@ v2 switches (all off by default, which reproduces v1):
                       but before the final one is read out too, with the final answer as target (a hold loss).
   MESSAGE_NOISE=s     add Gaussian noise of std s to the inter-pass messages in training (they are averages of
                       RMS-normalised states, so s is relative to a unit scale).
-  CHANNEL_LR_SCALE=f  give trainable parameters whose name holds "message" (the message gates and message_input,
-                      trained as full copies via lora_modules_to_save) f times the learning rate of the LoRA weights.
+  CHANNEL_LR_SCALE=f  give trainable parameters whose name holds "message" or "carry_gate" (the message gates,
+                      message_input and the carry gate, trained as full copies via lora_modules_to_save) f times the
+                      learning rate of the LoRA weights.
   GROUP_CLIP=a,b      clip the LoRA gradients to norm a and the channel gradients to norm b, separately, so a channel
                       spike cannot shrink the LoRA step (set max_grad_norm: 0 to turn the global clip off).
   DETACH_EVERY=n      cut the gradient through the inter-pass message before every n-th pass (truncated
                       backpropagation through the passes); each pass still gets its own step loss.
+  CARRY_GATE=1        install carry.py's gate: each pass starts from a gated mix of the pre-loop state and the
+                      previous pass's output (closed at the start; list carry_gate in lora_modules_to_save).
 
 The text model's forward is replaced by a copy of transformers 5.24's Inkling2LoopTextModel.forward with the
 per-pass readout added; outside training it calls the upstream forward unchanged.
@@ -38,6 +41,7 @@ import types
 from collections import Counter
 
 import torch
+import carry
 import torch.nn.functional as F
 from chains import dependency_chain
 from transformers import AutoTokenizer
@@ -60,6 +64,7 @@ MESSAGE_NOISE = float(os.environ.get("MESSAGE_NOISE", "0"))
 CHANNEL_LR_SCALE = float(os.environ.get("CHANNEL_LR_SCALE", "1"))
 GROUP_CLIP = tuple(float(v) for v in os.environ["GROUP_CLIP"].split(",")) if os.environ.get("GROUP_CLIP") else None
 DETACH_EVERY = int(os.environ.get("DETACH_EVERY", "0"))
+CARRY_GATE = bool(os.environ.get("CARRY_GATE"))
 QUESTION = re.compile(r"final value of `(\w+)` after this Python code runs\?\n\n```python\n(.*?)\n```", re.S)
 
 tokenizer = AutoTokenizer.from_pretrained(MODEL_ID)
@@ -140,7 +145,7 @@ def supervised_forward(self, input_ids=None, attention_mask=None, position_ids=N
         previous_hidden = hidden_states
         if DETACH_EVERY and loop_idx % DETACH_EVERY == 0:
             previous_blocks, previous_hidden = previous_blocks.detach(), previous_hidden.detach()
-        hidden_states, block_states = pre_hidden, pre_blocks
+        hidden_states, block_states = carry.start(self, pre_hidden, previous_hidden), pre_blocks
         for loop_layer_idx, layer in enumerate(loop_layers):
             messages = self.message_input(previous_blocks, previous_hidden, loop_layer_idx)
             if MESSAGE_NOISE:
@@ -193,6 +198,11 @@ def compute_loss(self, model, inputs, return_outputs=False, num_items_in_batch=N
         if state["head"] is None:
             head = next(m for m in model.modules() if isinstance(m, inkling.Inkling2LoopForConditionalGeneration))
             state["head"] = (head.lm_head, head.logit_softcap)
+            if CARRY_GATE:
+                text = next(m for m in model.modules() if isinstance(m, inkling.Inkling2LoopTextModel))
+                carry.zero_(text)  # loading may leave the new module uninitialised; start closed, as upstream
+                state["text"] = text
+                print(f"carry: gate closed before the first step, |g| mean/max {carry.stats(text)}", flush=True)
         state["ids"] = ids
     try:
         result = upstream_compute_loss(self, model, inputs, return_outputs=return_outputs,
@@ -206,6 +216,9 @@ def compute_loss(self, model, inputs, return_outputs=False, num_items_in_batch=N
     if num_items_in_batch is not None:  # the SFT loss is this micro-batch's token sum over the step's token count
         scale = float((inputs["labels"] != -100).sum()) / float(num_items_in_batch)
     stats["forwards"] += 1
+    if CARRY_GATE and stats["forwards"] % 80 == 0:  # every 10 optimizer steps at 8 accumulation steps
+        mean, top = carry.stats(state["text"])
+        print(f"carry: forward {stats['forwards']}, |g| mean {mean:.4f} max {top:.4f}", flush=True)
     window["loss"] += float(step_loss)
     window["hits"] += sum(state["step_hits"])
     window["terms"] += len(state["step_hits"])
@@ -258,7 +271,7 @@ def create_optimizer(self, model=None):
     names = {id(p): n for n, p in self.model.named_parameters()}
     moved = 0
     for group in list(optimizer.param_groups):
-        is_channel = ["message" in names.get(id(p), "") for p in group["params"]]
+        is_channel = [any(t in names.get(id(p), "") for t in ("message", "carry_gate")) for p in group["params"]]
         if not any(is_channel):
             continue
         listed = [k for k in ("params", "param_names") if k in group]  # AdamWBF16 keeps names beside the params
@@ -272,7 +285,7 @@ def create_optimizer(self, model=None):
         moved += sum(p.numel() for p in split["params"][0])
     optimizer.param_groups[:] = [g for g in optimizer.param_groups if g["params"]]
     if not moved:
-        raise SystemExit("CHANNEL_LR_SCALE is set but no trainable parameter name holds 'message'")
+        raise SystemExit("CHANNEL_LR_SCALE is set but no trainable parameter name holds 'message' or 'carry_gate'")
     channel_group = optimizer.param_groups[-1]["params"]
     for p in {id(q): q for q in (channel_group[0], channel_group[-1])}.values():
         p.register_hook(functools.partial(report_gradient, names[id(p)]))
@@ -287,11 +300,14 @@ def create_optimizer(self, model=None):
 def main():
     if len(sys.argv) < 2:
         raise SystemExit(__doc__)
+    if CARRY_GATE:
+        carry.install()
     inkling.Inkling2LoopTextModel.forward = text_forward
     DistributedSFTTrainer.compute_loss = compute_loss
     DistributedSFTTrainer.create_optimizer = create_optimizer
     print(f"pass supervision: PASS_OFFSET={PASS_OFFSET} PASS_CAP={PASS_CAP} STEP_LOSS_WEIGHT={STEP_LOSS_WEIGHT} "
-          f"OVER_PASSES={OVER_PASSES} MESSAGE_NOISE={MESSAGE_NOISE} CHANNEL_LR_SCALE={CHANNEL_LR_SCALE}", flush=True)
+          f"OVER_PASSES={OVER_PASSES} MESSAGE_NOISE={MESSAGE_NOISE} CHANNEL_LR_SCALE={CHANNEL_LR_SCALE} "
+          f"CARRY_GATE={CARRY_GATE}", flush=True)
     script, sys.argv = sys.argv[1], sys.argv[1:]
     runpy.run_path(script, run_name="__main__")
     if not stats["forwards"]:
