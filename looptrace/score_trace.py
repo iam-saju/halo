@@ -28,6 +28,7 @@ import argparse
 import json
 import random
 import re
+import sys
 import time
 
 import torch
@@ -36,8 +37,10 @@ from peft import PeftModel
 from transformers import AutoModelForImageTextToText, AutoProcessor
 
 try:
+    import carry
     from gen_programs import generate, question
-except ImportError:  # on HF Jobs the launcher pastes gen_programs.py above this file
+except ImportError:  # on HF Jobs the launcher pastes gen_programs.py and carry.py above this file
+    carry = sys.modules[__name__]
     pass
 
 MODEL_ID = "thinkingmachines/TML-d24-varloop-research"
@@ -104,6 +107,7 @@ def main():
     ap.add_argument("--sets", default="baseline")
     ap.add_argument("--variants", default="empty_think,fewshot_empty_think")
     ap.add_argument("--passes", default="1,2,3,4,5", help="loop pass counts to score")
+    ap.add_argument("--carry", action="store_true", help="the adapter trains carry.py's gate (CARRY_GATE=1)")
     args = ap.parse_args()
     global PASS_COUNTS
     PASS_COUNTS = tuple(int(c) for c in args.passes.split(","))
@@ -112,6 +116,8 @@ def main():
     if unknown:
         raise SystemExit(f"unknown variants {sorted(unknown)}; choose from {sorted(VARIANTS)}")
 
+    if args.carry:
+        carry.install()
     tok = AutoProcessor.from_pretrained(MODEL_ID).tokenizer
     model = AutoModelForImageTextToText.from_pretrained(MODEL_ID, dtype=torch.bfloat16, device_map="cuda")
     if args.adapter:
@@ -121,6 +127,8 @@ def main():
     model.eval()
     base_config = model.get_base_model().config if args.adapter else model.config
     text_config = getattr(base_config, "text_config", base_config)
+    if args.carry:
+        verify_gated_forward(model, tok)
 
     def set_passes(count: int) -> None:
         for cfg in {id(c): c for c in (base_config, text_config)}.values():
@@ -156,6 +164,28 @@ def main():
             print(f"=== {set_name}/{v}: example ===\n" + tok.decode(items[0][1]) + "\nreply tokens:",
                   [tok.decode([t]) for t in items[0][2]], flush=True)
             score(model, tok, set_passes, cand_ids, text_id, pad, f"{set_name}/{v}", items, offset)
+
+
+def verify_gated_forward(model, tok) -> None:
+    """Install carry.gated_forward after checking it with the gate off matches upstream on a padded batch."""
+    text = next(m for m in model.modules() if isinstance(m, carry.inkling.Inkling2LoopTextModel))
+    seqs = [tok(f"x = {v}\ny = (x + 3) % 100\n" * (1 + v % 3), add_special_tokens=False)["input_ids"] for v in range(4)]
+    width = max(map(len, seqs))
+    ids = torch.zeros((len(seqs), width), dtype=torch.long)
+    mask = torch.zeros_like(ids)
+    for i, s in enumerate(seqs):
+        ids[i, : len(s)], mask[i, : len(s)] = torch.tensor(s), 1
+    ids, mask = ids.cuda(), mask.cuda()
+    with torch.no_grad():
+        ref = carry.upstream_forward(text, input_ids=ids, attention_mask=mask).last_hidden_state.float()
+        ours = carry.gated_forward(text, input_ids=ids, attention_mask=mask, use_gate=False).last_hidden_state.float()
+    real = mask.bool()
+    diff = (ref - ours)[real].abs().max().item()
+    print(f"carry: gated forward with the gate off vs upstream, max abs difference {diff:.3e} "
+          f"(scale {ref[real].abs().max().item():.3e}); gate |g| mean/max {carry.stats(text)}", flush=True)
+    if diff > 1e-2 * ref[real].abs().max().item():
+        raise SystemExit("carry.gated_forward does not match the upstream forward; scores would mean nothing")
+    carry.inkling.Inkling2LoopTextModel.forward = carry.gated_forward
 
 
 def score(model, tok, set_passes, cand_ids, text_id, pad, tag: str, items: list, offset: int) -> None:
