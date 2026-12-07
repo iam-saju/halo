@@ -21,6 +21,7 @@ v2 switches (all off by default, which reproduces v1):
                       backpropagation through the passes); each pass still gets its own step loss.
   CARRY_GATE=1        install carry.py's gate: each pass starts from a gated mix of the pre-loop state and the
                       previous pass's output (closed at the start; list carry_gate in lora_modules_to_save).
+  CARRY_GATE_KEEP=1   keep the gate the warm-start adapter holds instead of closing it before the first step.
 
 The text model's forward is replaced by a copy of transformers 5.24's Inkling2LoopTextModel.forward with the
 per-pass readout added; outside training it calls the upstream forward unchanged.
@@ -65,6 +66,7 @@ CHANNEL_LR_SCALE = float(os.environ.get("CHANNEL_LR_SCALE", "1"))
 GROUP_CLIP = tuple(float(v) for v in os.environ["GROUP_CLIP"].split(",")) if os.environ.get("GROUP_CLIP") else None
 DETACH_EVERY = int(os.environ.get("DETACH_EVERY", "0"))
 CARRY_GATE = bool(os.environ.get("CARRY_GATE"))
+CARRY_GATE_KEEP = bool(os.environ.get("CARRY_GATE_KEEP"))
 QUESTION = re.compile(r"final value of `(\w+)` after this Python code runs\?\n\n```python\n(.*?)\n```", re.S)
 
 tokenizer = AutoTokenizer.from_pretrained(MODEL_ID)
@@ -200,9 +202,11 @@ def compute_loss(self, model, inputs, return_outputs=False, num_items_in_batch=N
             state["head"] = (head.lm_head, head.logit_softcap)
             if CARRY_GATE:
                 text = next(m for m in model.modules() if isinstance(m, inkling.Inkling2LoopTextModel))
-                carry.zero_(text)  # loading may leave the new module uninitialised; start closed, as upstream
+                if not CARRY_GATE_KEEP:
+                    carry.zero_(text)  # loading may leave the new module uninitialised; start closed, as upstream
                 state["text"] = text
-                print(f"carry: gate closed before the first step, |g| mean/max {carry.stats(text)}", flush=True)
+                print(f"carry: gate {'kept from the warm start' if CARRY_GATE_KEEP else 'closed'} before the first "
+                      f"step, |g| mean/max {carry.stats(text)}", flush=True)
         state["ids"] = ids
     try:
         result = upstream_compute_loss(self, model, inputs, return_outputs=return_outputs,
