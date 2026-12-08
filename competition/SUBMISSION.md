@@ -74,6 +74,8 @@ intervention training (Geiger et al. 2022, https://arxiv.org/abs/2112.00826).
   and `if/else` pairs, held-out swaps give the hybrid only 0-14% of the time for both IIT adapters.
 - **No depth extrapolation.** Depths 7-12 stay at 0-10% for every adapter; held-out depths 13-20 stay at chance.
   The swap pairs are easy chains, while benchmark programs have distractors and loops.
+- **Carry gate by construction.** The gate (max 0.77 open) passes the previous pass's output into the next more directly, so a swap moves the answer more easily; its depth 4-6 gain is partly the architecture, not only learned computation.
+- **One training seed.** Each training run is n=1; scoring is deterministic and the headline eval was repeated three times.
 - **Routed experts frozen.** The 128 routed MoE experts were never trained (one GPU); full fine-tuning may differ.
 - Synthetic training data; scoring is a deterministic teacher-forced 100-way choice (three runs per side identical).
 
