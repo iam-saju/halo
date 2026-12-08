@@ -106,7 +106,7 @@ finetune:
                         # make it public for your final submission.
   recipe: "looptrace/configs/sft_frontier.yaml"            # path of the Halo config you trained with
   command: "python looptrace/hf_launch.py control4 && python looptrace/hf_launch.py frontier"           # the training command you ran. Its seed goes in result.seed.
-  dataset: ""           # where your FULL training dataset is, on HuggingFace
+  dataset: "sajuofficial/looptrace-nocot-trace (train, 9,996 rows) and sajuofficial/looptrace-frontier (train, 25,004 rows)"           # where your FULL training dataset is, on HuggingFace
   dataset_code: "looptrace/build_sft_data.py, looptrace/build_frontier_data.py, looptrace/gen_programs.py"      # path of the code that generated it
   generated_with: []    # models that generated the data, each as "<service>: <model>"
   eval_command: "python looptrace/score_trace.py --adapter sajuofficial/looptrace-sft-frontier:checkpoint-1562 --sets big --variants natural --passes 3"      # ONE command that scores a model. We run it on the base model and on yours, 3 seeds.
