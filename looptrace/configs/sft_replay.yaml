@@ -1,0 +1,46 @@
+# Replay: the frontier adapter, one more epoch on the 9,996 tracing rows mixed with the base model's own
+# replies (build_replay_data.py), so answer-only tracing stops replacing worked answers on math word problems.
+# Warm-started from sajuofficial/looptrace-sft-frontier:checkpoint-1562. Pass count via PASS_CHOICES.
+# Launch: python looptrace/modal_launch.py replay
+
+# --- Model ---
+model_name_or_path: thinkingmachines/TML-d24-varloop-research
+pad_token: "<|endoftext|>"
+moe_balancing: none
+
+# --- LoRA (Halo defaults r=16, alpha 32, text-tower attention, experts frozen) ---
+use_peft: true
+lora_dropout: 0.0
+lora_target_modules: '.*language_model\.layers\.\d+\.self_attn\.(q_proj|k_proj|v_proj|relative_position_bias|o_proj)\.linear'
+
+# --- Dataset ---
+dataset:
+- sajuofficial/looptrace-replay@train
+- sajuofficial/looptrace-nocot-trace@train
+conversation_field: messages
+assistant_message_template: "<|message_model|>"
+test_size: 0.01
+dataset_num_proc: 8
+
+# --- Sequence ---
+packing: true
+max_length: 2048
+per_device_train_batch_size: 1
+per_device_eval_batch_size: 1
+gradient_accumulation_steps: 4
+gradient_checkpointing_kwargs:
+  use_reentrant: true
+
+# --- Optimizer & LR ---
+learning_rate: 5.0e-05
+lr_scheduler_type: cosine
+warmup_steps: 10
+num_train_epochs: 1.0
+
+# --- Checkpointing & logging ---
+output_dir: /tmp/out/sft-replay
+save_strategy: epoch
+eval_strategy: steps
+eval_steps: 300
+logging_steps: 1
+report_to: none

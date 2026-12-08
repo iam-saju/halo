@@ -62,6 +62,18 @@ python looptrace/cli.py xray --programs looptrace/results/programs_big.jsonl --l
 One GPU each (RTX 6000 PRO, a few minutes after the model download); `xray` runs on CPU from the committed logs and
 the exact scored programs. Every number here has its log in `looptrace/results/`.
 
+## Training recipe and data
+
+Halo LoRA (r 16, alpha 32) on the text tower's attention projections, routed experts frozen, one RTX 6000 PRO,
+lr 1e-4 cosine, packing at 2,048 tokens (`looptrace/configs/sft_frontier.yaml`, launched by
+`looptrace/hf_launch.py frontier`). Every training and eval program comes from our generator
+`looptrace/gen_programs.py`: no external data, no model-written text. Fresh items for any depth and seed:
+`python looptrace/gen_programs.py --n 2000 --min-depth 1 --max-depth 12 --seed <new> --out fresh.jsonl`, then
+`score_trace.py` on that file. The training sets (`build_sft_data.py`, `build_frontier_data.py`) are deduplicated
+against every eval split. Scoring is deterministic, so three seeds of the eval give identical numbers; fresh
+generator seeds are the meaningful repeat. CRUXEval is the usefulness check: real Python functions the model never
+trained on.
+
 ## What it builds on
 
 Stepwise internalisation (Deng et al. 2024, https://arxiv.org/abs/2405.14838), the base model
