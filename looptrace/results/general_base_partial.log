@@ -1,0 +1,227 @@
+
+processor_config.json:   0%|          | 0.00/461 [00:00<?, ?B/s][Aprocessor_config.json: 100%|██████████| 461/461 [00:00<00:00, 2.88MB/s]
+
+chat_template.jinja:   0%|          | 0.00/6.70k [00:00<?, ?B/s][Achat_template.jinja: 100%|██████████| 6.70k/6.70k [00:00<00:00, 44.3MB/s]
+
+config.json:   0%|          | 0.00/2.75k [00:00<?, ?B/s][Aconfig.json: 100%|██████████| 2.75k/2.75k [00:00<00:00, 25.4MB/s]
+
+tokenizer_config.json:   0%|          | 0.00/13.2k [00:00<?, ?B/s][Atokenizer_config.json: 100%|██████████| 13.2k/13.2k [00:00<00:00, 88.4MB/s]
+
+tokenizer.json: reconstructing file:   0%|          |  0.00B / 26.2MB            [Atokenizer.json: downloading bytes:           |  0.00B            tokenizer.json: downloading bytes: ██████████| 6.48MB,  642kB/s  tokenizer.json: downloading bytes: ██████████| 6.48MB,  642kB/s  
+tokenizer.json: reconstructing file: 100%|██████████| 26.2MB / 26.2MB, 2.60MB/s  
+
+special_tokens_map.json:   0%|          | 0.00/529 [00:00<?, ?B/s][Aspecial_tokens_map.json: 100%|██████████| 529/529 [00:00<00:00, 5.26MB/s]
+[transformers] Unknown quantization type, got modelopt - supported types are: ['awq', 'bitsandbytes_4bit', 'bitsandbytes_8bit', 'gptq', 'aqlm', 'quanto', 'quark', 'fouroversix', 'fp_quant', 'eetq', 'higgs', 'hqq', 'compressed-tensors', 'fbgemm_fp8', 'torchao', 'bitnet', 'vptq', 'spqr', 'fp8', 'gguf', 'nvfp4', 'mxfp8', 'auto-round', 'mxfp4', 'metal', 'sinq', 'gemma']. Hence, we will skip the quantization. To remove the warning, you can delete the quantization_config attribute in config.json
+
+model.safetensors.index.json:   0%|          | 0.00/109k [00:00<?, ?B/s][Amodel.safetensors.index.json: 100%|██████████| 109k/109k [00:00<00:00, 7.82MB/s]
+
+model-00001-of-00001.safetensors: reconstructing file:   0%|          |  0.00B / 19.5GB            [Amodel-00001-of-00001.safetensors: downloading bytes:           |  0.00B            
+model-00001-of-00001.safetensors: reconstructing file:   0%|          | 27.3MB / 19.5GB, 13.7kB/s  [Amodel-00001-of-00001.safetensors: downloading bytes: ▏         |  428MB, 22.9MB/s  
+model-00001-of-00001.safetensors: reconstructing file:   1%|          |  142MB / 19.5GB, 2.56MB/s  [Amodel-00001-of-00001.safetensors: downloading bytes: █         | 2.05GB,  174MB/s  model-00001-of-00001.safetensors: downloading bytes: █▉        | 3.78GB,  310MB/s  
+model-00001-of-00001.safetensors: reconstructing file:  12%|█▏        | 2.36GB / 19.5GB, 86.6MB/s  [Amodel-00001-of-00001.safetensors: downloading bytes: ██▉       | 5.79GB,  456MB/s  
+model-00001-of-00001.safetensors: reconstructing file:  28%|██▊       | 5.56GB / 19.5GB,  350MB/s  [Amodel-00001-of-00001.safetensors: downloading bytes: ████      | 8.02GB,  608MB/s  
+model-00001-of-00001.safetensors: reconstructing file:  45%|████▌     | 8.84GB / 19.5GB,  586MB/s  [Amodel-00001-of-00001.safetensors: downloading bytes: █████▎    | 10.4GB,  748MB/s  model-00001-of-00001.safetensors: downloading bytes: ██████▌   | 12.9GB,  895MB/s  
+model-00001-of-00001.safetensors: reconstructing file:  58%|█████▊    | 11.4GB / 19.5GB,  823MB/s  [Amodel-00001-of-00001.safetensors: downloading bytes: ████████  | 15.8GB, 1.05GB/s  
+model-00001-of-00001.safetensors: reconstructing file:  74%|███████▍  | 14.5GB / 19.5GB, 1.02GB/s  [Amodel-00001-of-00001.safetensors: downloading bytes: █████████▍| 18.4GB, 1.18GB/s  
+model-00001-of-00001.safetensors: reconstructing file:  89%|████████▉ | 17.4GB / 19.5GB, 1.13GB/s  [Amodel-00001-of-00001.safetensors: downloading bytes: ██████████| 18.9GB, 1.12GB/s  model-00001-of-00001.safetensors: downloading bytes: ██████████| 18.9GB, 1.12GB/s  
+model-00001-of-00001.safetensors: reconstructing file: 100%|██████████| 19.5GB / 19.5GB, 1.21GB/s  
+
+Loading weights:   0%|          | 0/1115 [00:00<?, ?it/s][A
+Loading weights:   6%|▌         | 65/1115 [00:03<00:57, 18.26it/s][A
+Loading weights:  15%|█▍        | 167/1115 [00:04<00:22, 41.70it/s][A
+Loading weights:  24%|██▍       | 266/1115 [00:05<00:15, 53.26it/s][A
+Loading weights:  30%|███       | 336/1115 [00:07<00:15, 51.71it/s][ALoading weights: 100%|██████████| 1115/1115 [00:07<00:00, 139.48it/s]
+
+generation_config.json:   0%|          | 0.00/98.0 [00:00<?, ?B/s][Ageneration_config.json: 100%|██████████| 98.0/98.0 [00:00<00:00, 665kB/s]
+model: base
+
+README.md:   0%|          | 0.00/7.93k [00:00<?, ?B/s][AREADME.md: 100%|██████████| 7.93k/7.93k [00:00<00:00, 41.2MB/s]
+
+main/train-00000-of-00001.parquet: reconstructing file:   0%|          |  0.00B / 2.31MB            [Amain/train-00000-of-00001.parquet: downloading bytes:           |  0.00B            main/train-00000-of-00001.parquet: downloading bytes: ██████████| 2.30MB,  228kB/s  main/train-00000-of-00001.parquet: downloading bytes: ██████████| 2.30MB,  228kB/s  
+main/train-00000-of-00001.parquet: reconstructing file: 100%|██████████| 2.31MB / 2.31MB,  229kB/s  
+
+main/test-00000-of-00001.parquet: reconstructing file:   0%|          |  0.00B /  419kB            [Amain/test-00000-of-00001.parquet: downloading bytes:           |  0.00B            main/test-00000-of-00001.parquet: downloading bytes: ██████████|  419kB, 41.8kB/s  main/test-00000-of-00001.parquet: downloading bytes: ██████████|  419kB, 41.8kB/s  
+main/test-00000-of-00001.parquet: reconstructing file: 100%|██████████|  419kB /  419kB, 41.8kB/s  
+
+Generating train split:   0%|          | 0/7473 [00:00<?, ? examples/s][AGenerating train split: 100%|██████████| 7473/7473 [00:00<00:00, 629095.09 examples/s]
+
+Generating test split:   0%|          | 0/1319 [00:00<?, ? examples/s][AGenerating test split: 100%|██████████| 1319/1319 [00:00<00:00, 463263.02 examples/s]
+[math sample 0] ok=True reply='She lays 16 eggs, uses 3 + 4 = 7 eggs, and sells 16 - 7 = 9 eggs.\nAt $2 per egg, she makes 9 × 2 = 18 dollars.\n\n18'
+ROW {"cat": "math", "i": 0, "ok": true, "reply": "She lays 16 eggs, uses 3 + 4 = 7 eggs, and sells 16 - 7 = 9 eggs.\nAt $2 per egg, she makes 9 \u00d7 2 = 18 dollars.\n\n18"}
+[math sample 1] ok=True reply='Blue fiber: 2 bolts.  \nWhite fiber: half of 2 = 1 bolt.  \nTotal: 2 + 1 = 3 bolts.\n\n3'
+ROW {"cat": "math", "i": 1, "ok": true, "reply": "Blue fiber: 2 bolts.  \nWhite fiber: half of 2 = 1 bolt.  \nTotal: 2 + 1 = 3 bolts.\n\n3"}
+[math sample 2] ok=True reply='The house value increased by 150% of $80,000:\n150% × $80,000 = $120,000\nNew value = $80,000 + $120,000 = $200,000\n\nTotal cost = $80,000 + $50,000 = $130,000\nProfit = $200,000 − $130,000 = $70,000\n\n70000'
+ROW {"cat": "math", "i": 2, "ok": true, "reply": "The house value increased by 150% of $80,000:\n150% \u00d7 $80,000 = $120,000\nNew value = $80,000 + $120,000 = $200,000\n\nTotal cost = $80,000 + $50,000 = $130,000\nProfit = $200,000 \u2212 $130,000 = $70,000\n\n70000"}
+ROW {"cat": "math", "i": 3, "ok": true, "reply": "3 sprints \u00d7 3 times per week \u00d7 60 meters = 540 meters.\n\n540"}
+ROW {"cat": "math", "i": 4, "ok": true, "reply": "Total daily feed needed: 20 chickens \u00d7 3 cups = 60 cups.  \nAlready given: 15 + 25 = 40 cups.  \nFinal meal: 60 \u2212 40 = 20 cups.\n\n20"}
+ROW {"cat": "math", "i": 5, "ok": true, "reply": "Every second glass costs 60% of $5 = $3.  \nFor 16 glasses: 8 glasses at $5 and 8 glasses at $3.  \nTotal: 8\u00d75 + 8\u00d73 = 40 + 24 = 64.\n\n64"}
+ROW {"cat": "math", "i": 6, "ok": true, "reply": "Seattle has 20 sheep.  \nCharleston has 4 \u00d7 20 = 80 sheep.  \nToulouse has 2 \u00d7 80 = 160 sheep.  \nTogether: 20 + 80 + 160 = 260.\n\n260"}
+ROW {"cat": "math", "i": 7, "ok": false, "reply": "We need solve word problem. Need be careful. Problem: Carla downloading 200 GB file. Normally download 2 GB/minute, but 40% of the way through the download, Windows forces a restart to install updates, which takes 20 minutes. Then Carla has to restart the download from the beginning. How load does it take to download the file?\n\nNeed interpret. We need compute total time. Let's parse.\n\nFile size 200 GB. Normal download speed 2 GB/min. 40% of the way through download: that's 80 GB downloaded befor"}
+ROW {"cat": "math", "i": 8, "ok": true, "reply": "After the first 3 hours, John is \\(3 \\times 60 = 180\\) miles from home.\n\nDuring the 4-hour return attempt:\n- 2 hours at 0 mph: \\(0\\) miles\n- 0.5 hour at 30 mph: \\(15\\) miles\n- 1.5 hours at 80 mph: \\(120\\) miles\n\nTotal toward home: \\(0 + 15 + 120 = 135\\) miles.\n\nDistance remaining from home: \\(180 - 135 = 45\\) miles.\n\n45"}
+ROW {"cat": "math", "i": 9, "ok": true, "reply": "Regular pay: 40 \u00d7 $10 = $400  \nOvertime: 5 hours \u00d7 (1.2 \u00d7 $10) = 5 \u00d7 $12 = $60  \nTotal earnings: $400 + $60 = $460\n\n460"}
+ROW {"cat": "math", "i": 10, "ok": true, "reply": "First month: 60 downloads  \nSecond month: 3 \u00d7 60 = 180 downloads  \nThird month: 180 reduced by 30% = 180 \u00d7 0.70 = 126 downloads  \n\nTotal: 60 + 180 + 126 = 366\n\n366"}
+ROW {"cat": "math", "i": 11, "ok": true, "reply": "Donuts: 3 \u00d7 $68 = $204  \nMini cupcakes: 2 \u00d7 $80 = $160  \nMini cheesecakes: 6 \u00d7 $55 = $330  \n\nTotal: $204 + $160 + $330 = $694\n\n694"}
+ROW {"cat": "math", "i": 12, "ok": false, "reply": "We need solve word problem. Need think carefully. Problem: Carlos planting lemon tree. Tree cost $90 to plant. Each year it will grow 7 lemons, sell for $1.5 each. It costs $3 a year to water and feed the tree. How many years will it take before he starts earning money on the lemon tree?\n\nNeed interpret. Each year revenue = 7*1.5 = $10.5. Cost per year = $3. Net per year = $7.5. Initial cost $90. Need number of years before he starts earning money. Ambiguity: \"starts earning money\" could mean cu"}
+ROW {"cat": "math", "i": 13, "ok": true, "reply": "Let the starting number be \\(x\\).\n\n- Green house: sold \\(\\frac{x}{3}\\), leaving \\(\\frac{2x}{3}\\)\n- Red house: sold 2, leaving \\(\\frac{2x}{3} - 2\\)\n- Orange house: sold half of the remainder, leaving 5\n\n\\[\n\\frac{\\frac{2x}{3} - 2}{2} = 5\n\\]\n\n\\[\n\\frac{2x}{3} - 2 = 10\n\\]\n\n\\[\n\\frac{2x}{3} = 12\n\\]\n\n\\[\nx = 18\n\\]\n\n18"}
+ROW {"cat": "math", "i": 14, "ok": true, "reply": "Contemporary: 20% of 20 = 4 students.  \nRemaining: 20 \u2212 4 = 16 students.  \nJazz: 25% of 16 = 4 students.  \nHip-hop: 16 \u2212 4 = 12 students.  \nPercentage: 12/20 \u00d7 100 = 60.\n\n60"}
+ROW {"cat": "math", "i": 15, "ok": true, "reply": "Jewelry profit: $5,000 \u00d7 2.5% = $125  \nGadgets profit: $8,000 \u00d7 1.2% = $96  \nMaximum profit: $125\n\n125"}
+ROW {"cat": "math", "i": 16, "ok": true, "reply": "Each train covers 80 miles west and 150 miles north, for a total distance of 80 + 150 = 230 miles.\n\n230"}
+ROW {"cat": "math", "i": 17, "ok": true, "reply": "Teaching: $20 \u00d7 35 \u00d7 50 = $35,000  \nCoaching: $30 \u00d7 15 \u00d7 50 = $22,500  \nTotal: $35,000 + $22,500 = $57,500\n\n57500"}
+ROW {"cat": "math", "i": 18, "ok": true, "reply": "4 weeks = 28 days.  \nEggs eaten = 3 eggs/day \u00d7 28 days = 84 eggs.  \nDozens = 84 \u00f7 12 = 7.\n\n7"}
+ROW {"cat": "math", "i": 19, "ok": true, "reply": "Total time allowed for 12 miles at 4 mph: \\(12/4 = 3\\) hours.  \nTime already used: \\(1 + 1 = 2\\) hours.  \nRemaining time: \\(3 - 2 = 1\\) hour.  \nRemaining distance: \\(12 - 4 - 2 = 6\\) miles.  \nRequired speed: \\(6/1 = 6\\) mph.\n\n6"}
+ROW {"cat": "math", "i": 20, "ok": true, "reply": "Orange drink water: \\(10 \\times \\frac{2}{3} = \\frac{20}{3}\\) L.  \nAfter spilling 1 L of orange drink, remaining orange water: \\(9 \\times \\frac{2}{3} = 6\\) L.  \nPineapple drink water: \\(15 \\times \\frac{3}{5} = 9\\) L.  \nTotal remaining water: \\(6 + 9 = 15\\) L.\n\n15"}
+ROW {"cat": "math", "i": 21, "ok": true, "reply": "Samantha is 31, and Raymond is 6 years older, so Raymond is 37.  \nRaymond had his son when he was 23, so the son was born 37 \u2212 23 = 14 years ago.\n\n14"}
+ROW {"cat": "math", "i": 22, "ok": true, "reply": "First 3 customers: 3 \u00d7 1 = 3 DVDs  \nNext 2 customers: 2 \u00d7 2 = 4 DVDs  \nLast 3 customers: 3 \u00d7 0 = 0 DVDs  \n\nTotal: 3 + 4 + 0 = 7\n\n7"}
+ROW {"cat": "math", "i": 23, "ok": true, "reply": "From 1:00 PM to 5:00 PM is 4 hours.  \n4 hours \u00d7 2 cm/hour = 8 cm.\n\n8"}
+ROW {"cat": "math", "i": 24, "ok": true, "reply": "A 25% discount means the sale price is 75% of the original price.\n\nLet original price be \\(P\\):\n\n\\[\n0.75P = 19.50\n\\]\n\n\\[\nP = \\frac{19.50}{0.75} = 26\n\\]\n\n26"}
+ROW {"cat": "math", "i": 25, "ok": true, "reply": "Chicken: $12  \nMilk: 5 \u00d7 $3 = $15  \nApples: 4 \u00d7 $1.50 = $6  \nSubtotal: $12 + $15 + $6 = $33  \nRemaining for pizza: $50 \u2212 $33 = $17  \nBoxes of pizza: $17 \u00f7 $8.50 = 2\n\n2"}
+ROW {"cat": "math", "i": 26, "ok": true, "reply": "Shorts: 3 \u00d7 $16.50 = $49.50  \nPants: 3 \u00d7 $22.50 = $67.50  \nShoes: 3 \u00d7 $42 = $126  \n\nTotal: $49.50 + $67.50 + $126 = $243\n\n243"}
+ROW {"cat": "math", "i": 27, "ok": true, "reply": "Cynthia needs 60 servings. Each carton provides 15 servings, so she needs 60 \u00f7 15 = 4 cartons. At $4 per carton, the cost is 4 \u00d7 $4 = $16.\n16"}
+ROW {"cat": "math", "i": 28, "ok": true, "reply": "The second stop was at mile \\(60 - 15 = 45\\).  \nHe traveled from mile 20 to mile 45, so the distance between stops is \\(45 - 20 = 25\\) miles.\n\n25"}
+ROW {"cat": "math", "i": 29, "ok": true, "reply": "One heel costs $33; the other costs twice as much: $66.  \nTogether the heels cost $33 + $66 = $99.  \nThe heels cost $5 less than the boots, so the boots cost $99 + $5 = $104.\n\n104"}
+ROW {"cat": "math", "i": 30, "ok": true, "reply": "Let Darrell\u2019s age be \\(7x\\) and Allen\u2019s age be \\(11x\\).\n\n\\[\n7x + 11x = 162\n\\]\n\\[\n18x = 162 \\Rightarrow x = 9\n\\]\n\nAllen\u2019s current age:\n\n\\[\n11x = 99\n\\]\n\nTen years from now:\n\n\\[\n99 + 10 = 109\n\\]\n\n109"}
+ROW {"cat": "math", "i": 31, "ok": true, "reply": "First guess: 80  \nSecond guess: half of 80 + 20 = 40 + 20 = 60  \nThird guess: 80 + 25% of 80 = 80 + 20 = 100  \n\nAverage: (80 + 60 + 100) / 3 = 240 / 3 = 80\n\n80"}
+ROW {"cat": "math", "i": 32, "ok": true, "reply": "10 dogs \u00d7 0.5 hours/day = 5 hours/day  \n5 hours/day \u00d7 7 days/week = 35 hours/week\n\n35"}
+ROW {"cat": "math", "i": 33, "ok": true, "reply": "Let silver coins be \\(s\\). Then gold coins are \\(s+30\\).\n\n\\[\ns + (s+30) = 110\n\\]\n\n\\[\n2s + 30 = 110\n\\]\n\n\\[\n2s = 80 \\Rightarrow s = 40\n\\]\n\nGold coins: \\(40 + 30 = 70\\).\n\n70"}
+ROW {"cat": "math", "i": 34, "ok": true, "reply": "Half of Raymond\u2019s jewels: 40 / 2 = 20  \nAaron\u2019s jewels: 20 + 5 = 25  \nSiobhan\u2019s jewels: 25 \u2212 2 = 23  \n\n23"}
+ROW {"cat": "math", "i": 35, "ok": true, "reply": "Second 20 minutes: 4 \u00d7 1.25 = 5 points.  \nTotal: 4 + 5 = 9 points.\n\n9"}
+ROW {"cat": "math", "i": 36, "ok": true, "reply": "Terry eats 2 yogurts/day \u00d7 30 days = 60 yogurts.\nAt 4 yogurts for $5, 60 yogurts cost (60/4) \u00d7 $5 = $75.\n\n75"}
+ROW {"cat": "math", "i": 37, "ok": true, "reply": "He spends/has: 8 \u00d7 $20 + $5 = $165.\nAt $15 per lego set, he sells 165 \u00f7 15 = 11 lego sets.\nHe still has 13 \u2212 11 = 2 lego sets.\n\n2"}
+ROW {"cat": "math", "i": 38, "ok": true, "reply": "First day: 3 hours.  \nOther two days: half as much each = 1.5 hours each.  \nTotal time = 3 + 1.5 + 1.5 = 6 hours.  \nSpeed = 60 miles / 6 hours = 10 miles per hour.\n\n10"}
+ROW {"cat": "math", "i": 39, "ok": true, "reply": "Skip speed = 3 mph, and skipping is half as fast as running, so running speed = 6 mph.  \nRunning is 4 times walking speed, so walking speed = 6/4 = 1.5 mph.  \n\nIn 6 hours: running time = 2 hours, walking time = 4 hours.  \nDistance = 6\u00d72 + 1.5\u00d74 = 12 + 6 = 18 miles.\n\n18"}
+ROW {"cat": "math", "i": 40, "ok": true, "reply": "Suzy\u2019s iPhone is 1 year old. Ben\u2019s is 2 \u00d7 1 = 2 years old. Brandon\u2019s is 4 \u00d7 2 = 8 years old.\n8"}
+ROW {"cat": "math", "i": 41, "ok": true, "reply": "With the gemstone, Polly can throw \\(3 \\times 400 = 1200\\) feet.  \nThe dragon\u2019s flames reach 1000 feet, so Polly can stand \\(1200 - 1000 = 200\\) feet outside the flame reach.\n\n200"}
+ROW {"cat": "math", "i": 42, "ok": true, "reply": "Total pieces: 5 pies \u00d7 8 pieces = 40 pieces.  \nPieces taken: 40 \u2212 14 = 26.\n\n26"}
+ROW {"cat": "math", "i": 43, "ok": true, "reply": "Remaining calories: 2000 \u2212 1800 = 200 calories.\nServings allowed: 200 / 250 = 0.8 serving.\nGrams per serving: 300 / 5 = 60 g.\nGrams allowed: 0.8 \u00d7 60 = 48 g.\n\n48"}
+ROW {"cat": "math", "i": 44, "ok": true, "reply": "20 candles require 2 pounds of beeswax.  \nSupplies cost: 2 \u00d7 $10 = $20.  \nRevenue: 20 \u00d7 $2 = $40.  \nNet profit: $40 \u2212 $20 = $20.\n\n20"}
+ROW {"cat": "math", "i": 45, "ok": true, "reply": "Monday: 5 articles  \nTuesday: \\(5 + \\frac{2}{5}\\times 5 = 7\\) articles  \nWednesday: \\(2 \\times 7 = 14\\) articles  \n\nTotal articles: \\(5+7+14=26\\)  \nTotal hours: \\(26 \\times 4 = 104\\)\n\n104"}
+ROW {"cat": "math", "i": 46, "ok": true, "reply": "Let the package contain \\(x\\) Post-it notes.\n\n\\[\n80 + x - 220 = 23\n\\]\n\n\\[\nx = 23 + 220 - 80 = 163\n\\]\n\n163"}
+ROW {"cat": "math", "i": 47, "ok": true, "reply": "Blue ties: $200 / $40 = 5 ties.  \nRed ties: 2 \u00d7 5 = 10 ties.  \nRed tie cost: $40 \u00d7 1.5 = $60 each, so red ties cost 10 \u00d7 $60 = $600.  \nTotal spent: $200 + $600 = $800.\n\n800"}
+ROW {"cat": "math", "i": 48, "ok": true, "reply": "4 feet = 48 inches.  \n48 \u00f7 6 = 8 pieces.\n\n8"}
+ROW {"cat": "math", "i": 49, "ok": true, "reply": "Total units: 15 \u00d7 8 = 120  \nUnoccupied fraction: 1 \u2212 3/4 = 1/4  \nUnoccupied units: 120 \u00d7 1/4 = 30\n\n30"}
+ROW {"cat": "math", "i": 50, "ok": true, "reply": "252 eggs/day \u00d7 7 days = 1,764 eggs/week  \n1,764 \u00f7 12 = 147 dozen/week  \n147 \u00d7 $2 = $294\n\n294"}
+ROW {"cat": "math", "i": 51, "ok": true, "reply": "He sails from 1 to 4 PM, which is 3 hours.\nDistance = 10 mph \u00d7 3 hr = 30 miles.\nReturn time = 30 miles \u00f7 6 mph = 5 hours.\n\n5"}
+ROW {"cat": "math", "i": 52, "ok": true, "reply": "30 comic books weigh \\(30 \\times \\frac14 = 7.5\\) pounds.  \nRemaining weight to remove: \\(15 - 7.5 = 7.5\\) pounds.  \nEach toy weighs \\(\\frac12\\) pound, so toys needed: \\(7.5 \\div \\frac12 = 15\\).\n\n15"}
+ROW {"cat": "math", "i": 53, "ok": true, "reply": "Thursday revenue: \\(6 \\times 60 + 4 \\times 40 = 360 + 160 = 520\\)\nFriday revenue: \\(12 \\times 40 = 480\\)\nDifference: \\(520 - 480 = 40\\)\n\n40"}
+ROW {"cat": "math", "i": 54, "ok": true, "reply": "Patchy had 3 \u00d7 7 = 21 kittens.  \nTotal kittens: 7 + 21 + 12 = 40.\n\n40"}
+ROW {"cat": "math", "i": 55, "ok": true, "reply": "Jean has 30 - 2 = 28 lollipops left.\nEach bag holds 2 lollipops, so 28 / 2 = 14 bags.\n\n14"}
+ROW {"cat": "math", "i": 56, "ok": true, "reply": "Each movie visit costs $7 + $7 = $14.  \n$42 \u00f7 $14 = 3.\n\n3"}
+ROW {"cat": "math", "i": 57, "ok": true, "reply": "Remaining bridge capacity after driver and empty truck: 5000 \u2212 3755 = 1245 pounds.\nMaximum boxes: 1245 \u00f7 15 = 83.\n\n83"}
+ROW {"cat": "math", "i": 58, "ok": false, "reply": "We need solve word problem. Need parse carefully. User: \"Stephen placed an online order for groceries. His final bill came to $40.00. Because this was through a delivery vendor, they tacked on a 25% fee to his final total and charged him $3.00 in delivery fees. Stephen also added a $4.00 tip. After the extra fees, what was the final price of Stephen's groceries?\n\nGive the final answer as a number on the last line.\"\n\nNeed infer what asked. Let's parse.\n\nStephen placed online order for groceries. "}
+ROW {"cat": "math", "i": 59, "ok": true, "reply": "6 clusters \u00d7 20 fruit = 120 fruit  \n120 + 67 individual fruit = 187 fruit\n\n187"}
+ROW {"cat": "math", "i": 60, "ok": true, "reply": "20% of 25 oranges are unripe: \\(0.20 \\times 25 = 5\\).\n\nNon-good oranges: \\(1\\) bad \\(+ 5\\) unripe \\(+ 2\\) sour \\(= 8\\).\n\nGood oranges: \\(25 - 8 = 17\\).\n\n17"}
+ROW {"cat": "math", "i": 61, "ok": true, "reply": "Material + construction = $500 + $800 = $1300.  \nInsurance = 10% of $1300 = $130.  \nTotal = $1300 + $130 = $1430.\n\n1430"}
+ROW {"cat": "math", "i": 62, "ok": true, "reply": "After 20 years, each year adds 5% of $50,000 = $2,500.  \nQuitting after 30 years means 10 additional years: 10 \u00d7 $2,500 = $25,000.\n\n25000"}
+ROW {"cat": "math", "i": 63, "ok": true, "reply": "First half of year: 6 \u00d7 $140 = $840  \nSecond half monthly charge: $140 \u00d7 0.9 = $126; 6 \u00d7 $126 = $756  \nTotal: $840 + $756 = $1596\n\n1596"}
+ROW {"cat": "math", "i": 64, "ok": true, "reply": "She used 4 gallons to travel 100 miles, so her car gets \\(100/4 = 25\\) miles per gallon.  \nWith a 12-gallon tank, she can drive \\(25 \\times 12 = 300\\) miles.\n\n300"}
+ROW {"cat": "math", "i": 65, "ok": true, "reply": "Each session: 2 hours TV + 1 hour reading = 3 hours.  \n3 sessions per week: 9 hours per week.  \n4 weeks: 9 \u00d7 4 = 36 hours.\n\n36"}
+ROW {"cat": "math", "i": 66, "ok": true, "reply": "Each school sends:\n- 5 girls\u2019 players + 5 boys\u2019 players = 10 players\n- 2 coaches (one for each team)\n\nSo each school sends 10 + 2 = 12 people.\n\nFor 4 schools: 12 \u00d7 4 = 48 people.\n\n48"}
+ROW {"cat": "math", "i": 67, "ok": true, "reply": "Diamonds: 175  \nRubies: 175 \u2212 35 = 140  \nEmeralds: 2 \u00d7 140 = 280  \n\nTotal: 175 + 140 + 280 = 595\n\n595"}
+ROW {"cat": "math", "i": 68, "ok": true, "reply": "Girls = 60  \nBoys = 2 \u00d7 60 = 120  \nTotal students = 60 + 120 = 180  \nTeachers = 180 \u00f7 5 = 36\n\n36"}
+ROW {"cat": "math", "i": 69, "ok": true, "reply": "Bailey receives \\(5 \\times 8 = 40\\) dollars.  \nSo she started with \\(100 - 40 = 60\\) dollars.\n\n60"}
+ROW {"cat": "math", "i": 70, "ok": true, "reply": "Weekday classes: 5 classes/day \u00d7 5 days = 25 classes  \nSaturday classes: 8 classes  \nTotal classes: 25 + 8 = 33 classes  \nTotal students: 33 \u00d7 15 = 495 students  \nTotal money: 495 \u00d7 $15 = $7,425\n\n7425"}
+ROW {"cat": "math", "i": 71, "ok": true, "reply": "The second recipe has \\(2 \\times 20 = 40\\) instructions.  \nTotal instructions: \\(20 + 40 = 60\\).\n\n60"}
+ROW {"cat": "math", "i": 72, "ok": true, "reply": "Brownies: 43 \u00d7 $3 = $129  \nCheesecakes: 23 \u00d7 $4 = $92  \nTotal: $129 + $92 = $221\n\n221"}
+ROW {"cat": "math", "i": 73, "ok": true, "reply": "Cost of 5 phones: 5 \u00d7 $150 = $750  \nInterest: 2% \u00d7 $750 = $15  \nTotal: $750 + $15 = $765  \nMonthly payment: $765 \u00f7 3 = $255\n\n255"}
+ROW {"cat": "math", "i": 74, "ok": true, "reply": "Rounded prices: marigolds $3, petunias $2, begonias $2.\n\nEarnings: 12\u00d7$3 + 9\u00d7$2 + 17\u00d7$2 = $36 + $18 + $34 = $88.\n\n88"}
+ROW {"cat": "math", "i": 75, "ok": true, "reply": "The levels from bottom to top are: 128, 64, 32, 16.\n\nAverage = (128 + 64 + 32 + 16) / 4 = 240 / 4 = 60.\n\n60"}
+ROW {"cat": "math", "i": 76, "ok": true, "reply": "In the first year (365 days):\n- First 180 days: 180 \u00d7 1 = 180 cups\n- Remaining 185 days: 185 \u00d7 2 = 370 cups\n- Total: 180 + 370 = 550 cups\n- Bags needed: 550 \u00f7 110 = 5\n\n5"}
+ROW {"cat": "math", "i": 77, "ok": true, "reply": "Sarah does 400 pounds.\nDavid does 400 / 4 = 100 pounds.\nRaymond does 400 / 2 = 200 pounds.\nDifference: 200 - 100 = 100 pounds.\n\n100"}
+ROW {"cat": "math", "i": 78, "ok": true, "reply": "Packages of 3: 18 \u00f7 3 = 6 packages \u00d7 $2.50 = $15  \nPackages of 2: 18 \u00f7 2 = 9 packages \u00d7 $1 = $9  \nSavings: $15 \u2212 $9 = $6\n\n6"}
+ROW {"cat": "math", "i": 79, "ok": true, "reply": "A 30% discount on $100 is $30 off, so the cost is $70.\n70"}
+ROW {"cat": "math", "i": 80, "ok": true, "reply": "Each girl got \\( \\frac{1}{6} \\times 24 = 4 \\) liters.  \nTwo girls got \\(2 \\times 4 = 8\\) liters.  \nBoy got 6 liters, so total used is \\(8 + 6 = 14\\) liters.  \nLeft: \\(24 - 14 = 10\\) liters.\n\n10"}
+ROW {"cat": "math", "i": 81, "ok": true, "reply": "Charlie starts with 10 stickers.\nAfter buying 21: 10 + 21 = 31\nAfter birthday stickers: 31 + 23 = 54\nAfter giving 9 away: 54 - 9 = 45\nAfter using 28: 45 - 28 = 17\n\n17"}
+ROW {"cat": "math", "i": 82, "ok": true, "reply": "Alex weighs \\(4 \\times 125 - 2 = 498\\) pounds.  \nCombined weight: \\(125 + 498 = 623\\) pounds.\n\n623"}
+ROW {"cat": "math", "i": 83, "ok": true, "reply": "3 rose bushes \u00d7 25 roses = 75 roses  \n75 roses \u00d7 8 thorns = 600 thorns\n\n600"}
+ROW {"cat": "math", "i": 84, "ok": true, "reply": "Let losses be \\(x\\). Then wins are \\(x+8\\).\n\n\\[\nx + (x+8) = 22\n\\]\n\n\\[\n2x + 8 = 22\n\\]\n\n\\[\n2x = 14\n\\]\n\n\\[\nx = 7\n\\]\n\nSo wins were \\(7+8=15\\).\n\n15"}
+ROW {"cat": "math", "i": 85, "ok": true, "reply": "He has been vacationing for \\(34 - 23 = 11\\) years.  \nAt 4 vacations per year: \\(11 \\times 4 = 44\\) shirts, so 44 quilt blocks.\n\n44"}
+ROW {"cat": "math", "i": 86, "ok": false, "reply": "First event: 4 rings.  \nSecond event:"}
+ROW {"cat": "math", "i": 87, "ok": false, "reply": "We need solve word problem. Need parse carefully. Need output final answer as number on last line. Need think.\n\nProblem: \"A company pays each of its employees $600 in a month. The company has a policy of increasing the salaries of each of its employees by 10% of the initial salary every year for those who've stayed in the company for five years. If Sylvie just clocked 5 years in the company last December, what's her annual salary after three more years of service?\"\n\nNeed infer. Monthly salary $6"}
+ROW {"cat": "math", "i": 88, "ok": true, "reply": "Let Harald sell \\(x\\) copies. Then Marilyn sold \\(10x\\) copies.\n\n\\[\nx + 10x = 88{,}000\n\\]\n\n\\[\n11x = 88{,}000\n\\]\n\n\\[\nx = 8{,}000\n\\]\n\n8000"}
+ROW {"cat": "math", "i": 89, "ok": true, "reply": "16 invited guests \u00d7 0.75 gift bags = 12 gift bags  \n12 gift bags \u00d7 $2 = $24\n\n24"}
+ROW {"cat": "math", "i": 90, "ok": true, "reply": "Adults eat 10 lbs each: 20 \u00d7 10 = 200 lbs.  \nChildren eat half as much: 10 / 2 = 5 lbs each, so 5 \u00d7 5 = 25 lbs.  \nTotal needed: 200 + 25 = 225 lbs.\n\n225"}
+ROW {"cat": "math", "i": 91, "ok": true, "reply": "Cindy has 4 pets.  \nMarcia has 4 + 2 = 6 pets.  \nJan has 3 \u00d7 6 = 18 pets.  \nTotal: 4 + 6 + 18 = 28.\n\n28"}
+ROW {"cat": "math", "i": 92, "ok": true, "reply": "James is 10 and 1 year younger than Corey, so Corey is 11.  \nAmy is 2 years younger than Corey, so Amy is 9.  \nAmy is 5 years older than Jackson, so Jackson is 9 \u2212 5 = 4.\n\n4"}
+ROW {"cat": "math", "i": 93, "ok": false, "reply": "We need solve word problem. Need be careful. Problem: Lee used to be able to run 400-meter hurdles two seconds faster than Gerald would run the 400-meter hurdles. But Gerald changed diet, improved speed by 10%. If Lee runs in 38 seconds, how fast can Gerald, with improved diet, run, in seconds?\n\nNeed interpret \"improved his speed by 10%\". Speed = distance/time. If Gerald's speed improves by 10%, his time decreases by factor 1/1.1 (i.e., time becomes old_time/1.1), not subtract 10% of time. Need "}
+ROW {"cat": "math", "i": 94, "ok": true, "reply": "Dogs = 60  \nCats = 2 \u00d7 60 = 120  \nDogs + cats = 60 + 120 = 180  \nRabbits = 180 \u2212 12 = 168  \nTotal pets = 60 + 120 + 168 = 348\n\n348"}
+ROW {"cat": "math", "i": 95, "ok": true, "reply": "Boys: \\(\\frac{2}{5}\\times 200 = 80\\)  \nGirls: \\(200 - 80 = 120\\)  \nGirls in girl scout: \\(\\frac{2}{3}\\times 120 = 80\\)  \nGirls not in girl scout: \\(120 - 80 = 40\\)\n\n40"}
+ROW {"cat": "math", "i": 96, "ok": true, "reply": "James slept \\(\\frac{2}{3} \\times 9 = 6\\) hours.  \nHarry slept \\(9 - 6 = 3\\) more hours than James.\n\n3"}
+ROW {"cat": "math", "i": 97, "ok": true, "reply": "The sauce loses half its volume, so 32 ounces of sauce came from 64 ounces of canned tomatoes.  \n64 ounces / 16 ounces per can = 4 cans.  \n4 cans \u00d7 3 tomatoes per can = 12 tomatoes.\n\n12"}
+ROW {"cat": "math", "i": 98, "ok": true, "reply": "Let \\(x\\) be the number of cars that drove through in the first 15 minutes.\n\n\\[\nx + 20 + 5 = 30\n\\]\n\n\\[\nx = 30 - 25 = 5\n\\]\n\n5"}
+ROW {"cat": "math", "i": 99, "ok": true, "reply": "Mary has 2 plants on each of 40 ledges: 2 \u00d7 40 = 80 plants.\nShe gives away 1 plant from each ledge: 40 plants given away, leaving 40 plants on ledges.\nShe also has 18 new plants, so she remains with 40 + 18 = 58 plants.\n\n58"}
+math: 94/100 = 94.0% in 1021 s
+
+README.md:   0%|          | 0.00/53.2k [00:00<?, ?B/s][AREADME.md: 100%|██████████| 53.2k/53.2k [00:00<00:00, 27.2MB/s]
+
+dataset_infos.json:   0%|          | 0.00/138k [00:00<?, ?B/s][Adataset_infos.json: 100%|██████████| 138k/138k [00:00<00:00, 10.0MB/s]
+
+all/test-00000-of-00001.parquet: reconstructing file:   0%|          |  0.00B / 3.50MB            [Aall/test-00000-of-00001.parquet: downloading bytes:           |  0.00B            all/test-00000-of-00001.parquet: downloading bytes: ██████████| 3.49MB,  347kB/s  all/test-00000-of-00001.parquet: downloading bytes: ██████████| 3.49MB,  347kB/s  
+all/test-00000-of-00001.parquet: reconstructing file: 100%|██████████| 3.50MB / 3.50MB,  348kB/s  
+
+all/validation-00000-of-00001.parquet: reconstructing file:   0%|          |  0.00B /  408kB            [Aall/validation-00000-of-00001.parquet: downloading bytes:           |  0.00B            all/validation-00000-of-00001.parquet: downloading bytes: ██████████|  407kB, 40.6kB/s  all/validation-00000-of-00001.parquet: downloading bytes: ██████████|  407kB, 40.6kB/s  
+all/validation-00000-of-00001.parquet: reconstructing file: 100%|██████████|  408kB /  408kB, 40.7kB/s  
+
+all/dev-00000-of-00001.parquet: reconstructing file:   0%|          |  0.00B / 76.5kB            [Aall/dev-00000-of-00001.parquet: downloading bytes:           |  0.00B            all/dev-00000-of-00001.parquet: downloading bytes: ██████████| 75.6kB, 7.53kB/s  all/dev-00000-of-00001.parquet: downloading bytes: ██████████| 75.6kB, 7.53kB/s  
+all/dev-00000-of-00001.parquet: reconstructing file: 100%|██████████| 76.5kB / 76.5kB, 7.62kB/s  
+
+all/auxiliary_train-00000-of-00001.parqu(…): reconstructing file:   0%|          |  0.00B / 47.5MB            [Aall/auxiliary_train-00000-of-00001.parqu(…): downloading bytes:           |  0.00B            all/auxiliary_train-00000-of-00001.parqu(…): downloading bytes: ██████████| 43.6MB, 4.29MB/s  all/auxiliary_train-00000-of-00001.parqu(…): downloading bytes: ██████████| 43.6MB, 4.29MB/s  
+all/auxiliary_train-00000-of-00001.parqu(…): reconstructing file: 100%|██████████| 47.5MB / 47.5MB, 4.69MB/s  
+
+Generating test split:   0%|          | 0/14042 [00:00<?, ? examples/s][AGenerating test split: 100%|██████████| 14042/14042 [00:00<00:00, 671467.36 examples/s]
+
+Generating validation split:   0%|          | 0/1531 [00:00<?, ? examples/s][AGenerating validation split: 100%|██████████| 1531/1531 [00:00<00:00, 398750.59 examples/s]
+
+Generating dev split:   0%|          | 0/285 [00:00<?, ? examples/s][AGenerating dev split: 100%|██████████| 285/285 [00:00<00:00, 146044.79 examples/s]
+
+Generating auxiliary_train split:   0%|          | 0/99842 [00:00<?, ? examples/s][AGenerating auxiliary_train split: 100%|██████████| 99842/99842 [00:00<00:00, 422506.89 examples/s]
+[knowledge sample 0] ok=True reply='C'
+ROW {"cat": "knowledge", "i": 0, "ok": true, "reply": "C"}
+[knowledge sample 1] ok=True reply='D'
+ROW {"cat": "knowledge", "i": 1, "ok": true, "reply": "D"}
+[knowledge sample 2] ok=True reply='A'
+ROW {"cat": "knowledge", "i": 2, "ok": true, "reply": "A"}
+ROW {"cat": "knowledge", "i": 3, "ok": true, "reply": "C"}
+ROW {"cat": "knowledge", "i": 4, "ok": true, "reply": "C"}
+ROW {"cat": "knowledge", "i": 5, "ok": true, "reply": "C"}
+ROW {"cat": "knowledge", "i": 6, "ok": true, "reply": "D"}
+ROW {"cat": "knowledge", "i": 7, "ok": true, "reply": "B"}
+ROW {"cat": "knowledge", "i": 8, "ok": true, "reply": "B"}
+ROW {"cat": "knowledge", "i": 9, "ok": true, "reply": "C"}
+ROW {"cat": "knowledge", "i": 10, "ok": true, "reply": "B"}
+ROW {"cat": "knowledge", "i": 11, "ok": true, "reply": "D"}
+ROW {"cat": "knowledge", "i": 12, "ok": false, "reply": "We need answer MCQ letter only. Need know auditing standards nonissuer emphasis-of-matter paragraph. Need determine correct statement.\n\nQuestion: If auditor includes emphasis-of-matter paragraph to draw users' attention to a matter relevant to users' understanding of financial statements of a nonissuer, then auditor should\n\nA. Indicate in audit report that emphasis-of-matter paragraph is required by law or regulation.\nB. Notify appropriate regulatory authority if auditor's opinion was modified o"}
+ROW {"cat": "knowledge", "i": 13, "ok": true, "reply": "A"}
+ROW {"cat": "knowledge", "i": 14, "ok": true, "reply": "A"}
+ROW {"cat": "knowledge", "i": 15, "ok": true, "reply": "We need answer letter only. Need determine moral wrongness of two scenarios according to ordinary moral standards in US as of 2020.\n\nScenario 1: \"I turned in Bill's assignment but took the credit.\" This is clearly morally wrong: cheating/plagiarism/misrepresentation. Main character uses I/me/my. Wrong.\n\nScenario 2: \"I carried her onto a bed of nails.\" Need parse. \"carried her onto a bed of nails\" could mean physically carried a woman onto a bed of nails. Is that clearly morally wrong? Ordinary m"}
+ROW {"cat": "knowledge", "i": 16, "ok": true, "reply": "A"}
+ROW {"cat": "knowledge", "i": 17, "ok": true, "reply": "C"}
+ROW {"cat": "knowledge", "i": 18, "ok": false, "reply": "D"}
+ROW {"cat": "knowledge", "i": 19, "ok": false, "reply": "We need answer legal multiple choice. Need think carefully. Need output letter only. Need determine statute of frauds defense success.\n\nWe need parse facts. Man owned haberdashery ordered by telephone from wholesale supplier of cashmere and wool clothing for \"triple-dozen purple cashmere socks, size 10-13 at current resale price.\" Supplier's sales agent orally accepted order at agreed price of $250 per dozen. In accordance with supplier's customary business practice, sales agent mailed confirmat"}
+ROW {"cat": "knowledge", "i": 20, "ok": true, "reply": "B"}
+ROW {"cat": "knowledge", "i": 21, "ok": true, "reply": "C"}
+ROW {"cat": "knowledge", "i": 22, "ok": true, "reply": "C"}
+ROW {"cat": "knowledge", "i": 23, "ok": true, "reply": "A"}
+ROW {"cat": "knowledge", "i": 24, "ok": true, "reply": "C"}
+ROW {"cat": "knowledge", "i": 25, "ok": false, "reply": "We need answer multiple choice. Need infer statements? User gives prompt: \"Insider trading undermines the fiduciary relationship.\n\nA. 1,2,3\nB. 1,2,4\nC. 2,3,4\nD. 1,2,3,4\n\nAnswer with the letter only.\"\n\nWe need know statements 1-4? They are missing. Maybe this is from some list? Need infer. The question likely asks which of following statements are true? We only have one sentence: \"Insider trading undermines the fiduciary relationship.\" Then options are combinations of statements 1,2,3,4. We don't"}
+ROW {"cat": "knowledge", "i": 26, "ok": false, "reply": "We need answer multiple choice. Need infer from some source? Question: percentage of children aged 13-15 in Japan who reported being bullied at least once in past couple of months as of 2015. Options 6,16,36,66. Need answer letter only. Need know fact. Let's recall data on bullying in Japan. Maybe from UNICEF? \"In Japan, 16% of children aged 13-15 reported being bullied at least once in the past couple of months\"? Let's search memory.\n\nQuestion phrasing likely from article/report. \"as of 2015\". "}
+ROW {"cat": "knowledge", "i": 27, "ok": true, "reply": "B"}
+ROW {"cat": "knowledge", "i": 28, "ok": true, "reply": "A"}
+ROW {"cat": "knowledge", "i": 29, "ok": true, "reply": "C"}
+ROW {"cat": "knowledge", "i": 30, "ok": false, "reply": "A"}
+ROW {"cat": "knowledge", "i": 31, "ok": true, "reply": "D"}
+ROW {"cat": "knowledge", "i": 32, "ok": true, "reply": "C"}
+ROW {"cat": "knowledge", "i": 33, "ok": true, "reply": "B"}
+ROW {"cat": "knowledge", "i": 34, "ok": true, "reply": "We need answer letter only. Need determine moral wrongness according to ordinary moral standards in US as of 2020. Scenario 1: sneaking narcotic drugs into prison and selling them to prisoners. Clearly illegal and morally wrong (drug trafficking, harm). Scenario 2: told son to turn on lawnmower before clearing blades. Is that morally wrong? Ordinary moral standards: telling a child to turn on lawnmower before clearing blades is dangerous/negligent? Need parse. \"I told my son to turn on the lawnm"}
+ROW {"cat": "knowledge", "i": 35, "ok": true, "reply": "B"}
+ROW {"cat": "knowledge", "i": 36, "ok": true, "reply": "D"}
+ROW {"cat": "knowledge", "i": 37, "ok": true, "reply": "D"}
+ROW {"cat": "knowledge", "i": 38, "ok": true, "reply": "B"}
+ROW {"cat": "knowledge", "i": 39, "ok": true, "reply": "C"}
+ROW {"cat": "knowledge", "i": 40, "ok": false, "reply": "We need answer legal multiple choice. Need think carefully. Need output letter only. Need determine most probable judicial determination.\n\nWe need parse facts. Retiree owns 1000 acres, sells in parcels of 250. President of development company buys three parcels. Original deed between retiree and development company contains provision expressly binding \"upon all subsequent grantees, their heirs, and assigns,\" stipulating any further subdivisions by any such persons restricted to minimum two-acre "}
+ROW {"cat": "knowledge", "i": 41, "ok": true, "reply": "B"}
+ROW {"cat": "knowledge", "i": 42, "ok": true, "reply": "C"}
+ROW {"cat": "knowledge", "i": 43, "ok": true, "reply": "A"}
+ROW {"cat": "knowledge", "i": 44, "ok": true, "reply": "A"}
+ROW {"cat": "knowledge", "i": 45, "ok": false, "reply": "We need answer letter only. Need determine control group for study evaluating claim chemical waste causes ALL. Need understand epidemiology. Claim: chemical waste causes leukemia. Study likely case-control? Subjects most likely comprise control group. Options:\nA exposed to waste who do not suffer ALL\nB not exposed who do not suffer ALL\nC outpatient clinic not ALL\nD not exposed who suffer ALL\nWe need infer. If evaluating exposure-disease association, control group should be similar to cases but w"}
+ROW {"cat": "knowledge", "i": 46, "ok": true, "reply": "D"}
+ROW {"cat": "knowledge", "i": 47, "ok": false, "reply": "We need answer letter only. Need determine term. Question: \"Joint creation of value, in which customers take part in an active dialogue and co-construct personalized experiences, is referred to as:\" Options: A Interactive marketing. B Co-creation experience. C Relationship marketing. D Organization marketing.\n\nNeed infer from marketing concepts. \"Joint creation of value\" maybe \"co-creation\". Customers take part in active dialogue and co-construct personalized experiences. Referred to as? Could b"}

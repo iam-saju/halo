@@ -129,6 +129,7 @@ JOBS = {
     "score": dict(image=HALO_IMAGE, flavor="rtx-pro-6000", timeout="1h",
                   source=("gen_programs.py", "carry.py", "score_trace.py")),
     "patch": dict(image=HALO_IMAGE, flavor="rtx-pro-6000", timeout="1h", source=("gen_programs.py", "carry.py", "patch_passes.py")),
+    "general": dict(image=HALO_IMAGE, flavor="rtx-pro-6000", timeout="4h", source=("general_check.py",)),
     "sample": dict(image=HALO_IMAGE, flavor="rtx-pro-6000", timeout="1h", source=("gen_programs.py", "sample_grpo.py")),
     "loops": dict(image="vllm/vllm-openai:inkling-2-mini", flavor="rtx-pro-6000", timeout="100m",
                   source=("repro_loops.py",)),

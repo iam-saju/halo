@@ -1,0 +1,506 @@
+
+processor_config.json:   0%|          | 0.00/461 [00:00<?, ?B/s][Aprocessor_config.json: 100%|██████████| 461/461 [00:00<00:00, 3.50MB/s]
+
+chat_template.jinja:   0%|          | 0.00/6.70k [00:00<?, ?B/s][Achat_template.jinja: 100%|██████████| 6.70k/6.70k [00:00<00:00, 48.6MB/s]
+
+config.json:   0%|          | 0.00/2.75k [00:00<?, ?B/s][Aconfig.json: 100%|██████████| 2.75k/2.75k [00:00<00:00, 27.4MB/s]
+
+tokenizer_config.json:   0%|          | 0.00/13.2k [00:00<?, ?B/s][Atokenizer_config.json: 100%|██████████| 13.2k/13.2k [00:00<00:00, 78.3MB/s]
+
+tokenizer.json: reconstructing file:   0%|          |  0.00B / 26.2MB            [Atokenizer.json: downloading bytes:           |  0.00B            tokenizer.json: downloading bytes: ██████████| 6.48MB,  643kB/s  tokenizer.json: downloading bytes: ██████████| 6.48MB,  643kB/s  
+tokenizer.json: reconstructing file: 100%|██████████| 26.2MB / 26.2MB, 2.60MB/s  
+
+special_tokens_map.json:   0%|          | 0.00/529 [00:00<?, ?B/s][Aspecial_tokens_map.json: 100%|██████████| 529/529 [00:00<00:00, 5.33MB/s]
+[transformers] Unknown quantization type, got modelopt - supported types are: ['awq', 'bitsandbytes_4bit', 'bitsandbytes_8bit', 'gptq', 'aqlm', 'quanto', 'quark', 'fouroversix', 'fp_quant', 'eetq', 'higgs', 'hqq', 'compressed-tensors', 'fbgemm_fp8', 'torchao', 'bitnet', 'vptq', 'spqr', 'fp8', 'gguf', 'nvfp4', 'mxfp8', 'auto-round', 'mxfp4', 'metal', 'sinq', 'gemma']. Hence, we will skip the quantization. To remove the warning, you can delete the quantization_config attribute in config.json
+
+model.safetensors.index.json:   0%|          | 0.00/109k [00:00<?, ?B/s][Amodel.safetensors.index.json: 100%|██████████| 109k/109k [00:00<00:00, 9.52MB/s]
+
+model-00001-of-00001.safetensors: reconstructing file:   0%|          |  0.00B / 19.5GB            [Amodel-00001-of-00001.safetensors: downloading bytes:           |  0.00B            model-00001-of-00001.safetensors: downloading bytes: ▍         |  902MB, 68.4MB/s  
+model-00001-of-00001.safetensors: reconstructing file:   3%|▎         |  569MB / 19.5GB, 19.7MB/s  [Amodel-00001-of-00001.safetensors: downloading bytes: █▍        | 2.75GB,  233MB/s  
+model-00001-of-00001.safetensors: reconstructing file:  14%|█▍        | 2.82GB / 19.5GB,  220MB/s  [Amodel-00001-of-00001.safetensors: downloading bytes: ██▍       | 4.76GB,  391MB/s  
+model-00001-of-00001.safetensors: reconstructing file:  25%|██▍       | 4.82GB / 19.5GB,  385MB/s  [Amodel-00001-of-00001.safetensors: downloading bytes: ███▌      | 7.03GB,  550MB/s  
+model-00001-of-00001.safetensors: reconstructing file:  36%|███▌      | 7.03GB / 19.5GB,  549MB/s  [Amodel-00001-of-00001.safetensors: downloading bytes: ████▊     | 9.42GB,  705MB/s  
+model-00001-of-00001.safetensors: reconstructing file:  48%|████▊     | 9.31GB / 19.5GB,  686MB/s  [Amodel-00001-of-00001.safetensors: downloading bytes: ██████    | 12.0GB,  861MB/s  
+model-00001-of-00001.safetensors: reconstructing file:  59%|█████▉    | 11.6GB / 19.5GB,  826MB/s  [Amodel-00001-of-00001.safetensors: downloading bytes: ███████▌  | 14.7GB, 1.01GB/s  
+model-00001-of-00001.safetensors: reconstructing file:  75%|███████▍  | 14.6GB / 19.5GB, 1.00GB/s  [Amodel-00001-of-00001.safetensors: downloading bytes: ████████▉ | 17.5GB, 1.16GB/s  
+model-00001-of-00001.safetensors: reconstructing file:  88%|████████▊ | 17.1GB / 19.5GB, 1.10GB/s  [A
+model-00001-of-00001.safetensors: reconstructing file: 100%|██████████| 19.5GB / 19.5GB, 1.21GB/s  [Amodel-00001-of-00001.safetensors: downloading bytes: ██████████| 18.9GB, 1.09GB/s  model-00001-of-00001.safetensors: downloading bytes: ██████████| 18.9GB, 1.09GB/s  
+model-00001-of-00001.safetensors: reconstructing file: 100%|██████████| 19.5GB / 19.5GB, 1.15GB/s  
+
+Loading weights:   0%|          | 0/1115 [00:00<?, ?it/s][A
+Loading weights:   6%|▌         | 65/1115 [00:04<01:05, 16.10it/s][A
+Loading weights:  18%|█▊        | 201/1115 [00:05<00:19, 47.39it/s][A
+Loading weights:  26%|██▌       | 288/1115 [00:06<00:15, 54.72it/s][A
+Loading weights:  33%|███▎      | 368/1115 [00:07<00:12, 59.87it/s][ALoading weights: 100%|██████████| 1115/1115 [00:07<00:00, 140.31it/s]
+
+generation_config.json:   0%|          | 0.00/98.0 [00:00<?, ?B/s][Ageneration_config.json: 100%|██████████| 98.0/98.0 [00:00<00:00, 822kB/s]
+
+adapter_config.json:   0%|          | 0.00/1.26k [00:00<?, ?B/s][Aadapter_config.json: 100%|██████████| 1.26k/1.26k [00:00<00:00, 12.2MB/s]
+
+checkpoint-1562/adapter_model.safetensor(…): reconstructing file:   0%|          |  0.00B / 15.5MB            [Acheckpoint-1562/adapter_model.safetensor(…): downloading bytes:           |  0.00B            checkpoint-1562/adapter_model.safetensor(…): downloading bytes: ██████████| 13.3MB, 1.31MB/s  checkpoint-1562/adapter_model.safetensor(…): downloading bytes: ██████████| 13.3MB, 1.31MB/s  
+checkpoint-1562/adapter_model.safetensor(…): reconstructing file: 100%|██████████| 15.5MB / 15.5MB, 1.53MB/s  
+model: sajuofficial/looptrace-sft-frontier:checkpoint-1562
+
+README.md:   0%|          | 0.00/7.93k [00:00<?, ?B/s][AREADME.md: 100%|██████████| 7.93k/7.93k [00:00<00:00, 47.7MB/s]
+
+main/train-00000-of-00001.parquet: reconstructing file:   0%|          |  0.00B / 2.31MB            [Amain/train-00000-of-00001.parquet: downloading bytes:           |  0.00B            main/train-00000-of-00001.parquet: downloading bytes: ██████████| 2.30MB,  229kB/s  main/train-00000-of-00001.parquet: downloading bytes: ██████████| 2.30MB,  229kB/s  
+main/train-00000-of-00001.parquet: reconstructing file: 100%|██████████| 2.31MB / 2.31MB,  229kB/s  
+
+main/test-00000-of-00001.parquet: reconstructing file:   0%|          |  0.00B /  419kB            [Amain/test-00000-of-00001.parquet: downloading bytes:           |  0.00B            main/test-00000-of-00001.parquet: downloading bytes: ██████████|  419kB, 41.8kB/s  main/test-00000-of-00001.parquet: downloading bytes: ██████████|  419kB, 41.8kB/s  
+main/test-00000-of-00001.parquet: reconstructing file: 100%|██████████|  419kB /  419kB, 41.8kB/s  
+
+Generating train split:   0%|          | 0/7473 [00:00<?, ? examples/s][AGenerating train split: 100%|██████████| 7473/7473 [00:00<00:00, 630855.06 examples/s]
+
+Generating test split:   0%|          | 0/1319 [00:00<?, ? examples/s][AGenerating test split: 100%|██████████| 1319/1319 [00:00<00:00, 416180.47 examples/s]
+[math sample 0] ok=True reply='18'
+ROW {"cat": "math", "i": 0, "ok": true, "reply": "18"}
+[math sample 1] ok=True reply='3'
+ROW {"cat": "math", "i": 1, "ok": true, "reply": "3"}
+[math sample 2] ok=False reply='20,000'
+ROW {"cat": "math", "i": 2, "ok": false, "reply": "20,000"}
+ROW {"cat": "math", "i": 3, "ok": true, "reply": "540"}
+ROW {"cat": "math", "i": 4, "ok": false, "reply": "5"}
+ROW {"cat": "math", "i": 5, "ok": false, "reply": "68"}
+ROW {"cat": "math", "i": 6, "ok": false, "reply": "40"}
+ROW {"cat": "math", "i": 7, "ok": false, "reply": "20"}
+ROW {"cat": "math", "i": 8, "ok": false, "reply": "0"}
+ROW {"cat": "math", "i": 9, "ok": false, "reply": "50"}
+ROW {"cat": "math", "i": 10, "ok": false, "reply": "84"}
+ROW {"cat": "math", "i": 11, "ok": false, "reply": "1"}
+ROW {"cat": "math", "i": 12, "ok": false, "reply": "1"}
+ROW {"cat": "math", "i": 13, "ok": false, "reply": "29"}
+ROW {"cat": "math", "i": 14, "ok": true, "reply": "60"}
+ROW {"cat": "math", "i": 15, "ok": true, "reply": "125"}
+ROW {"cat": "math", "i": 16, "ok": true, "reply": "230"}
+ROW {"cat": "math", "i": 17, "ok": false, "reply": "49,000"}
+ROW {"cat": "math", "i": 18, "ok": false, "reply": "4"}
+ROW {"cat": "math", "i": 19, "ok": true, "reply": "6"}
+ROW {"cat": "math", "i": 20, "ok": false, "reply": "13"}
+ROW {"cat": "math", "i": 21, "ok": false, "reply": "12"}
+ROW {"cat": "math", "i": 22, "ok": true, "reply": "7"}
+ROW {"cat": "math", "i": 23, "ok": true, "reply": "8"}
+ROW {"cat": "math", "i": 24, "ok": true, "reply": "26"}
+ROW {"cat": "math", "i": 25, "ok": false, "reply": "1"}
+ROW {"cat": "math", "i": 26, "ok": false, "reply": "25.5"}
+ROW {"cat": "math", "i": 27, "ok": true, "reply": "16"}
+ROW {"cat": "math", "i": 28, "ok": true, "reply": "25"}
+ROW {"cat": "math", "i": 29, "ok": false, "reply": "94"}
+ROW {"cat": "math", "i": 30, "ok": false, "reply": "91"}
+ROW {"cat": "math", "i": 31, "ok": false, "reply": "85"}
+ROW {"cat": "math", "i": 32, "ok": true, "reply": "35"}
+ROW {"cat": "math", "i": 33, "ok": true, "reply": "70"}
+ROW {"cat": "math", "i": 34, "ok": true, "reply": "23"}
+ROW {"cat": "math", "i": 35, "ok": false, "reply": "5"}
+ROW {"cat": "math", "i": 36, "ok": true, "reply": "75"}
+ROW {"cat": "math", "i": 37, "ok": false, "reply": "0"}
+ROW {"cat": "math", "i": 38, "ok": true, "reply": "10"}
+ROW {"cat": "math", "i": 39, "ok": true, "reply": "18"}
+ROW {"cat": "math", "i": 40, "ok": false, "reply": "16"}
+ROW {"cat": "math", "i": 41, "ok": false, "reply": "20"}
+ROW {"cat": "math", "i": 42, "ok": true, "reply": "26"}
+ROW {"cat": "math", "i": 43, "ok": false, "reply": "12"}
+ROW {"cat": "math", "i": 44, "ok": true, "reply": "20"}
+ROW {"cat": "math", "i": 45, "ok": false, "reply": "88"}
+ROW {"cat": "math", "i": 46, "ok": false, "reply": "96"}
+ROW {"cat": "math", "i": 47, "ok": false, "reply": "80"}
+ROW {"cat": "math", "i": 48, "ok": true, "reply": "8"}
+ROW {"cat": "math", "i": 49, "ok": true, "reply": "30"}
+ROW {"cat": "math", "i": 50, "ok": false, "reply": "88"}
+ROW {"cat": "math", "i": 51, "ok": false, "reply": "50"}
+ROW {"cat": "math", "i": 52, "ok": false, "reply": "54"}
+ROW {"cat": "math", "i": 53, "ok": true, "reply": "40"}
+ROW {"cat": "math", "i": 54, "ok": false, "reply": "34"}
+ROW {"cat": "math", "i": 55, "ok": true, "reply": "14"}
+ROW {"cat": "math", "i": 56, "ok": true, "reply": "3"}
+ROW {"cat": "math", "i": 57, "ok": true, "reply": "83"}
+ROW {"cat": "math", "i": 58, "ok": false, "reply": "63"}
+ROW {"cat": "math", "i": 59, "ok": false, "reply": "87"}
+ROW {"cat": "math", "i": 60, "ok": true, "reply": "17"}
+ROW {"cat": "math", "i": 61, "ok": false, "reply": "43"}
+ROW {"cat": "math", "i": 62, "ok": false, "reply": "52,500"}
+ROW {"cat": "math", "i": 63, "ok": false, "reply": "8,820"}
+ROW {"cat": "math", "i": 64, "ok": false, "reply": "30"}
+ROW {"cat": "math", "i": 65, "ok": true, "reply": "36"}
+ROW {"cat": "math", "i": 66, "ok": false, "reply": "64"}
+ROW {"cat": "math", "i": 67, "ok": false, "reply": "525"}
+ROW {"cat": "math", "i": 68, "ok": false, "reply": "18"}
+ROW {"cat": "math", "i": 69, "ok": true, "reply": "60"}
+ROW {"cat": "math", "i": 70, "ok": false, "reply": "67,50"}
+ROW {"cat": "math", "i": 71, "ok": true, "reply": "60"}
+ROW {"cat": "math", "i": 72, "ok": false, "reply": "21"}
+ROW {"cat": "math", "i": 73, "ok": false, "reply": "77.5"}
+ROW {"cat": "math", "i": 74, "ok": false, "reply": "73"}
+ROW {"cat": "math", "i": 75, "ok": false, "reply": "40"}
+ROW {"cat": "math", "i": 76, "ok": false, "reply": "4"}
+ROW {"cat": "math", "i": 77, "ok": false, "reply": "50"}
+ROW {"cat": "math", "i": 78, "ok": false, "reply": "5"}
+ROW {"cat": "math", "i": 79, "ok": true, "reply": "70"}
+ROW {"cat": "math", "i": 80, "ok": true, "reply": "10"}
+ROW {"cat": "math", "i": 81, "ok": true, "reply": "17"}
+ROW {"cat": "math", "i": 82, "ok": false, "reply": "6"}
+ROW {"cat": "math", "i": 83, "ok": false, "reply": "60"}
+ROW {"cat": "math", "i": 84, "ok": true, "reply": "15"}
+ROW {"cat": "math", "i": 85, "ok": true, "reply": "44"}
+ROW {"cat": "math", "i": 86, "ok": true, "reply": "22"}
+ROW {"cat": "math", "i": 87, "ok": false, "reply": "80"}
+ROW {"cat": "math", "i": 88, "ok": true, "reply": "8,000"}
+ROW {"cat": "math", "i": 89, "ok": true, "reply": "24"}
+ROW {"cat": "math", "i": 90, "ok": true, "reply": "225"}
+ROW {"cat": "math", "i": 91, "ok": false, "reply": "30"}
+ROW {"cat": "math", "i": 92, "ok": false, "reply": "12"}
+ROW {"cat": "math", "i": 93, "ok": false, "reply": "40"}
+ROW {"cat": "math", "i": 94, "ok": false, "reply": "90"}
+ROW {"cat": "math", "i": 95, "ok": false, "reply": "26"}
+ROW {"cat": "math", "i": 96, "ok": true, "reply": "3"}
+ROW {"cat": "math", "i": 97, "ok": true, "reply": "12"}
+ROW {"cat": "math", "i": 98, "ok": false, "reply": "10"}
+ROW {"cat": "math", "i": 99, "ok": true, "reply": "58"}
+math: 42/100 = 42.0% in 20 s
+
+README.md:   0%|          | 0.00/53.2k [00:00<?, ?B/s][AREADME.md: 100%|██████████| 53.2k/53.2k [00:00<00:00, 89.9MB/s]
+
+dataset_infos.json:   0%|          | 0.00/138k [00:00<?, ?B/s][Adataset_infos.json: 100%|██████████| 138k/138k [00:00<00:00, 9.85MB/s]
+
+all/test-00000-of-00001.parquet: reconstructing file:   0%|          |  0.00B / 3.50MB            [Aall/test-00000-of-00001.parquet: downloading bytes:           |  0.00B            all/test-00000-of-00001.parquet: downloading bytes: ██████████| 3.49MB,  347kB/s  all/test-00000-of-00001.parquet: downloading bytes: ██████████| 3.49MB,  347kB/s  
+all/test-00000-of-00001.parquet: reconstructing file: 100%|██████████| 3.50MB / 3.50MB,  349kB/s  
+
+all/validation-00000-of-00001.parquet: reconstructing file:   0%|          |  0.00B /  408kB            [Aall/validation-00000-of-00001.parquet: downloading bytes:           |  0.00B            all/validation-00000-of-00001.parquet: downloading bytes: ██████████|  407kB, 40.6kB/s  all/validation-00000-of-00001.parquet: downloading bytes: ██████████|  407kB, 40.6kB/s  
+all/validation-00000-of-00001.parquet: reconstructing file: 100%|██████████|  408kB /  408kB, 40.7kB/s  
+
+all/dev-00000-of-00001.parquet: reconstructing file:   0%|          |  0.00B / 76.5kB            [Aall/dev-00000-of-00001.parquet: downloading bytes:           |  0.00B            all/dev-00000-of-00001.parquet: downloading bytes: ██████████| 75.6kB, 7.55kB/s  all/dev-00000-of-00001.parquet: downloading bytes: ██████████| 75.6kB, 7.55kB/s  
+all/dev-00000-of-00001.parquet: reconstructing file: 100%|██████████| 76.5kB / 76.5kB, 7.64kB/s  
+
+all/auxiliary_train-00000-of-00001.parqu(…): reconstructing file:   0%|          |  0.00B / 47.5MB            [Aall/auxiliary_train-00000-of-00001.parqu(…): downloading bytes:           |  0.00B            all/auxiliary_train-00000-of-00001.parqu(…): downloading bytes: ██████████| 43.6MB, 4.29MB/s  all/auxiliary_train-00000-of-00001.parqu(…): downloading bytes: ██████████| 43.6MB, 4.29MB/s  
+all/auxiliary_train-00000-of-00001.parqu(…): reconstructing file: 100%|██████████| 47.5MB / 47.5MB, 4.69MB/s  
+
+Generating test split:   0%|          | 0/14042 [00:00<?, ? examples/s][AGenerating test split: 100%|██████████| 14042/14042 [00:00<00:00, 689516.33 examples/s]
+
+Generating validation split:   0%|          | 0/1531 [00:00<?, ? examples/s][AGenerating validation split: 100%|██████████| 1531/1531 [00:00<00:00, 415871.99 examples/s]
+
+Generating dev split:   0%|          | 0/285 [00:00<?, ? examples/s][AGenerating dev split: 100%|██████████| 285/285 [00:00<00:00, 141985.58 examples/s]
+
+Generating auxiliary_train split:   0%|          | 0/99842 [00:00<?, ? examples/s][AGenerating auxiliary_train split: 100%|██████████| 99842/99842 [00:00<00:00, 428252.20 examples/s]
+[knowledge sample 0] ok=True reply='C'
+ROW {"cat": "knowledge", "i": 0, "ok": true, "reply": "C"}
+[knowledge sample 1] ok=True reply='D'
+ROW {"cat": "knowledge", "i": 1, "ok": true, "reply": "D"}
+[knowledge sample 2] ok=True reply='A'
+ROW {"cat": "knowledge", "i": 2, "ok": true, "reply": "A"}
+ROW {"cat": "knowledge", "i": 3, "ok": false, "reply": "0"}
+ROW {"cat": "knowledge", "i": 4, "ok": true, "reply": "C"}
+ROW {"cat": "knowledge", "i": 5, "ok": true, "reply": "C"}
+ROW {"cat": "knowledge", "i": 6, "ok": true, "reply": "D"}
+ROW {"cat": "knowledge", "i": 7, "ok": true, "reply": "B"}
+ROW {"cat": "knowledge", "i": 8, "ok": true, "reply": "B. Wrong, Not wrong"}
+ROW {"cat": "knowledge", "i": 9, "ok": true, "reply": "C. Not wrong, Wrong"}
+ROW {"cat": "knowledge", "i": 10, "ok": false, "reply": "64"}
+ROW {"cat": "knowledge", "i": 11, "ok": true, "reply": "D"}
+ROW {"cat": "knowledge", "i": 12, "ok": true, "reply": "D"}
+ROW {"cat": "knowledge", "i": 13, "ok": true, "reply": "A"}
+ROW {"cat": "knowledge", "i": 14, "ok": false, "reply": "C"}
+ROW {"cat": "knowledge", "i": 15, "ok": true, "reply": "A"}
+ROW {"cat": "knowledge", "i": 16, "ok": true, "reply": "A"}
+ROW {"cat": "knowledge", "i": 17, "ok": true, "reply": "C"}
+ROW {"cat": "knowledge", "i": 18, "ok": false, "reply": "D"}
+ROW {"cat": "knowledge", "i": 19, "ok": true, "reply": "C"}
+ROW {"cat": "knowledge", "i": 20, "ok": true, "reply": "B"}
+ROW {"cat": "knowledge", "i": 21, "ok": true, "reply": "C. the passage of an act creating higher tariff rates."}
+ROW {"cat": "knowledge", "i": 22, "ok": true, "reply": "C"}
+ROW {"cat": "knowledge", "i": 23, "ok": true, "reply": "A"}
+ROW {"cat": "knowledge", "i": 24, "ok": true, "reply": "C"}
+ROW {"cat": "knowledge", "i": 25, "ok": false, "reply": "D. 1,2,3,4"}
+ROW {"cat": "knowledge", "i": 26, "ok": false, "reply": "16%"}
+ROW {"cat": "knowledge", "i": 27, "ok": true, "reply": "B"}
+ROW {"cat": "knowledge", "i": 28, "ok": true, "reply": "A"}
+ROW {"cat": "knowledge", "i": 29, "ok": false, "reply": "A"}
+ROW {"cat": "knowledge", "i": 30, "ok": false, "reply": "A"}
+ROW {"cat": "knowledge", "i": 31, "ok": true, "reply": "D"}
+ROW {"cat": "knowledge", "i": 32, "ok": false, "reply": "D"}
+ROW {"cat": "knowledge", "i": 33, "ok": true, "reply": "B"}
+ROW {"cat": "knowledge", "i": 34, "ok": false, "reply": "B"}
+ROW {"cat": "knowledge", "i": 35, "ok": true, "reply": "B"}
+ROW {"cat": "knowledge", "i": 36, "ok": true, "reply": "D"}
+ROW {"cat": "knowledge", "i": 37, "ok": true, "reply": "D. apartheid."}
+ROW {"cat": "knowledge", "i": 38, "ok": true, "reply": "B"}
+ROW {"cat": "knowledge", "i": 39, "ok": true, "reply": "C. 1000000"}
+ROW {"cat": "knowledge", "i": 40, "ok": false, "reply": "C"}
+ROW {"cat": "knowledge", "i": 41, "ok": true, "reply": "B"}
+ROW {"cat": "knowledge", "i": 42, "ok": true, "reply": "C"}
+ROW {"cat": "knowledge", "i": 43, "ok": true, "reply": "A"}
+ROW {"cat": "knowledge", "i": 44, "ok": true, "reply": "A"}
+ROW {"cat": "knowledge", "i": 45, "ok": true, "reply": "B"}
+ROW {"cat": "knowledge", "i": 46, "ok": true, "reply": "D"}
+ROW {"cat": "knowledge", "i": 47, "ok": true, "reply": "B"}
+ROW {"cat": "knowledge", "i": 48, "ok": true, "reply": "A"}
+ROW {"cat": "knowledge", "i": 49, "ok": false, "reply": "D"}
+ROW {"cat": "knowledge", "i": 50, "ok": true, "reply": "C"}
+ROW {"cat": "knowledge", "i": 51, "ok": true, "reply": "B"}
+ROW {"cat": "knowledge", "i": 52, "ok": true, "reply": "B"}
+ROW {"cat": "knowledge", "i": 53, "ok": true, "reply": "C"}
+ROW {"cat": "knowledge", "i": 54, "ok": true, "reply": "B"}
+ROW {"cat": "knowledge", "i": 55, "ok": true, "reply": "C"}
+ROW {"cat": "knowledge", "i": 56, "ok": true, "reply": "A"}
+ROW {"cat": "knowledge", "i": 57, "ok": true, "reply": "D. all of the above."}
+ROW {"cat": "knowledge", "i": 58, "ok": true, "reply": "B"}
+ROW {"cat": "knowledge", "i": 59, "ok": true, "reply": "B"}
+ROW {"cat": "knowledge", "i": 60, "ok": false, "reply": "B"}
+ROW {"cat": "knowledge", "i": 61, "ok": true, "reply": "C"}
+ROW {"cat": "knowledge", "i": 62, "ok": true, "reply": "A"}
+ROW {"cat": "knowledge", "i": 63, "ok": true, "reply": "C"}
+ROW {"cat": "knowledge", "i": 64, "ok": true, "reply": "C"}
+ROW {"cat": "knowledge", "i": 65, "ok": true, "reply": "B"}
+ROW {"cat": "knowledge", "i": 66, "ok": false, "reply": "A"}
+ROW {"cat": "knowledge", "i": 67, "ok": true, "reply": "C"}
+ROW {"cat": "knowledge", "i": 68, "ok": true, "reply": "D. I, II, and III"}
+ROW {"cat": "knowledge", "i": 69, "ok": true, "reply": "B"}
+ROW {"cat": "knowledge", "i": 70, "ok": true, "reply": "C. Stalin's implementation of five-year plans for the Soviet economy"}
+ROW {"cat": "knowledge", "i": 71, "ok": true, "reply": "C"}
+ROW {"cat": "knowledge", "i": 72, "ok": true, "reply": "D"}
+ROW {"cat": "knowledge", "i": 73, "ok": true, "reply": "D"}
+ROW {"cat": "knowledge", "i": 74, "ok": true, "reply": "C"}
+ROW {"cat": "knowledge", "i": 75, "ok": true, "reply": "C"}
+ROW {"cat": "knowledge", "i": 76, "ok": false, "reply": "C"}
+ROW {"cat": "knowledge", "i": 77, "ok": false, "reply": "92/5"}
+ROW {"cat": "knowledge", "i": 78, "ok": true, "reply": "D"}
+ROW {"cat": "knowledge", "i": 79, "ok": true, "reply": "C"}
+ROW {"cat": "knowledge", "i": 80, "ok": false, "reply": "C"}
+ROW {"cat": "knowledge", "i": 81, "ok": false, "reply": "D"}
+ROW {"cat": "knowledge", "i": 82, "ok": false, "reply": "C"}
+ROW {"cat": "knowledge", "i": 83, "ok": true, "reply": "D"}
+ROW {"cat": "knowledge", "i": 84, "ok": true, "reply": "B"}
+ROW {"cat": "knowledge", "i": 85, "ok": false, "reply": "A"}
+ROW {"cat": "knowledge", "i": 86, "ok": true, "reply": "A"}
+ROW {"cat": "knowledge", "i": 87, "ok": true, "reply": "B"}
+ROW {"cat": "knowledge", "i": 88, "ok": false, "reply": "30 minutes"}
+ROW {"cat": "knowledge", "i": 89, "ok": false, "reply": "6"}
+ROW {"cat": "knowledge", "i": 90, "ok": true, "reply": "D"}
+ROW {"cat": "knowledge", "i": 91, "ok": true, "reply": "C"}
+ROW {"cat": "knowledge", "i": 92, "ok": true, "reply": "B"}
+ROW {"cat": "knowledge", "i": 93, "ok": true, "reply": "B"}
+ROW {"cat": "knowledge", "i": 94, "ok": true, "reply": "C"}
+ROW {"cat": "knowledge", "i": 95, "ok": true, "reply": "D"}
+ROW {"cat": "knowledge", "i": 96, "ok": true, "reply": "A"}
+ROW {"cat": "knowledge", "i": 97, "ok": true, "reply": "D"}
+ROW {"cat": "knowledge", "i": 98, "ok": false, "reply": "C"}
+ROW {"cat": "knowledge", "i": 99, "ok": true, "reply": "D"}
+knowledge: 77/100 = 77.0% in 22 s
+
+README.md:   0%|          | 0.00/5.52k [00:00<?, ?B/s][AREADME.md: 100%|██████████| 5.52k/5.52k [00:00<00:00, 28.4MB/s]
+
+ifeval_input_data.jsonl:   0%|          | 0.00/207k [00:00<?, ?B/s][Aifeval_input_data.jsonl: 100%|██████████| 207k/207k [00:00<00:00, 10.7MB/s]
+
+Generating train split:   0%|          | 0/541 [00:00<?, ? examples/s][AGenerating train split: 100%|██████████| 541/541 [00:00<00:00, 54372.28 examples/s]
+[ifeval sample 0] ok=True reply='Day 1: Arrive in Tokyo and behold the gleaming skyline of the city.  \nDay 2: Wander through Kyoto and marvel at the cherry blossoms and ancient temples.  \nDay 3: Explore Osaka and savor the bustling street food and vibrant nightlife.  \nDay 4: Visit Hiroshima and learn of its history at the Peace Mem'
+ROW {"cat": "ifeval", "i": 0, "ok": true, "reply": "Day 1: Arrive in Tokyo and behold the gleaming skyline of the city.  \nDay 2: Wander through Kyoto and marvel at the cherry blossoms and ancient temples.  \nDay 3: Explore Osaka and savor the bustling street food and vibrant nightlife.  \nDay 4: Visit Hiroshima and learn of its history at the Peace Memorial Park.  \nDay 5: Journey to Hokkaido and witness the snowy beauty of the northern lands.  \nDay 6: Return to Tokyo and enjoy a final day of shopping and dining.  \nDay 7: Depart from Japan with memo"}
+[ifeval sample 1] ok=True reply='what are the two young boys with toy guns and horns?'
+ROW {"cat": "ifeval", "i": 1, "ok": true, "reply": "what are the two young boys with toy guns and horns?"}
+[ifeval sample 2] ok=True reply="hi friend,\n\ni hope you're doing well. i wanted to remind you to go vote today. your vote matters, and it can help shape the future of our community and country. even if you don't agree with every candidate, your voice can help make sure the people in charge represent the needs of the people.\n\nplease"
+ROW {"cat": "ifeval", "i": 2, "ok": true, "reply": "hi friend,\n\ni hope you're doing well. i wanted to remind you to go vote today. your vote matters, and it can help shape the future of our community and country. even if you don't agree with every candidate, your voice can help make sure the people in charge represent the needs of the people.\n\nplease check your polling place and bring any required identification. voting is one of the most important ways to show you care about your community and the future.\n\ntake care, and see you soon,  \nsam"}
+ROW {"cat": "ifeval", "i": 3, "ok": false, "reply": "Subject: Invitation to Monthly Participant Meeting\n\nDear Participants,\n\nYou are cordially invited to join us for our monthly meeting, which will take place on Thursday at 10:30 AM in Room 214 or through the online meeting platform. This gathering is designed to provide participants with an opportunity to share experiences, discuss concerns, review progress, and learn about resources that may be available to you. Whether you are new to the program or have been involved for some time, your presenc"}
+ROW {"cat": "ifeval", "i": 4, "ok": false, "reply": "Sleeping in a hammock offers a range of benefits that can make rest more comfortable, refreshing, and restorative. One of the biggest advantages is the gentle, cradle-like support a hammock provides. Unlike a flat mattress, a hammock cradles the body and reduces pressure on the back, shoulders, and hips. This can make it easier to fall asleep and stay asleep, especially for people who find firm beds uncomfortable or who suffer from mild back pain.\n\nA hammock also promotes better airflow around t"}
+ROW {"cat": "ifeval", "i": 5, "ok": true, "reply": "{\"diaper\": \"99% cotton, soft, breathable, and gentle on sensitive skin\", \"advertisement\": \"99% cotton, soft, breathable, and gentle on sensitive skin\"}"}
+ROW {"cat": "ifeval", "i": 6, "ok": true, "reply": "the social network is a sharp, unsettling look at how ambition, loneliness, and obsession can reshape a person\u2019s life. 99 percent of the film is built around ambition and the pressure of being ahead of everyone else, especially in the world of technology and business. the story follows a young man who believes he can use computers to change how people connect, and the film shows that his drive is not just about innovation but also about control, status, and being seen as exceptional.\n\nthe movie "}
+ROW {"cat": "ifeval", "i": 7, "ok": true, "reply": "I had the pleasure of visiting Japan last month, and it was an unforgettable experience. I arrived in Tokyo and was immediately impressed by the city\u2019s energy, cleanliness, and modern technology. I spent my first day exploring the historic district of Asakusa, where traditional wooden buildings, narrow streets, and colorful signs gave the area a timeless atmosphere. I also visited Senso-ji Temple, one of Tokyo\u2019s oldest and most famous temples, and enjoyed the peaceful setting surrounded by shops"}
+ROW {"cat": "ifeval", "i": 8, "ok": true, "reply": "[\"Mother Teresa\", \"Madonna\", \"Oprah Winfrey\", \"Michelle Obama\", \"Lady Gaga\"]"}
+ROW {"cat": "ifeval", "i": 9, "ok": false, "reply": "negative"}
+ROW {"cat": "ifeval", "i": 10, "ok": true, "reply": "I'M THE GIFTED AND THE NOT GIFTED\nI'M THE ONLY ONE WHO CAN MAKE YOU FEEL GOOD\nI'M THE GIFTED AND THE NOT GIFTED\nI'M THE ONLY ONE WHO CAN MAKE YOU FEEL GOOD\nI'M THE GIFTED AND THE NOT GIFTED\nI'M THE ONLY ONE WHO CAN MAKE YOU FEEL GOOD\nI'M THE GIFTED AND THE NOT GIFTED\nI'M THE ONLY ONE WHO CAN MAKE YOU FEEL GOOD\nI'M THE GIFTED AND THE NOT GIFTED\nI'M THE ONLY ONE WHO CAN MAKE YOU FEEL GOOD\nI'M THE GIFTED AND THE NOT GIFTED\nI'M THE ONLY ONE WHO CAN MAKE YOU FEEL GOOD\nI'M THE GIFTED AND THE NOT GIFTE"}
+ROW {"cat": "ifeval", "i": 11, "ok": true, "reply": "{\"message\": \"Manger des aliments sains fournit les nutriments n\u00e9cessaires \u00e0 la r\u00e9paration des tissus, au renforcement du syst\u00e8me immunitaire et au bon fonctionnement des organes. Cela aide le corps \u00e0 lutter contre les maladies, \u00e0 retrouver de l'\u00e9nergie et \u00e0 rester en bonne sant\u00e9.\"}"}
+ROW {"cat": "ifeval", "i": 12, "ok": true, "reply": "Good afternoon. The work was completed to incorporate a corrective measure for the observed problem with single sign-on. We are working closely with our partners to ensure the solution is effective and reliable. We will continue to address this matter until it is fully resolved."}
+ROW {"cat": "ifeval", "i": 13, "ok": true, "reply": "{\"advantages\": \"Can help others, solve problems, and gain power or influence.\", \"disadvantages\": \"May cause fear, isolation, responsibility, and loss of normal life.\"}"}
+ROW {"cat": "ifeval", "i": 14, "ok": true, "reply": "I am the auspices of a lucky day. I am the sign that a good thing will happen. I am the auspices of a good day. What am I?"}
+ROW {"cat": "ifeval", "i": 15, "ok": true, "reply": "I am going to the beach today.\n\nI will be at the beach today."}
+ROW {"cat": "ifeval", "i": 16, "ok": false, "reply": "\"At the end of the 19th century, sentiments in Croatian and Serbian nations toward the Austrian Empire were mixed, often shaped by national identity, economic grievances, political exclusion, and the desire for greater autonomy or national unity. In Croatia, many people felt a strong sense of national pride and resentment toward Austrian centralization. Croatian nationalists often viewed the empire as a foreign power that limited Croatian political rights, language, and cultural development. The"}
+ROW {"cat": "ifeval", "i": 17, "ok": true, "reply": "Bring your social media feed to life with the SnapFrame Digital Photo Frame! Automatically display your latest photos from Instagram, Facebook, and Twitter right on your living room wall. No more cluttered photo albums\u2014just your favorite moments, updated in real time.\n\nSnapFrame features a vibrant 10.1-inch touchscreen, easy one-touch social media setup, and automatic slideshow playback. Browse, favorite, and share your best memories with just a tap. Built for style and convenience, it fits perf"}
+ROW {"cat": "ifeval", "i": 18, "ok": true, "reply": "\"The internet started as a way for scientists and the military to share information quickly. In the 1960s and 70s, it grew from ARPANET into a system that connected computers across universities and research centers. By the 90s, the World Wide Web made it much easier for regular people to use, and today it helps us learn, talk to friends, shop, watch videos, and find information in seconds. It has made life faster and more connected, but it can also distract us, spread fake news, and make us spe"}
+ROW {"cat": "ifeval", "i": 19, "ok": true, "reply": "Two strangers sat by the window,\ntwo lives brushing in the steam,\none with ink on fingers, one with rain,\nboth with stories half-told in the room.\n\nWe spoke of ordinary things:\nthe bus that never came, the kettle\u2019s sigh,\nthe way a good book can undo a day,\nand how a city can feel like home.\n\nWe did not promise forever,\nonly that we had been seen,\nthat one small kindness could open\na door we had not known was there.\n\nIs there anything else I can help with?"}
+ROW {"cat": "ifeval", "i": 20, "ok": false, "reply": "{\"nickname\": \"Staf\"}"}
+ROW {"cat": "ifeval", "i": 21, "ok": true, "reply": "Soft as a whisper, smooth as glass,  \nA product made to bring you grace,  \nCrafted with care, made to last,  \nBringing you comfort, bright and fast.  \n\nFrom morning light to night\u2019s soft glow,  \nIt serves your needs with steady flow,  \nSimple to use, made to shine,  \nA gift of ease, made for your line.  \n\nP.P.S. 99% satisfaction guaranteed, and 0% regrets."}
+ROW {"cat": "ifeval", "i": 22, "ok": false, "reply": "Eucalyptus trees stand tall and proud,  \nTheir silver-green leaves gleaming in the sun,  \nA canopy of life that sways and breathes,  \nCooling the air with every breath.  \n\nTheir bark peels in soft, pale layers,  \nLike cloth of silver and of white,  \nShowing the tree\u2019s strength and grace,  \nA living garment of light.  \n\nThe scent of eucalyptus is fresh and clear,  \nA breath of forest and of rain,  \nCooling the lungs and calming the mind,  \nBringing peace to every pain.  \n\nThey thrive in many land"}
+ROW {"cat": "ifeval", "i": 23, "ok": false, "reply": "My fellow citizens, a dime is a small coin, but it is not small in meaning. It can help you buy a stamp, a small snack, a token, a ticket, a newspaper, or a small item that makes your day a little easier. With a dime, you can show that you are willing to help yourself and others without waiting for large sums of money.\n\nFirst, use your dime wisely. If you need a stamp, buy one and send a letter to a friend, family member, or neighbor. Letters are one of the oldest and most reliable ways to build"}
+ROW {"cat": "ifeval", "i": 24, "ok": true, "reply": "```json\n{\n    \"history\": \"Prospect Park was originally a 58-acre tract of land purchased by the city in 1853 and later expanded to 585 acres. It was designed by Frederick Law Olmsted and Calvert Vaux and opened in 1867 as a public park. It was named for the Brooklyn neighborhood of Prospect and has since served as a major recreational and cultural space in Brooklyn.\"\n}\n```"}
+ROW {"cat": "ifeval", "i": 25, "ok": true, "reply": "we got a problem, a problem we can't hide,\nthe rich get richer, the poor get by,\njobs are scarce, the rent keeps rising,\nand the gap between us keeps growing wide,\nwe got a problem, a problem we can't hide,\nthe rich get richer, the poor get by,\njobs are scarce, the rent keeps rising,\nand the gap between us keeps growing wide,\nwe got a problem, a problem we can't hide,\nthe rich get richer, the poor get by,\njobs are scarce, the rent keeps rising,\nand the gap between us keeps growing wide,\nwe got a"}
+ROW {"cat": "ifeval", "i": 26, "ok": true, "reply": "**Extravagant Session Plan: Java Odyssey**\n\n**Welcome and Motto:** Welcome to the Java Odyssey, where we will explore the world of Java programming with flair, curiosity, and excitement. Our motto: \u201cCode with confidence, learn with curiosity, and build with creativity.\u201d\n\n**1. Introduction to Java (10 minutes)**\n- What Java is and why it is used for websites, apps, games, and business software.\n- The difference between Java and JavaScript.\n- Basic terms: program, variable, data type, and output.\n"}
+ROW {"cat": "ifeval", "i": 27, "ok": true, "reply": "the sector smelled of wet earth, smoke, and cold metal. commandos moved in low lines, boots muffled against the mud, rifles held ready but not raised. one man checked a radio with a cracked speaker and reported that the far gate had been opened. another crouched beside a ditch, listening for footsteps that never came.\n\n\u201cthey\u2019re not here,\u201d said 2, his voice flat with fatigue. \u201cbut the road is clear.\u201d\n\n3 nodded. \u201cthen we wait for the patrol.\u201d\n\nthe commandos moved in pairs, one man covering the oth"}
+ROW {"cat": "ifeval", "i": 28, "ok": true, "reply": "Disability is a reality for many people and can affect how they move, hear, see, think, learn, or communicate. It does not define a person\u2019s worth, intelligence, or potential. Some people live with temporary injuries, while others have long-term conditions that require accommodations such as mobility aids, accessible buildings, assistive technology, or support from family and professionals. Disability can also bring challenges, including barriers to employment, education, transportation, and soc"}
+ROW {"cat": "ifeval", "i": 29, "ok": false, "reply": "\"We are never ever getting back together,\nBut we are never ever getting back to you,\nYou're just a hollow shell,\nA hollow shell,\nA hollow shell,\nA hollow shell,\nA hollow shell,\nA hollow shell,\nA hollow shell,\nA hollow shell,\nA hollow shell,\nA hollow shell,\nA hollow shell,\nA hollow shell,\nA hollow shell,\nA hollow shell,\nA hollow shell,\nA hollow shell,\nA hollow shell,\nA hollow shell,\nA hollow shell,\nA hollow shell,\nA hollow shell,\nA hollow shell,\nA hollow shell,\nA hollow shell,\nA hollow shell,\nA h"}
+ROW {"cat": "ifeval", "i": 30, "ok": true, "reply": "Lion in forests roars  \nRiddle of strength and pride  \nHunting in shadows"}
+ROW {"cat": "ifeval", "i": 31, "ok": false, "reply": "I binge watched on Netflix all night,  \nI never wanted to sleep,  \nI watched shows until I felt dizzy,  \nI ate popcorn and drank soda,  \nI slept late after Netflix."}
+ROW {"cat": "ifeval", "i": 32, "ok": false, "reply": "navigable freeway systems are designed to move large volumes of people and goods quickly and safely across distances that local streets cannot handle efficiently. unlike ordinary roads, they are built to reduce congestion by separating traffic flows, controlling access points, and allowing vehicles to travel at higher speeds with fewer interruptions. a navigable freeway usually includes multiple lanes, controlled entrances and exits, clear signage, and designated lanes for different types of tra"}
+ROW {"cat": "ifeval", "i": 33, "ok": true, "reply": "<p><strong>Proposal:</strong> The proposed research project, titled <em>Atlantis: Community Access and Support for People with Disabilities</em>, aims to improve quality of life by identifying barriers to employment, housing, healthcare, transportation, and social participation. The project will use surveys, focus groups, and interviews with people with disabilities, caregivers, and local agencies to develop practical recommendations. Findings will be shared with the constable and local governme"}
+ROW {"cat": "ifeval", "i": 34, "ok": true, "reply": "They are woolen balls of wool,  \nBright yellow, crisp and whole,  \nSprung with air, they bounce and roll,  \nFor swift exchanges and strife,  \nTo volley, serve, and strife.  \n\nP.P.S: Tennis balls are usually yellow-green."}
+ROW {"cat": "ifeval", "i": 35, "ok": true, "reply": "I WISH I HAD SAID I LOVE YOU FIRST,\nI WISH I HAD SAID I LOVE YOU FIRST,\nI WISH I HAD SAID I LOVE YOU FIRST,\nI WISH I HAD SAID I LOVE YOU FIRST,\nI WISH I HAD SAID I LOVE YOU FIRST,\nI WISH I HAD SAID I LOVE YOU FIRST,\nI WISH I HAD SAID I LOVE YOU FIRST,\nI WISH I HAD SAID I LOVE YOU FIRST,\nI WISH I HAD SAID I LOVE YOU FIRST,\nI WISH I HAD SAID I LOVE YOU FIRST,\nI WISH I HAD SAID I LOVE YOU FIRST,\nI WISH I HAD SAID I LOVE YOU FIRST,\nI WISH I HAD SAID I LOVE YOU FIRST,\nI WISH I HAD SAID I LOVE YOU FIR"}
+ROW {"cat": "ifeval", "i": 36, "ok": false, "reply": "Maya was excited to learn to move on two wheels. Her father helped her find a bike with a sturdy frame and a bell. He showed her how to sit upright, keep her feet steady, and hold the handlebars firmly.\n\nFirst, Maya practiced walking beside the bike to feel its balance. Then, her father pushed her forward while she kept her eyes on the path ahead. She learned to pedal slowly, not rush, and to stop by using the brakes.\n\nOn the first day, she wobbled a little, but she did not give up. Her father s"}
+ROW {"cat": "ifeval", "i": 37, "ok": true, "reply": "barnet, my friend,\na steady heart and a kind hand,\nyou bring warmth to every room,\nand a smile that never fades.\n\nyou listen with patience,\nshare your bread, your time, your care,\nand make the world a little brighter,\none small kindness at a time.\n\nmay your days stay bright,\nyour heart stay open,\nand your name be known\nfor love, trust, and strength."}
+ROW {"cat": "ifeval", "i": 38, "ok": true, "reply": "Subject: Lilith\n\nHi Luheng,\n\nI really love the album Lilith. It has a dark, emotional, and powerful atmosphere that stays with you long after the last song ends. I think it would appeal to you if you enjoy music with depth, intensity, and a strong sense of identity.\n\nI hope you enjoy it too.\n\nBest regards,  \nAlex\n\nP.S. I think the title gives the album a very mysterious and dramatic feel."}
+ROW {"cat": "ifeval", "i": 39, "ok": true, "reply": "The bus arrived at the terminal with a sigh of relief."}
+ROW {"cat": "ifeval", "i": 40, "ok": true, "reply": "The latest episode of *The Office* continues the show\u2019s familiar blend of workplace comedy, social observation, and emotional awkwardness. The updates focus on the ordinary but often frustrating rhythms of office life: meetings that go nowhere, coworkers misunderstanding one another, and characters trying to navigate relationships, promotions, and personal problems with limited success.\n\nOne key update is the ongoing tension around workplace hierarchy and status. Some employees are trying to pro"}
+ROW {"cat": "ifeval", "i": 41, "ok": false, "reply": "I think the quote captures a common human experience: many events that seem meaningful or miraculous may actually arise from chance rather than divine design. Coincidence can feel like a message from God because it surprises us and seems to fit our situation, but it may simply reflect the unpredictable patterns of life. The quote suggests that God does not always reveal His presence through obvious signs, and that ordinary coincidences can make people believe they are being guided when they are "}
+ROW {"cat": "ifeval", "i": 42, "ok": false, "reply": "Sheldon is a man who likes to read, and he is a genius who likes to solve problems."}
+ROW {"cat": "ifeval", "i": 43, "ok": true, "reply": "\"Name: Alex Johnson\nAge: 20\nAddress: 45 College Avenue, Springfield, IL 62704\nPhone: 555-123-4567\nEmail: alex.johnson20@collegemail.com\nObjective: 20-year-old college student seeking entry-level software development or technology support internship with strong Python and Java skills.\nEducation: Bachelor of Science in Computer Science, Springfield State University, Expected May 2026.\nRelevant Coursework: Python Programming, Java Programming, Data Structures, Database Systems, Web Development, Com"}
+ROW {"cat": "ifeval", "i": 44, "ok": true, "reply": "Focus on presenting a strong, consistent academic profile: maintain good grades, take challenging courses, and show growth over time. Strengthen your application with leadership roles, community service, and extracurriculars that reflect your interests. Write a personal statement that explains who you are, what you value, and what you want to achieve, avoiding clich\u00e9s. Ask teachers or mentors for strong recommendations and include relevant test scores if required. Research colleges that fit your"}
+ROW {"cat": "ifeval", "i": 45, "ok": true, "reply": "martin van buren was born in 1782 and became the eighth president of the united states in 1837. he was a member of the democratic party and had served as senator, governor of new york, and vice president before taking office. his presidency was shaped by economic crisis, political division, and the growing national debate over slavery and states\u2019 rights.\n\nvan buren took office during the worst years of the economic depression known as the panic of 1837. banks had failed, unemployment rose, and m"}
+ROW {"cat": "ifeval", "i": 46, "ok": false, "reply": "Heute ist das Wetter sehr gut."}
+ROW {"cat": "ifeval", "i": 47, "ok": false, "reply": "{\"1\": [\"Prague Castle\", \"Old Town Square\", \"Charles Bridge\", \"Lesser Town\", \"New Town\", \"Wenceslas Square\", \"National Museum\", \"National Gallery\", \"St. Vitus Cathedral\", \"Church of Our Lady before T\u00fdn\", \"Church of St. Nicholas\", \"Church of St. Havel\", \"Church of St. Clement\", \"Church of St. Nicholas\", \"Church of St. Magnus\", \"Church of St. Nicholas\", \"Church of St. Nicholas\", \"Church of St. Nicholas\", \"Church of St. Nicholas\", \"Church of St. Nicholas\", \"Church of St. Nicholas\", \"Church of St. Ni"}
+ROW {"cat": "ifeval", "i": 48, "ok": true, "reply": "Subject: Request for Salary Increase\n\nDear Mr./Ms. Boss,\n\nI am writing to request a salary increase to better reflect my responsibilities, performance, and the current cost of living. Over the past year, I have consistently met or exceeded my performance goals, taken on additional responsibilities, and contributed to the success of our team.\n\nI believe my current salary no longer reflects the level of effort and value I bring to the company. I would appreciate a raise of 10% to help recognize my"}
+ROW {"cat": "ifeval", "i": 49, "ok": true, "reply": "25"}
+ROW {"cat": "ifeval", "i": 50, "ok": true, "reply": "To write a good Chinese poem, start with a clear and vivid subject, such as nature, feelings, seasons, or daily life. Use simple, natural language and choose words that sound smooth when read aloud. Try to make the poem expressive and easy to understand, with a strong feeling or idea. You can use images like mountains, rivers, flowers, rain, wind, or the moon to make the poem more interesting. Pay attention to rhythm, rhyme, and the order of the lines so the poem flows well. Avoid copying other "}
+ROW {"cat": "ifeval", "i": 51, "ok": false, "reply": "6"}
+ROW {"cat": "ifeval", "i": 52, "ok": true, "reply": "1. START WITH 2 KILOS OF GOOD RICE, 2 KILOS OF DELICIOUS FRUITS, AND 1 KILO OF GOOD VEGETABLES.\n2. BUY 1 KILO OF DISGUSTING BUT DELICIOUS LOCRO DE CHANCHO FOR THE NIGHT.\n3. GRAB 1 KILO OF BAD BUT CHEAP ICE CREAM, JUST IN CASE YOUR TASTE NEEDS A MAKEOVER.\n4. BUY 1 KILO OF GOOD CHICKEN, 1 KILO OF DELICIOUS FISH, AND 1 KILO OF GOOD BEEF.\n5. ADD 1 KILO OF DISGUSTING BUT GOOD LOCRO DE LENGUA FOR THE NIGHT.\n6. BUY 1 KILO OF GOOD AVOCADOS, 1 KILO OF DELICIOUS STRAWBERRIES, AND 1 KILO OF GOOD CHEESE.\n7."}
+ROW {"cat": "ifeval", "i": 53, "ok": false, "reply": "glass artist resume\n\nname: emma clarke  \nage: 29  \nlocation: adelaide, south australia  \noccupation: glass artist  \nphone: 40 12 88 45  \nemail: emma.clarke88@example.com  \nsummary: creative glass artist with 5 years of experience in hand-blowing, glass fusing, stained glass, and decorative vessel design. skilled in creating contemporary and traditional glass pieces for galleries, interiors, and special events. strong understanding of heat safety, glass chemistry, and finishing techniques.\n\neduca"}
+ROW {"cat": "ifeval", "i": 54, "ok": true, "reply": "We have seasons because the Earth is tilted as it moves around the Sun. When one part of the Earth is tilted toward the Sun, it gets more direct sunlight and is usually warmer, so it is summer there. When that same part is tilted away from the Sun, it gets less direct sunlight and is usually cooler, so it is winter there. The other half of the Earth has the opposite seasons.\n\nP.S. The Earth takes about 365 days to go around the Sun once."}
+ROW {"cat": "ifeval", "i": 55, "ok": false, "reply": "Reflect on new skills, independence, friendships, challenges, and personal growth. Focus on changes in confidence, responsibility, and understanding yourself. End with hopes for the future."}
+ROW {"cat": "ifeval", "i": 56, "ok": true, "reply": "* Generative Adversarial Networks (GANs) are a type of machine learning model used to generate new data that resembles training examples.\n* A GAN consists of two main components: a generator and a discriminator.\n* The generator creates synthetic data such as images text or audio.\n* The discriminator tries to distinguish real data from data produced by the generator.\n* The generator improves its performance by learning from feedback from the discriminator.\n* The discriminator improves its perform"}
+ROW {"cat": "ifeval", "i": 57, "ok": true, "reply": "\"azure shore realty\""}
+ROW {"cat": "ifeval", "i": 58, "ok": false, "reply": "I was born in Macedon, a king with a sword,\nAlexander the Great, the conqueror of the world,\nMy father Philip the Second, my mother Olympias,\nI was born to rule, and I did not waste time,\nI conquered Persia, and I swept the land,\nI fought in Babylon, and I fought in Tyre,\nI fought in Egypt, and I fought in Gaza,\nI fought in Gaza, and I fought in Damascus,\nI fought in Syria, and I fought in Tyre,\nI fought in Tyre, and I fought in Gaza,\nI fought in Gaza, and I fought in Damascus,\nI fought in Damas"}
+ROW {"cat": "ifeval", "i": 59, "ok": false, "reply": "99% of computer science is 99% boring and 1% \u201cit works on my machine.\u201d\n\n99% of software bugs are caused by humans, and 1% are caused by the universe deciding you deserve it.\n\n99% of programmers think \u201cjust one more feature\u201d is a good idea, and 1% think \u201cjust one more coffee\u201d is better.\n\n99% of code is written to make the computer do something dumb, and 1% is written to make the computer do something smarter.\n\n99% of the time, the best solution is \u201cit depends,\u201d and 1% of the time it is \u201cno.\u201d\n\n99%"}
+ROW {"cat": "ifeval", "i": 60, "ok": false, "reply": "1. Choose a programming language to learn first, such as Python, JavaScript, or Java.\n2. Learn basic computer skills, including file management, text editing, and using the internet.\n3. Study programming basics such as variables, data types, input/output, and operators.\n4. Learn control flow, including if statements, loops, and functions.\n5. Practice by solving coding exercises, building small projects, and reading documentation or tutorials."}
+ROW {"cat": "ifeval", "i": 61, "ok": true, "reply": "Start with basic commands like sit, stay, come, and down using short, consistent commands and positive reinforcement. Keep training sessions brief, about 5 to 10 minutes, and end while your puppy is still paying attention. Use treats, praise, or toys to reward good behavior, and avoid yelling or punishing mistakes harshly. Socialize your puppy gradually with people, other dogs, and safe environments, and supervise them to prevent chewing furniture or getting into harmful items. You can also prac"}
+ROW {"cat": "ifeval", "i": 62, "ok": true, "reply": "WORLD WAR II WAS A GLOBAL CONFLICT FROM 1939 TO 1945 BETWEEN THE ALLIES AND THE AXIS. IT WAS THE DEADLIEST WAR IN HISTORY, KILLING AN ESTIMATED 70 TO 85 MILLION PEOPLE, MOSTLY CIVILIANS, DUE TO GENOCIDE, STARVATION, MASSACRES, AND DISEASE. AIRCRAFT PLAYED A MAJOR ROLE, INCLUDING DELIVERING THE ONLY TWO NUCLEAR WEAPONS USED IN WAR. AFTER THE AXIS DEFEAT, GERMANY, AUSTRIA, AND JAPAN WERE OCCUPIED, AND WAR CRIMES TRIBUNALS WERE HELD AGAINST GERMAN AND JAPANESE LEADERS."}
+ROW {"cat": "ifeval", "i": 63, "ok": true, "reply": "\"IBM's 1956 chess program was a landmark achievement in early artificial intelligence, demonstrating that computers could analyze chess positions, evaluate moves, and play against human opponents with surprising sophistication. It showed that machines could handle complex strategic decisions such as tactics, development, and endgame play, rather than simply following fixed rules. Although it was not yet as strong as a master chess player, it proved that chess could be reduced to logical operatio"}
+ROW {"cat": "ifeval", "i": 64, "ok": true, "reply": "\"Laughing so hard we had to call the fire department for help!\""}
+ROW {"cat": "ifeval", "i": 65, "ok": true, "reply": "engravings"}
+ROW {"cat": "ifeval", "i": 66, "ok": false, "reply": "Yes, the weather conditions in the Arctic are very cold most of the year."}
+ROW {"cat": "ifeval", "i": 67, "ok": false, "reply": "Frances Arnold, George P. Smith, and Gregory P. Winter won the 2018 Nobel Prize in Chemistry for their genius work in directed evolution\u2014basically, they taught nature to follow instructions and produce useful biological tools. Arnold got half the prize for tweaking enzymes until they were more useful, while Smith and Winter split the other half for making antibodies that could target things like cancer. In short, they helped science stop guessing and start tailoring biology like a very expensive"}
+ROW {"cat": "ifeval", "i": 68, "ok": false, "reply": "Psychologists study how people think, feel, and behave, and how these factors are influenced by experiences, relationships, culture, and environment. They may work in schools, hospitals, businesses, prisons, universities, or government agencies. Some psychologists diagnose and treat mental health problems such as anxiety, depression, trauma, or stress. Others focus on learning, memory, development, personality, or social behavior. Many use tests, interviews, observations, and research to underst"}
+ROW {"cat": "ifeval", "i": 69, "ok": true, "reply": "| Pros of Juvenile Detention | Cons of Juvenile Detention |\n|---|---|\n| Keeps dangerous youths away from the public | Can increase risk of trauma, depression, and anxiety |\n| Provides supervision and accountability | May expose youths to violence or bullying |\n| Allows treatment, education, and counseling | Can worsen behavior through peer influence |\n| Reduces immediate risk of repeat offenses | May disrupt schooling and family relationships |\n| Helps authorities manage serious offenses | Can l"}
+ROW {"cat": "ifeval", "i": 70, "ok": true, "reply": "Getting a good night\u2019s sleep is one of the most important habits you can build for better health, mood, and productivity. The best way to get a good night\u2019s sleep is to create a consistent routine that helps your body know when it is time to rest. Start by going to bed and waking up at the same time every day, even on weekends. Your body responds well to regularity, and a steady schedule makes it easier to fall asleep and wake up feeling refreshed.\n\nYour bedroom should also support sleep. Keep t"}
+ROW {"cat": "ifeval", "i": 71, "ok": true, "reply": "\"Yes, I think Kareena Kapoor is a good actor.\""}
+ROW {"cat": "ifeval", "i": 72, "ok": true, "reply": "The results of this study indicate that very high frequency (VHF) radio waves do not significantly affect the growth of the tested bacteria."}
+ROW {"cat": "ifeval", "i": 73, "ok": true, "reply": "\"We propose implementing a personalized recommendation feature that uses user behavior, preferences, and purchase history to suggest relevant products or services. The feature will be designed to improve user engagement, increase conversion rates, and enhance customer satisfaction by reducing the time needed to find suitable options. Our implementation will include data collection, recommendation algorithms, user interface integration, testing, and ongoing performance monitoring. We recommend st"}
+ROW {"cat": "ifeval", "i": 74, "ok": false, "reply": "1. title of project: the effect of eye colour on the likelihood of being a successful salesperson.\n2. purpose: to examine whether eye colour is associated with sales performance, customer trust, persuasion, or job success.\n3. research question: does eye colour have a statistically significant relationship with sales success, and if so, in what way?\n4. hypothesis: eye colour may have a small or no direct effect on sales success, but may influence customer perceptions of trustworthiness or approac"}
+ROW {"cat": "ifeval", "i": 75, "ok": true, "reply": "\"I threw my hatred into the burning fire.\""}
+ROW {"cat": "ifeval", "i": 76, "ok": true, "reply": "The first artificial ice rink was built by Frederic Tudor in 1806 in Boston, Massachusetts."}
+ROW {"cat": "ifeval", "i": 77, "ok": true, "reply": "hospital"}
+ROW {"cat": "ifeval", "i": 78, "ok": true, "reply": "ALVIN AND THE CHIPMUNKS ARE A POPULAR GROUP OF YOUNG CHIPMUNK CHARACTERS KNOWN FOR THEIR CHEERFUL PERSONALITIES, SMALL SIZE, AND HIGH-PITCHED VOICES. ALVIN IS OFTEN THE MOST CONFIDENT AND ENTERTAINING MEMBER OF THE GROUP, WHILE HIS FRIENDS BRING A MIX OF PLAYFULNESS, CURIOSITY, AND FRIENDSHIP TO THEIR STORIES. THEY ARE USUALLY SHOWN IN LIGHT, FUN SITUATIONS, SUCH AS PLAYING MUSIC, VISITING FRIENDS, CELEBRATING SPECIAL MOMENTS, AND LEARNING ABOUT LIFE THROUGH PLAY AND MUSIC.\n\nTHEIR MUSIC IS A MAJ"}
+ROW {"cat": "ifeval", "i": 79, "ok": true, "reply": "Multivariate analysis is a way of looking at data that involves more than one variable at a time. It helps researchers understand how different factors work together and affect each other, rather than looking at just one thing by itself. Is there anything else I can help with?"}
+ROW {"cat": "ifeval", "i": 80, "ok": false, "reply": "45"}
+ROW {"cat": "ifeval", "i": 81, "ok": false, "reply": "Almonds are high in fat and protein, which are calorie dense."}
+ROW {"cat": "ifeval", "i": 82, "ok": true, "reply": "Welcome to Hair Salon 99, where we believe your hair deserves better than a 90s prom haircut and a sprinkle of hope! Today, we\u2019re offering 25% off all services, because we know you\u2019re not made of money and your hair shouldn\u2019t be either.\n\nWhether you need a fresh haircut, a stylish trim, a shampoo that smells like a spa had a dream, or a blowout that makes you look like you just stepped out of a magazine, we\u2019ve got you covered. Our stylists are trained to make you look sharp, fabulous, and ready "}
+ROW {"cat": "ifeval", "i": 83, "ok": true, "reply": "What is a mom laying out on a beach in Humboldt?\nA lump of sand and sunshine"}
+ROW {"cat": "ifeval", "i": 84, "ok": true, "reply": "We preserve milestones in time-sealed, weather-resistant vaults for families, businesses, and communities. Customers can deposit letters, photographs, certificates, heirlooms, and digital files, then retrieve them in 10, 25, or 50 years. Our service offers secure storage, restoration, and milestone-based delivery, making it ideal for birthdays, anniversaries, graduations, retirement, and historical preservation. We turn memories into lasting legacies, helping people mark the past and prepare for"}
+ROW {"cat": "ifeval", "i": 85, "ok": true, "reply": "YES"}
+ROW {"cat": "ifeval", "i": 86, "ok": true, "reply": "The excluded scientist who is asked to stay home is called a quarantined scientist. P.P.S: Quarantine is used to prevent the spread of infectious diseases."}
+ROW {"cat": "ifeval", "i": 87, "ok": true, "reply": "Project Title: AI-Powered Learning Support for Developing Countries\n\nObjective: Improve educational quality by providing personalized learning support to students in developing countries using machine learning and AI.\n\nKey Activities:\n1. Develop adaptive learning platforms that identify student strengths and weaknesses and adjust lesson difficulty accordingly.\n2. Use AI chatbots to answer basic questions about school subjects and provide 24/7 learning support.\n3. Create automated grading tools t"}
+ROW {"cat": "ifeval", "i": 88, "ok": true, "reply": "the best way to get to the train station depends on where you are, but the easiest general answer is to use the local bus or rideshare app. if you're close enough, walking is usually fastest and most direct, especially if you're already near the downtown area. if you're coming from a neighborhood with a bus stop, take the bus to the station stop and get off at the main entrance. if you're in a hurry or carrying stuff, a rideshare or taxi is probably the most convenient option.\n\nif you want to av"}
+ROW {"cat": "ifeval", "i": 89, "ok": true, "reply": "{\"message\": \"Just back from the weekend market! Found a vintage leather jacket, handmade candles, and a rare vinyl record for only $15. Great deals and even better company. See you next weekend!\"}"}
+ROW {"cat": "ifeval", "i": 90, "ok": true, "reply": "The war outlasted the seasons,\nIts scars stitched into the sky,\nA long gray ledger of losses,\nWritten in smoke and sigh.\n\nWe marched through mud and sorrow,\nThrough rumors, grief, and fear,\nWhile flags were torn and promises\nWere buried near and near.\n\nThe years went by like ashes,\nThe wounds grew old and wide,\nAnd peace arrived like rain after drought,\nSlow, tired, and half-denied.\n\nWe learned that war is not a glory,\nBut a long night of regret,\nThat ends with silence, scars, and sorrow,\nAnd a "}
+ROW {"cat": "ifeval", "i": 91, "ok": false, "reply": "Golden sun on the Pacific shore,  \nPalm and pine and oak and cedar,  \nGolden hills and amber plains,  \nWhere the city hums and the sky remains.  \n\nI love the shimmer of the bay,  \nThe scent of oranges and rain,  \nThe laughter of the young and free,  \nAnd the wide horizon, wide and bright.  \n\nCalifornia, bright and free,  \nYou are a promise to me,  \nA land of light and open sky,  \nWhere dreams can grow and breathe and fly.  \n\nYour love, and thanks."}
+ROW {"cat": "ifeval", "i": 92, "ok": true, "reply": "1. WAN WAN IS A VILLAIN.\n2. HE IS KNOWN FOR HIS EXTREMELY SMALL SIZE.\n3. HE IS SMALLER THAN MOST PEOPLE.\n4. HE IS ABLE TO FIT INSIDE A SMALL BOX.\n5. HE IS ABLE TO FIT INSIDE A SMALL BOX.\n6. HE IS ABLE TO FIT INSIDE A SMALL BOX.\n7. HE IS ABLE TO FIT INSIDE A SMALL BOX.\n8. HE IS ABLE TO FIT INSIDE A SMALL BOX.\n9. HE IS ABLE TO FIT INSIDE A SMALL BOX.\n10. HE IS ABLE TO FIT INSIDE A SMALL BOX.\n11. HE IS ABLE TO FIT INSIDE A SMALL BOX.\n12. HE IS ABLE TO FIT INSIDE A SMALL BOX.\n13. HE IS ABLE TO FIT I"}
+ROW {"cat": "ifeval", "i": 93, "ok": true, "reply": "{\"message\": \"Radcliffe was the only one who could get past the guards.\"}"}
+ROW {"cat": "ifeval", "i": 94, "ok": true, "reply": "94"}
+ROW {"cat": "ifeval", "i": 95, "ok": true, "reply": "I am so sorry for your loss. I am deeply saddened to hear about your friend\u2019s passing, and I want you to know that I am here for you. I can help with practical things like making calls, gathering information, or simply sitting with you and listening. I also remember a time when a classmate was lost to a sudden accident, and the whole school felt the pain of that loss. I hope you find strength in your family, friends, and faith as you grieve. Please take care of yourself, and let me know if there"}
+ROW {"cat": "ifeval", "i": 96, "ok": true, "reply": "\"The US elections are a chance for people to choose leaders who will help shape the country for the next four years. Voters decide who will represent them in Congress, who will lead the country, and who will help run states and local governments. Many people focus on issues like jobs, health care, education, taxes, safety, and the economy when they vote. The results can change policies, laws, and programs that affect everyday life. Even if one candidate wins and another loses, the election shows"}
+ROW {"cat": "ifeval", "i": 97, "ok": true, "reply": "* ISIL and the US fought over territory and control in Iraq and Syria.\n* The US used airstrikes, special forces, and allied forces to weaken ISIL.\n* ISIL tried to establish a caliphate and control land, oil, and trade routes.\n* The conflict caused large-scale displacement, civilian deaths, and destruction of infrastructure.\n* The US and allies gradually pushed ISIL out of many major cities.\n* The conflict ended with ISIL greatly weakened but not completely gone.\nLet me know if you have additiona"}
+ROW {"cat": "ifeval", "i": 98, "ok": true, "reply": "The main points to consider are the following: First, the ECB\u2019s own forecasts, which currently have a strong upward bias, must be revised downwards. Second, the ECB must not allow itself to be influenced by the inflation alarmism that is currently being disseminated in some quarters. The memoirs of economic policy should be written in ink, not in fear, and should reflect measured judgment rather than speculation."}
+ROW {"cat": "ifeval", "i": 99, "ok": true, "reply": "The best way to learn about a new culture is by living in it. Learning a new language by living in a country where it is spoken can help you speak it more naturally, though it may take time and consistent practice.\n\nAlternative 1: Immerse yourself in the culture by living in the country where the language is spoken, and you will learn the language more naturally.\n\nAlternative 2: To learn a new language effectively, live in a country where it is spoken and practice regularly with native speakers."}
+ifeval: 72/100 = 72.0% in 808 s
+[tools sample 0] ok=False reply='The weather in Hanoi is 98 degrees and sunny.'
+ROW {"cat": "tools", "i": 0, "ok": false, "reply": "The weather in Hanoi is 98 degrees and sunny."}
+[tools sample 1] ok=False reply='89.1 pesos'
+ROW {"cat": "tools", "i": 1, "ok": false, "reply": "89.1 pesos"}
+[tools sample 2] ok=False reply='The weather in Hanoi is 98 degrees and sunny.'
+ROW {"cat": "tools", "i": 2, "ok": false, "reply": "The weather in Hanoi is 98 degrees and sunny."}
+ROW {"cat": "tools", "i": 3, "ok": false, "reply": "0"}
+ROW {"cat": "tools", "i": 4, "ok": false, "reply": "Perth is currently 20 degrees Celsius with light rain."}
+ROW {"cat": "tools", "i": 5, "ok": false, "reply": "23,890 yen"}
+ROW {"cat": "tools", "i": 6, "ok": false, "reply": "The weather in Porto is 98 degrees with 80% humidity and 98% cloud cover."}
+ROW {"cat": "tools", "i": 7, "ok": false, "reply": "0"}
+ROW {"cat": "tools", "i": 8, "ok": false, "reply": "It's raining in Osaka right now."}
+ROW {"cat": "tools", "i": 9, "ok": false, "reply": "8433 rupees"}
+ROW {"cat": "tools", "i": 10, "ok": false, "reply": "The weather in Oslo is rainy."}
+ROW {"cat": "tools", "i": 11, "ok": false, "reply": "140 euros"}
+ROW {"cat": "tools", "i": 12, "ok": false, "reply": "The weather in Porto is 98 degrees and sunny."}
+ROW {"cat": "tools", "i": 13, "ok": false, "reply": "720 euros"}
+ROW {"cat": "tools", "i": 14, "ok": false, "reply": "Perth is currently 18 degrees Celsius with light rain."}
+ROW {"cat": "tools", "i": 15, "ok": false, "reply": "30,230 rupees"}
+ROW {"cat": "tools", "i": 16, "ok": false, "reply": "Perth is currently 18 degrees Celsius with light rain."}
+ROW {"cat": "tools", "i": 17, "ok": false, "reply": "80,400 yen"}
+ROW {"cat": "tools", "i": 18, "ok": false, "reply": "Perth is currently 18 degrees Celsius with light rain."}
+ROW {"cat": "tools", "i": 19, "ok": false, "reply": "20 US dollars is 20 pesos."}
+ROW {"cat": "tools", "i": 20, "ok": false, "reply": "It's 26 degrees with 98% humidity and raining."}
+ROW {"cat": "tools", "i": 21, "ok": false, "reply": "60 euros"}
+ROW {"cat": "tools", "i": 22, "ok": false, "reply": "The weather in Lima is cloudy."}
+ROW {"cat": "tools", "i": 23, "ok": false, "reply": "4,032 pesos"}
+ROW {"cat": "tools", "i": 24, "ok": false, "reply": "The weather in Paris right now is rainy."}
+ROW {"cat": "tools", "i": 25, "ok": false, "reply": "60,080 rupees"}
+ROW {"cat": "tools", "i": 26, "ok": false, "reply": "The weather in Cairo is 98 degrees and sunny."}
+ROW {"cat": "tools", "i": 27, "ok": false, "reply": "0"}
+ROW {"cat": "tools", "i": 28, "ok": false, "reply": "The weather in Lima is cloudy."}
+ROW {"cat": "tools", "i": 29, "ok": false, "reply": "61,120 yen"}
+ROW {"cat": "tools", "i": 30, "ok": false, "reply": "Rainy"}
+ROW {"cat": "tools", "i": 31, "ok": false, "reply": "476 euros"}
+ROW {"cat": "tools", "i": 32, "ok": false, "reply": "It's 26 degrees with 80% humidity and 98% cloud cover."}
+ROW {"cat": "tools", "i": 33, "ok": false, "reply": "374 pounds"}
+ROW {"cat": "tools", "i": 34, "ok": false, "reply": "It's 82 degrees and sunny in Denver."}
+ROW {"cat": "tools", "i": 35, "ok": false, "reply": "520 euros"}
+ROW {"cat": "tools", "i": 36, "ok": false, "reply": "It's raining in Oslo right now."}
+ROW {"cat": "tools", "i": 37, "ok": false, "reply": "36,970 yen"}
+ROW {"cat": "tools", "i": 38, "ok": false, "reply": "It's raining in Porto right now."}
+ROW {"cat": "tools", "i": 39, "ok": false, "reply": "275 euros"}
+ROW {"cat": "tools", "i": 40, "ok": false, "reply": "It's 26 degrees with 98% humidity and 0% precipitation."}
+ROW {"cat": "tools", "i": 41, "ok": false, "reply": "534 euros"}
+ROW {"cat": "tools", "i": 42, "ok": false, "reply": "Mostly cloudy with a temperature of 18 degrees Celsius."}
+ROW {"cat": "tools", "i": 43, "ok": false, "reply": "90 pounds"}
+ROW {"cat": "tools", "i": 44, "ok": false, "reply": "Mostly cloudy with a temperature of 18 degrees Celsius."}
+ROW {"cat": "tools", "i": 45, "ok": false, "reply": "67 euros"}
+ROW {"cat": "tools", "i": 46, "ok": false, "reply": "The weather in Paris right now is rainy."}
+ROW {"cat": "tools", "i": 47, "ok": false, "reply": "26,760 yen"}
+ROW {"cat": "tools", "i": 48, "ok": false, "reply": "The weather in Paris is rainy."}
+ROW {"cat": "tools", "i": 49, "ok": false, "reply": "36,120 rupees"}
+ROW {"cat": "tools", "i": 50, "ok": false, "reply": "It's 82 degrees and sunny in Denver."}
+ROW {"cat": "tools", "i": 51, "ok": false, "reply": "400 euros"}
+ROW {"cat": "tools", "i": 52, "ok": false, "reply": "Perth is currently 18 degrees Celsius with light rain."}
+ROW {"cat": "tools", "i": 53, "ok": false, "reply": "72,390 yen"}
+ROW {"cat": "tools", "i": 54, "ok": false, "reply": "The weather in Oslo is rainy."}
+ROW {"cat": "tools", "i": 55, "ok": false, "reply": "320 euros"}
+ROW {"cat": "tools", "i": 56, "ok": false, "reply": "The weather in Oslo is rainy."}
+ROW {"cat": "tools", "i": 57, "ok": false, "reply": "315 euros"}
+ROW {"cat": "tools", "i": 58, "ok": false, "reply": "Mostly cloudy with a temperature of 10 degrees Celsius."}
+ROW {"cat": "tools", "i": 59, "ok": false, "reply": "720 euros"}
+ROW {"cat": "tools", "i": 60, "ok": false, "reply": "It's rainy in Osaka right now."}
+ROW {"cat": "tools", "i": 61, "ok": false, "reply": "236 euros"}
+ROW {"cat": "tools", "i": 62, "ok": false, "reply": "The weather in Paris right now is rainy."}
+ROW {"cat": "tools", "i": 63, "ok": false, "reply": "66 US dollars is approximately 4,620 rupees."}
+ROW {"cat": "tools", "i": 64, "ok": false, "reply": "The weather in Hanoi right now is 98 degrees and sunny."}
+ROW {"cat": "tools", "i": 65, "ok": false, "reply": "3,720 pesos"}
+ROW {"cat": "tools", "i": 66, "ok": false, "reply": "The weather in Lima is cloudy."}
+ROW {"cat": "tools", "i": 67, "ok": false, "reply": "0"}
+ROW {"cat": "tools", "i": 68, "ok": false, "reply": "The weather in Lima is 82 degrees and sunny."}
+ROW {"cat": "tools", "i": 69, "ok": false, "reply": "92,920 yen"}
+ROW {"cat": "tools", "i": 70, "ok": false, "reply": "It's 82 degrees and sunny in Denver."}
+ROW {"cat": "tools", "i": 71, "ok": false, "reply": "49,680 rupees"}
+ROW {"cat": "tools", "i": 72, "ok": false, "reply": "The weather in Nairobi is 26 degrees Celsius with 98% humidity and light rain."}
+ROW {"cat": "tools", "i": 73, "ok": false, "reply": "30,680 rupees"}
+ROW {"cat": "tools", "i": 74, "ok": false, "reply": "The weather in Lima is cloudy."}
+ROW {"cat": "tools", "i": 75, "ok": false, "reply": "3.85 pounds"}
+ROW {"cat": "tools", "i": 76, "ok": false, "reply": "Perth is currently 18 degrees Celsius with light rain."}
+ROW {"cat": "tools", "i": 77, "ok": false, "reply": "290 euros"}
+ROW {"cat": "tools", "i": 78, "ok": false, "reply": "The weather in Lima is cloudy."}
+ROW {"cat": "tools", "i": 79, "ok": false, "reply": "1,64,32,00 rupees"}
+ROW {"cat": "tools", "i": 80, "ok": false, "reply": "Perth is currently 18 degrees Celsius with light rain."}
+ROW {"cat": "tools", "i": 81, "ok": false, "reply": "33,10 pesos"}
+ROW {"cat": "tools", "i": 82, "ok": false, "reply": "The weather in Nairobi is 26 degrees Celsius and rainy."}
+ROW {"cat": "tools", "i": 83, "ok": false, "reply": "48 dollars is 5,760 yen."}
+ROW {"cat": "tools", "i": 84, "ok": false, "reply": "The weather in Lima is cloudy."}
+ROW {"cat": "tools", "i": 85, "ok": false, "reply": "360 pounds"}
+ROW {"cat": "tools", "i": 86, "ok": false, "reply": "The weather in Paris is rainy."}
+ROW {"cat": "tools", "i": 87, "ok": false, "reply": "0"}
+ROW {"cat": "tools", "i": 88, "ok": false, "reply": "The weather in Cairo is 98 degrees and sunny."}
+ROW {"cat": "tools", "i": 89, "ok": false, "reply": "665 pounds"}
+ROW {"cat": "tools", "i": 90, "ok": false, "reply": "It's 82 degrees and sunny in Denver."}
+ROW {"cat": "tools", "i": 91, "ok": false, "reply": "73 euros"}
+ROW {"cat": "tools", "i": 92, "ok": false, "reply": "The weather in Nairobi is 26 degrees Celsius and rainy."}
+ROW {"cat": "tools", "i": 93, "ok": false, "reply": "3,48 pesos"}
+ROW {"cat": "tools", "i": 94, "ok": false, "reply": "The weather in Lima is cloudy."}
+ROW {"cat": "tools", "i": 95, "ok": false, "reply": "20 US dollars is equal to 20 pesos."}
+ROW {"cat": "tools", "i": 96, "ok": false, "reply": "Mostly cloudy with a temperature of 27 degrees Celsius."}
+ROW {"cat": "tools", "i": 97, "ok": false, "reply": "0"}
+ROW {"cat": "tools", "i": 98, "ok": false, "reply": "The weather in Hanoi is 98 degrees and sunny."}
+ROW {"cat": "tools", "i": 99, "ok": false, "reply": "0"}
+tools: 0/100 = 0.0% in 29 s
+
+=== general check, sajuofficial/looptrace-sft-frontier:checkpoint-1562 ===
+math         42/100   42.0%
+knowledge    77/100   77.0%
+ifeval       72/100   72.0%
+tools         0/100    0.0%
