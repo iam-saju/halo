@@ -89,6 +89,9 @@ intervention training (Geiger et al. 2022, https://arxiv.org/abs/2112.00826).
 - **Carry gate by construction.** The gate (max 0.77 open) passes the previous pass's output into the next more directly, so a swap moves the answer more easily; its depth 4-6 gain is partly the architecture, not only learned computation.
 - **One training seed.** Each training run is n=1; scoring is deterministic and the headline eval was repeated three times.
 - **Routed experts frozen.** The 128 routed MoE experts were never trained (one GPU); full fine-tuning may differ.
+- **General ability drops on math.** GSM8K (100 test items): base 94%, headline adapter 42%, swap-trained 39%: the
+  adapters answer with a bare number. MMLU 77-78% and an IFEval subset 69-72% for the adapters (`looptrace/results/general_*.log`).
+  Replay of the base model's own replies (`build_replay_data.py`, `configs/sft_replay.yaml`) is the planned fix, not yet run.
 - Synthetic training data; scoring is a deterministic teacher-forced 100-way choice (three runs per side identical).
 
 ## Acknowledgment
